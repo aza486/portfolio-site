@@ -1,0 +1,65 @@
+@media (min-width: 1001px) {
+  .desktop-project-carousel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    cursor: grab;
+    touch-action: pan-x;
+    user-select: none;
+  }
+  .carousel-measures { visibility: hidden; pointer-events: none; }
+  .carousel-measure { width: 80%; aspect-ratio: 16 / 9; flex-shrink: 0; }
+  .carousel-measure .project-card { width: 100%; display: block; }
+  .carousel-stage { position: absolute; inset: 0; overflow: hidden; }
+  .carousel-occurrence { position: absolute; top: 0; left: 0; width: 80%; will-change: transform, opacity; }
+  .carousel-occurrence .project-card { width: 100%; display: block; cursor: inherit; position: relative; }
+  .carousel-occurrence img { -webkit-user-drag: none; pointer-events: none; }
+  .desktop-project-carousel.is-dragging,
+  .desktop-project-carousel.is-dragging .project-card { cursor: grabbing; }
+  .carousel-controls {
+    position: absolute;
+    top: calc(100% + 1.25rem);
+    width: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    color: rgba(255,255,255,.6);
+    font-size: .8rem;
+    cursor: default;
+  }
+  .carousel-hint { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+  .carousel-controls svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .carousel-divider { height: 15px; width: 1px; background: currentColor; opacity: .4; }
+  .carousel-controls button { display: flex; padding: .25rem; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .desktop-project-carousel:focus-visible,
+  .carousel-controls button:focus-visible,
+  .carousel-occurrence .project-card:focus-visible { outline: 2px solid var(--color-accent-red); outline-offset: 4px; }
+  /* Separate background layers keep the shine within the existing border. */
+  .carousel-occurrence .project-card {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--color-accent-darkblue), var(--color-accent-darkblue)) padding-box,
+      linear-gradient(125deg, #eef3f8 0%, #9ca9b7 22%, #fff 38%, #bac3cd 60%, #f9fbff 78%, #a6b1bc 100%) border-box;
+  }
+  .carousel-occurrence .project-card:hover,
+  .carousel-occurrence .project-card:focus-visible {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--color-accent-darkblue), var(--color-accent-darkblue)) padding-box,
+      linear-gradient(125deg, var(--color-accent-red), #ff9d80 38%, var(--color-accent-red) 60%, #ff7052 80%, var(--color-accent-red)) border-box;
+  }
+  .carousel-occurrence .project-card:focus-visible .project-card-overlay,
+  .carousel-occurrence .project-card:focus-visible .project-card-overlay h3 { opacity: 1; visibility: visible; transform: translateY(0); }
+}
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .desktop-project-carousel { flex: 0; }
+  .carousel-controls { width: 100%; justify-content: flex-start; gap: .3rem; }
+  .carousel-hint { gap: .3rem; font-size: .75rem; }
+}
+@media (max-width: 1000px) { .desktop-project-carousel { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .desktop-project-carousel *, .desktop-project-carousel *::after { transition: none !important; }
+}

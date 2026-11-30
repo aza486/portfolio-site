@@ -1,7 +1,7 @@
 import { projects } from "../../data/projects";
 import type { Project } from "../../types/project";
 
-import ProjectCard from "./ProjectCard";
+import DesktopProjectCarousel from "./DesktopProjectCarousel";
 
 import "./ProjectSidebar.css";
 
@@ -30,15 +30,7 @@ function ProjectSidebar({
     >
       <h2>Projekte</h2>
 
-      <div className="project-sidebar-list">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onClick={() => onProjectClick(project)}
-          />
-        ))}
-      </div>
+      <DesktopProjectCarousel projects={projects} onProjectClick={onProjectClick} active={visible} />
     </aside>
   );
 }
