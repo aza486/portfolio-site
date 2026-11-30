@@ -1,5 +1,6 @@
 import ProfileImage from "./ProfileImage";
 import AboutView from "../../about/AboutView";
+import AboutChat from "../../about/AboutChat";
 import TechStack from "./TechStack";
 import ContactButton from "./ContactButton";
 import "./ProfileSection.css";
@@ -24,7 +25,9 @@ function ProfileSection({
       </div>
 
       <div className="profile-content">
-        <AboutView timeline={timeline} />
+        <AboutView>
+          <AboutChat />
+        </AboutView>
 
         <TechStack timeline={timeline} />
 

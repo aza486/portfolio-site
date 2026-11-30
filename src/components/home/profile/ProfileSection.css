@@ -130,7 +130,10 @@
   .profile-image-layer {
     position: absolute;
     left: 10%;
-    bottom: 10%;
+    /* Keep the compact desktop portrait on its original anchor as the chat
+       takes up more space than the previous text. */
+    top: 184px;
+    bottom: auto;
     z-index: 2;
     clip-path: ellipse(44% 50% at 50% 50%);
   }
