@@ -61,6 +61,67 @@ button {
   font: inherit;
 }
 
+/* Desktop mesh: one static body background, no filters or extra paint layers. */
+@media (min-width: 1001px) {
+  :root {
+    --mesh-base: #0b1326;
+    --mesh-midnight: #101f36;
+    --mesh-ocean: #142e48;
+    --mesh-steel: #24465f;
+    --mesh-ambient: #28536b;
+    /* Continuous ultrawide adjustment: zero up to 2:1, capped at 15%. */
+    --mesh-wide-shift: clamp(0%, calc(100vw - 200vh), 15%);
+
+    /* Each light uses percentage-based ellipse size, center and intensity. */
+    --mesh-chat-color: color-mix(in srgb, var(--mesh-ambient) 88%, var(--color-accent-green));
+    --mesh-chat-intensity: 66%;
+    --mesh-chat-position: calc(48% + var(--mesh-wide-shift) * .133333) 42%;
+    --mesh-chat-size: calc(37% - var(--mesh-wide-shift) * .533333) 49%;
+
+    --mesh-portrait-color: var(--mesh-ambient);
+    --mesh-portrait-intensity: 48%;
+    --mesh-portrait-position: calc(18% + var(--mesh-wide-shift)) 55%;
+    --mesh-portrait-size: calc(29% - var(--mesh-wide-shift) * .4) 42%;
+
+    --mesh-projects-color: var(--mesh-steel);
+    --mesh-projects-intensity: 76%;
+    --mesh-projects-position: calc(83% - var(--mesh-wide-shift) * .8) 18%;
+    --mesh-projects-size: calc(40% - var(--mesh-wide-shift) * .6) 49%;
+
+    --mesh-contact-color: var(--mesh-ambient);
+    --mesh-contact-intensity: 54%;
+    --mesh-contact-position: calc(49% + var(--mesh-wide-shift) * .066667) 84%;
+    --mesh-contact-size: calc(35% - var(--mesh-wide-shift) * .533333) 39%;
+
+    --mesh-vignette-color: var(--mesh-base);
+    --mesh-vignette-intensity: 76%;
+    --mesh-vignette-position: 50% 45%;
+    --mesh-vignette-size: 72% 82%;
+    --mesh-vignette-start: 30%;
+    --mesh-base-angle: 125deg;
+
+    /* The root provides only the solid fallback; the mesh is painted once. */
+    background: var(--mesh-base);
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse var(--mesh-vignette-size) at var(--mesh-vignette-position),
+        transparent var(--mesh-vignette-start), color-mix(in srgb, var(--mesh-vignette-color) var(--mesh-vignette-intensity), transparent) 100%),
+      radial-gradient(ellipse var(--mesh-chat-size) at var(--mesh-chat-position),
+        color-mix(in srgb, var(--mesh-chat-color) var(--mesh-chat-intensity), transparent), transparent 100%),
+      radial-gradient(ellipse var(--mesh-portrait-size) at var(--mesh-portrait-position),
+        color-mix(in srgb, var(--mesh-portrait-color) var(--mesh-portrait-intensity), transparent), transparent 100%),
+      radial-gradient(ellipse var(--mesh-projects-size) at var(--mesh-projects-position),
+        color-mix(in srgb, var(--mesh-projects-color) var(--mesh-projects-intensity), transparent), transparent 100%),
+      radial-gradient(ellipse var(--mesh-contact-size) at var(--mesh-contact-position),
+        color-mix(in srgb, var(--mesh-contact-color) var(--mesh-contact-intensity), transparent), transparent 100%),
+      linear-gradient(var(--mesh-base-angle), var(--mesh-base), var(--mesh-midnight) 48%, var(--mesh-ocean));
+    background-color: var(--mesh-base);
+    background-repeat: no-repeat;
+  }
+}
+
 /* Static desktop surface colors; the page background remains unchanged. */
 @media (min-width: 1001px) {
   :root {

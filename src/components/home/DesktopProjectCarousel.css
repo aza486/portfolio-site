@@ -27,7 +27,7 @@
     align-items: center;
     justify-content: center;
     gap: .65rem;
-    color: rgba(255,255,255,.6);
+    color: white;
     font-size: .8rem;
     cursor: default;
   }
