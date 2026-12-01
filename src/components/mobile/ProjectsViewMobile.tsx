@@ -21,12 +21,13 @@ function ProjectsViewMobile({
 
       <button
         className="mobile-close"
+        aria-label="Projekte schließen"
         onClick={() => onNavigate("home")}
       >
         ✕
       </button>
 
-      <h2>Projekte</h2>
+      <h2 className="cursor-shine cursor-shine--mint">Projekte</h2>
 
       <div className="projects-mobile-list">
 
@@ -38,12 +39,11 @@ function ProjectsViewMobile({
             onClick={() => onProjectSelect(project)}
           >
 
-            <h3>{project.title}</h3>
+            <h3 className="cursor-shine cursor-shine--silver">{project.title}</h3>
 
-            <img
-              src={project.images[0].src}
-              alt={project.images[0].title}
-            />
+            <span className="mobile-project-image">
+              <img src={project.images[0].src} alt={project.images[0].title} />
+            </span>
 
           </button>
 

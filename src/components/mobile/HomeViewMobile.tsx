@@ -1,6 +1,6 @@
 import "./HomeViewMobile.css";
 import HeroSection from "../home/HeroSection";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import heroStill from "../../assets/profile/profile.webp";
 import heroWave1 from "../../assets/profile/wave1.webp";
@@ -19,7 +19,6 @@ import {
 } from "react-icons/fa";
 
 import type { MobileViewState } from "../../types/viewState";
-import type { Project } from "../../types/project";
 
 const heroImages = [
   heroStill,
@@ -39,9 +38,7 @@ const idleImages = [
 interface HomeViewMobileProps {
   playIntro: boolean;
   onIntroFinished: () => void;
-  mobileView: MobileViewState;
   setMobileView: (view: MobileViewState) => void;
-  onProjectClick: (project: Project) => void;
 }
 
 function HomeViewMobile({
@@ -87,6 +84,9 @@ function HomeViewMobile({
    */
   const [idleLocked, setIdleLocked] =
     useState(false);
+  const idleTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(idleTimer.current), []);
 
 
   /*
@@ -345,14 +345,14 @@ function HomeViewMobile({
      * → 3 Sekunden Cooldown
      */
 
-    window.setTimeout(() => {
+    idleTimer.current = window.setTimeout(() => {
 
       setIdleImage(null);
 
       /*
        * 3 Sekunden Cooldown
        */
-      window.setTimeout(() => {
+      idleTimer.current = window.setTimeout(() => {
 
         setIdleLocked(false);
 
@@ -442,6 +442,8 @@ function HomeViewMobile({
           onClick={() =>
             setMobileView("about")
           }
+          aria-label="Über mich"
+          disabled={!showButtons}
         >
           <FaUser />
         </button>
@@ -456,6 +458,8 @@ function HomeViewMobile({
           onClick={() =>
             setMobileView("projects")
           }
+          aria-label="Projekte"
+          disabled={!showButtons}
         >
           <FaFolderOpen />
         </button>
@@ -470,6 +474,8 @@ function HomeViewMobile({
           onClick={() =>
             setMobileView("contact")
           }
+          aria-label="Kontakt"
+          disabled={!showButtons}
         >
           <FaEnvelope />
         </button>

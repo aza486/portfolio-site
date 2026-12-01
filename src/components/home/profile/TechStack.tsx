@@ -96,6 +96,9 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
     let previous = 0;
     let frame = 0;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileTrack = window.matchMedia("(max-width: 1000px)").matches && typeof IntersectionObserver !== "undefined";
+    let visible = !mobileTrack;
+    const canRun = () => visible && !document.hidden;
     const measure = () => {
       needsMeasure = false;
       const sequenceWidth = singleSequence.getBoundingClientRect().width;
@@ -116,21 +119,60 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
     };
     // Measure/set state in our existing animation frame, not in the observer's
     // delivery cycle. Copy changes cannot affect the viewport or base sequence.
-    const observer = new ResizeObserver(() => { needsMeasure = true; });
+    const observer = new ResizeObserver(() => {
+      needsMeasure = true;
+      if (mobileTrack) sync();
+    });
     observer.observe(container);
     observer.observe(period);
     observer.observe(singleSequence);
     const tick = (time: number) => {
+      frame = 0;
       if (needsMeasure) measure();
       if (previous && !paused.current && !motion.matches && !document.hidden && width > 0) {
         offset.current = (offset.current + Math.min(time - previous, 50) * 0.028) % width;
         row.style.transform = `translate3d(${-offset.current}px,0,0)`;
       }
       previous = time;
-      frame = requestAnimationFrame(tick);
+      if (!mobileTrack || (canRun() && !motion.matches)) frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+    function sync() {
+      if (!canRun() || motion.matches) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        previous = 0;
+      }
+      if (canRun() && !frame && (needsMeasure || !motion.matches)) frame = requestAnimationFrame(tick);
+    }
+    const updateMotion = () => {
+      if (motion.matches) {
+        offset.current = 0;
+        row.style.removeProperty("transform");
+      } else {
+        container.scrollLeft = 0;
+      }
+      sync();
+    };
+    const visibility = mobileTrack ? new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }) : null;
+    if (visibility) {
+      visibility.observe(container);
+      motion.addEventListener("change", updateMotion);
+      document.addEventListener("visibilitychange", sync);
+    } else {
+      frame = requestAnimationFrame(tick);
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      visibility?.disconnect();
+      if (visibility) {
+        motion.removeEventListener("change", updateMotion);
+        document.removeEventListener("visibilitychange", sync);
+      }
+    };
   }, [items]);
 
   useEffect(() => {
@@ -149,18 +191,20 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape") { close(); restoreAnchorFocus(); }
     };
-    place();
+    if (!mobile) {
+      place();
+      window.addEventListener("resize", place);
+      window.addEventListener("scroll", place, true);
+    }
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", key);
-    window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, true);
     return () => {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", key);
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
     };
-  }, [selected, selectedKey, restoreAnchorFocus]);
+  }, [selected, selectedKey, restoreAnchorFocus, mobile]);
 
   const choose = (tech: TechStackItem, key: string, button: HTMLButtonElement) => {
     if (key === selectedKey) {

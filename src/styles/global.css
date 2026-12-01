@@ -13,12 +13,43 @@
   --font-weight-normal: 400;
 
   /* Colors */
-  --color-bg: linear-gradient(90deg, #22223b -10%, #7180ac 200%);
   --color-bg-overlay: #0B0D21;
   --color-text: #f4f3f7;
   --color-accent-red: #ff3a22;
   --color-accent-green: #00c69a;
   --color-accent-darkblue: #22223b;
+
+  --mesh-base: #0b1326;
+  --mesh-midnight: #101f36;
+  --mesh-ocean: #142e48;
+  --mesh-steel: #24465f;
+  --mesh-ambient: #28536b;
+  --surface-frame-silver: linear-gradient(125deg,
+    var(--color-text), var(--color-text) 24%,
+    color-mix(in srgb, var(--color-text) 90%, white) 39%,
+    var(--color-text) 62%,
+    color-mix(in srgb, var(--color-text) 85%, #aeb8c6) 80%,
+    var(--color-text));
+  --surface-divider-blue: #345675;
+  --surface-secondary-text: #bccfdf;
+  --surface-assistant-background: linear-gradient(115deg, #335e8c, #3b6594);
+  --surface-frame-green: linear-gradient(125deg,
+    var(--color-accent-green),
+    var(--color-accent-green) 24%,
+    color-mix(in srgb, var(--color-accent-green) 65%, white) 39%,
+    var(--color-accent-green) 62%,
+    color-mix(in srgb, var(--color-accent-green) 80%, white) 80%,
+    var(--color-accent-green));
+  --surface-frame-red: linear-gradient(125deg,
+    var(--color-accent-red), var(--color-accent-red) 24%,
+    color-mix(in srgb, var(--color-accent-red) 65%, white) 39%,
+    var(--color-accent-red) 62%,
+    color-mix(in srgb, var(--color-accent-red) 80%, white) 80%,
+    var(--color-accent-red));
+  --featured-light-intensity: .26;
+  --featured-frame-brightness: 55%;
+  --featured-shine-duration: 950ms;
+  --featured-shine-band: linear-gradient(110deg, transparent 39%, rgb(255 255 255 / var(--featured-light-intensity)) 50%, transparent 61%);
 
   /* Font Sizes */
   --fs-hero: 3rem;
@@ -48,13 +79,12 @@
 
   font-family: var(--font-body);
   color: var(--color-text);
-  background: var(--color-bg);
+  background: var(--mesh-base);
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
-  background: var(--color-bg);
 }
 
 button {
@@ -64,11 +94,6 @@ button {
 /* Desktop mesh: one static root background, including the scrollable canvas. */
 @media (min-width: 1001px) {
   :root {
-    --mesh-base: #0b1326;
-    --mesh-midnight: #101f36;
-    --mesh-ocean: #142e48;
-    --mesh-steel: #24465f;
-    --mesh-ambient: #28536b;
     /* Continuous ultrawide adjustment: zero up to 2:1, capped at 15%. */
     --mesh-wide-shift: clamp(0%, calc(100vw - 200vh), 15%);
 
@@ -134,22 +159,6 @@ button {
       radial-gradient(ellipse at 20% 85%, color-mix(in srgb, var(--mesh-ocean) 65%, transparent), transparent 72%),
       linear-gradient(140deg, var(--mesh-midnight), var(--mesh-base));
     --surface-detail-shadow: 0 0 24px rgb(0 0 0 / 24%);
-    --surface-divider-blue: #345675;
-    --surface-secondary-text: #bccfdf;
-    --surface-assistant-background: linear-gradient(115deg, #335e8c, #3b6594);
-    --surface-frame-green: linear-gradient(125deg,
-      var(--color-accent-green),
-      var(--color-accent-green) 24%,
-      color-mix(in srgb, var(--color-accent-green) 65%, white) 39%,
-      var(--color-accent-green) 62%,
-      color-mix(in srgb, var(--color-accent-green) 80%, white) 80%,
-      var(--color-accent-green));
-    --surface-frame-red: linear-gradient(125deg,
-      var(--color-accent-red), var(--color-accent-red) 24%,
-      color-mix(in srgb, var(--color-accent-red) 65%, white) 39%,
-      var(--color-accent-red) 62%,
-      color-mix(in srgb, var(--color-accent-red) 80%, white) 80%,
-      var(--color-accent-red));
     --surface-glow-green: 0 0 8px color-mix(in srgb, var(--color-accent-green) 20%, transparent);
     --surface-glow-red: 0 0 8px color-mix(in srgb, var(--color-accent-red) 20%, transparent);
   }
@@ -168,8 +177,6 @@ svg {
 @media (max-width:479px) {
 
   :root {
-
-    --color-bg: linear-gradient(180deg, #22223b 0%, #7180ac 200%);
 
     --fs-hero: 1.6rem;
     --fs-hero-name: 1rem;
@@ -200,8 +207,6 @@ svg {
 
   :root {
 
-    --color-bg: linear-gradient(180deg, #22223b 0%, #7180ac 200%);
-
     --fs-hero: 2.2rem;
     --fs-hero-name: 1.2rem;
 
@@ -230,8 +235,6 @@ svg {
 @media (min-width:600px) and (max-width:1000px) {
 
   :root {
-
-    --color-bg: linear-gradient(180deg, #22223b 0%, #7180ac 200%);
 
     /* Fonts */
     --fs-hero: 2.5rem;

@@ -3,9 +3,6 @@
     /* Featured animation controls (milliseconds for durations). */
     --featured-scale: 1.1;
     --featured-grow-duration: 1250;
-    --featured-shine-duration: 950ms;
-    --featured-light-intensity: .26;
-    --featured-frame-brightness: 55%;
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -63,7 +60,7 @@
     content: "";
     position: absolute;
     inset: -30% -60%;
-    background: linear-gradient(110deg, transparent 39%, rgb(255 255 255 / var(--featured-light-intensity)) 50%, transparent 61%);
+    background: var(--featured-shine-band);
     transform: translateX(-75%);
   }
   .is-featured .featured-light::before,
@@ -84,11 +81,6 @@
   /* Actual hover always wins, including the cancellation fade. */
   .carousel-highlight:has(.project-card:hover) .featured-light,
   .carousel-highlight:has(.project-card:focus-visible) .featured-light { opacity: 0; }
-  @keyframes featuredSweep {
-    from { transform: translateX(-75%); opacity: 0; }
-    15%, 75% { opacity: 1; }
-    to { transform: translateX(75%); opacity: 0; }
-  }
   .desktop-project-carousel.is-dragging,
   .desktop-project-carousel.is-dragging .project-card { cursor: grabbing; }
   .carousel-controls {

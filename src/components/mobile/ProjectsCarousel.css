@@ -1,71 +1,66 @@
-.projects-carousel{
-
-    width:100%;
-
-    margin-top:1.5rem;
+.projects-carousel {
+    width: 100%;
+    min-width: 0;
+    margin-top: 1.5rem;
 }
 
-.projects-carousel-card{
-
-    width:100%;
-
-    background:none;
-
-    border:none;
-
-    padding:0;
-
-    cursor:pointer;
+.projects-carousel-card {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
 }
 
-.projects-carousel-card h3{
-
-    margin-bottom:1rem;
-
-    color:white;
-
-    text-align:left;
-
-    font-family:var(--font-display);
-
-    font-size: var(--fs-h3);
-
-    font-weight:var(--font-display);
+.projects-carousel-card:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: -2px;
 }
 
-.projects-carousel-card img{
-
-    width:100%;
-
-    aspect-ratio:16/9;
-
-    object-fit:cover;
-
-    display:block;
-
-    border-radius:8px;
-
-    border:2px solid rgba(255,255,255,.8);
+.projects-carousel-card h3 {
+    margin-bottom: 1rem;
+    color: white;
+    text-align: left;
+    font: var(--font-weight-normal) var(--fs-h3) var(--font-display);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.projects-carousel .swiper-pagination{
+@media (prefers-reduced-motion: no-preference) {
+    .mobile-project-shine,
+    [data-featured-highlight]::after {
+        position: absolute;
+        border-radius: inherit;
+        pointer-events: none;
+    }
 
-    position:relative;
+    .mobile-project-shine {
+        inset: 0;
+        overflow: hidden;
+    }
 
-    margin-top:1rem;
-}
+    [data-featured-highlight] .mobile-project-shine::before {
+        content: "";
+        position: absolute;
+        inset: -30% -60%;
+        background: var(--featured-shine-band);
+        animation: featuredSweep var(--featured-shine-duration) ease-in-out both;
+    }
 
-.projects-carousel .swiper-pagination-bullet{
+    [data-featured-highlight]::after {
+        content: "";
+        inset: -2px;
+        padding: 2px;
+        background: color-mix(in srgb, var(--color-accent-green), white var(--featured-frame-brightness));
+        mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+        mask-composite: exclude;
+        animation: mobileFeaturedFrame var(--featured-shine-duration) ease-in-out both;
+    }
 
-    width:14px;
-    height:14px;
-
-    opacity:1;
-
-    background:white;
-}
-
-.projects-carousel .swiper-pagination-bullet-active{
-
-    background:var(--color-accent-red);
+    @keyframes mobileFeaturedFrame {
+        from, to { opacity: 0; }
+        25%, 65% { opacity: 1; }
+    }
 }

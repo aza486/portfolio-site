@@ -1,10 +1,7 @@
 .about-mobile{
 
-    min-height:100dvh;
 
-    padding: var(--space-md);
 
-    background:var(--color-background);
 
     color:var(--color-text);
 
@@ -58,43 +55,16 @@
 
     font-family:var(--font-display);
 
-    font-weight: var(--font-display);
+    font-weight: var(--font-weight-normal);
 }
 
 
-
-.about-mobile p{
-
-    line-height:1.6;
-
-}
-
-
-
-
-.mobile-techstack{
-
-    margin-top:rem;
-
-}
 
 .mobile-techstack .tech-stack{
 
     margin-top:0.5rem;
     width: inherit;
 
-}
-
-.mobile-techstack .tech-icon {
-    height: 34px;
-}
-
-.mobile-techstack .tech-swiper {
-    width: 100%;
-}
-
-.mobile-techstack .tech-slide {
-    width: auto;
 }
 
 .contact-button-mobile{
@@ -107,9 +77,9 @@
 
     border:none;
 
-    border-radius:6px;
+    border-radius:12px;
 
-    background:var(--color-accent-darkblue);
+    background:var(--surface-assistant-background);
 
     color:white;
 
@@ -127,8 +97,6 @@
 }
 
 .contact-button-mobile:hover{
-
-    color:var(--color-accent-red);
 
     transform:translateY(-2px);
 }

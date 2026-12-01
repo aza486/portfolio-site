@@ -1,5 +1,3 @@
-import "./DatenschutzViewMobile.css";
-
 import DatenschutzView from "../home/DatenschutzView";
 
 import type { MobileViewState } from "../../types/viewState";
@@ -18,6 +16,7 @@ function DatenschutzViewMobile({
 
       <button
         className="mobile-close"
+        aria-label="Datenschutz schließen"
         onClick={() => onNavigate("home")}
       >
         ✕

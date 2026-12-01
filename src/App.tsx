@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./styles/animations.css";
+import "./components/mobile/MobileViews.css";
 
 import type { ViewState, MobileViewState } from "./types/viewState";
 import type { Project } from "./types/project";
 
 import { preloadAllImages } from "./utils/preloadImages";
+import { useMobileHeadingShine } from "./hooks/useMobileHeadingShine";
+import { projects } from "./data/projects";
 
 import HomeView from "./components/home/HomeView";
 import AboutView from "./components/about/AboutView";
@@ -24,19 +27,30 @@ import DatenschutzViewMobile from "./components/mobile/DatenschutzViewMobile";
 import Overlay from "./components/shared/Overlay";
 import Footer from "./components/shared/Footer";
 
+interface MobileLocation {
+  mobileView: MobileViewState;
+  projectId?: Project["id"];
+  portfolioOrigin: MobileViewState;
+  contactOrigin: MobileViewState;
+}
+
+const mobileHome: MobileLocation = {
+  mobileView: "home",
+  portfolioOrigin: "home",
+  contactOrigin: "home",
+};
+
 function App() {
-  const [mobileView, setMobileView] =
-  useState<MobileViewState>("home");
+  const [mobileLocation, setMobileLocation] = useState(mobileHome);
+  const { mobileView, projectId, portfolioOrigin, contactOrigin } = mobileLocation;
+  const mobileProject = projects.find(project => project.id === projectId);
+  const mobileRoot = useRef<HTMLDivElement>(null);
+  const navigationTimer = useRef<number | undefined>(undefined);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 1000);
 
   const [isLeaving, setIsLeaving] =
     useState(false);
 
-  const [portfolioOrigin, setPortfolioOrigin] =
-  useState<MobileViewState>("home");
-
-  const [contactOrigin, setContactOrigin] =
-  useState<MobileViewState>("home");
- 
   const goBackMobile = () => {
 
     navigateMobile(portfolioOrigin);
@@ -57,6 +71,11 @@ function App() {
 
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 1000);
+      if (window.innerWidth > 1000 && navigationTimer.current !== undefined) {
+        window.clearTimeout(navigationTimer.current);
+        navigationTimer.current = undefined;
+        setIsLeaving(false);
+      }
     };
 
     window.addEventListener("resize", handleResize);
@@ -66,37 +85,37 @@ function App() {
 
   }, []);
 
-  const navigateMobile = (
-    nextView: MobileViewState
-) => {
+  const navigateMobile = (nextView: MobileViewState, project?: Project) => {
+    if (navigationTimer.current !== undefined) return;
 
-    if (isLeaving) return;
+    const destination: MobileLocation = {
+      ...mobileLocation,
+      mobileView: nextView,
+      projectId: project?.id,
+      portfolioOrigin: nextView === "portfolio" ? mobileView : portfolioOrigin,
+      contactOrigin: nextView === "contact" ? mobileView : contactOrigin,
+    };
+    const navigate = () => {
+      navigationTimer.current = undefined;
+      window.history.pushState(destination, "");
+      setMobileLocation(destination);
+      setIsLeaving(false);
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      navigate();
+    } else {
+      setIsLeaving(true);
+      navigationTimer.current = window.setTimeout(navigate, 350);
+    }
+  };
 
-    setIsLeaving(true);
+  useMobileHeadingShine(mobileRoot, mobileView, isMobile && !isLeaving);
 
-    window.setTimeout(() => {
+  useLayoutEffect(() => {
+    if (mobileRoot.current) window.scrollTo(0, 0);
+  }, [mobileLocation, isMobile]);
 
-      window.history.pushState(
-          {
-              mobileView: nextView,
-          },
-          ""
-      );
-
-        setMobileView(nextView);
-
-        requestAnimationFrame(() => {
-
-            setIsLeaving(false);
-
-        });
-
-    }, 350);
-
-};
-
-  const [isMobile, setIsMobile] =
-  useState(window.innerWidth <= 1000);
+  useEffect(() => () => window.clearTimeout(navigationTimer.current), []);
 
   const [playHomeIntro, setPlayHomeIntro] = useState(true);
 
@@ -110,7 +129,7 @@ function App() {
 
         window.history.replaceState(
             {
-                mobileView: "home",
+                ...mobileHome,
                 overlay: null,
             },
             ""
@@ -121,10 +140,15 @@ function App() {
     useEffect(() => {
 
         const handlePopState = (event: PopStateEvent) => {
+            if (navigationTimer.current !== undefined) {
+                window.clearTimeout(navigationTimer.current);
+                navigationTimer.current = undefined;
+                setIsLeaving(false);
+            }
 
             if (!event.state) {
 
-                setMobileView("home");
+                setMobileLocation(mobileHome);
                 setActiveOverlay(null);
                 setSelectedProject(null);
 
@@ -133,7 +157,7 @@ function App() {
 
             if (event.state.mobileView) {
 
-                setMobileView(event.state.mobileView);
+                setMobileLocation({ ...mobileHome, ...event.state });
 
             }
 
@@ -164,58 +188,35 @@ const closeOverlay = () => {
 
   return isMobile ? (
 
-  <div key={mobileView} className={`app-view ${isLeaving ? "view-leave" : ""}`}>
+  <div ref={mobileRoot} key={mobileView} className={`app-view ${isLeaving ? "view-leave" : ""}`}>
 
       {mobileView === "home" && (
         <HomeViewMobile
           playIntro={playHomeIntro}
           onIntroFinished={() => setPlayHomeIntro(false)}
-          mobileView={mobileView}
           setMobileView={navigateMobile}
-          onProjectClick={(project) => {
-
-              setSelectedProject(project);
-
-              setPortfolioOrigin("home");
-
-              navigateMobile("portfolio");
-
-          }}
         />
       )}
 
       {mobileView === "about" && (
         <AboutViewMobile
             onNavigate={navigateMobile}
-            onContact={() => {
-
-                setContactOrigin("about");
-
-                navigateMobile("contact");
-
-            }}
+            onContact={() => navigateMobile("contact")}
         />
       )}
 
       {mobileView === "projects" && (
         <ProjectsViewMobile
           onNavigate={navigateMobile}
-          onProjectSelect={(project) => {
-
-              setSelectedProject(project);
-
-              setPortfolioOrigin("projects");
-
-              navigateMobile("portfolio");
-
-          }}
+          onProjectSelect={project => navigateMobile("portfolio", project)}
                   />
       )}
 
       {mobileView === "portfolio" &&
-        selectedProject && (
+        mobileProject && (
           <PortfolioViewMobile
-            project={selectedProject}
+            key={mobileProject.id}
+            project={mobileProject}
             onBack={goBackMobile}
           />
         )}

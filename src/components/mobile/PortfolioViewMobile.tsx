@@ -1,11 +1,12 @@
 import "./PortfolioViewMobile.css";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay } from "swiper/modules";
+import { A11y, Pagination, Autoplay } from "swiper/modules";
+import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import TechStack from "../home/profile/TechStack";
 
@@ -22,6 +23,36 @@ function PortfolioViewMobile({
 }: PortfolioViewMobileProps) {
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
+  const multipleImages = project.images.length > 1;
+
+  useEffect(() => {
+    if (!swiper || swiper.destroyed || !multipleImages) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = typeof IntersectionObserver === "undefined";
+    const sync = () => {
+      if (swiper.destroyed) return;
+      if (visible && !motion.matches && !document.hidden) {
+        if (!swiper.autoplay.running) swiper.autoplay.start();
+      } else if (swiper.autoplay.running) {
+        swiper.autoplay.stop();
+      }
+    };
+    const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .4;
+      sync();
+    }, { threshold: .4 });
+    observer?.observe(swiper.el);
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      observer?.disconnect();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+      if (!swiper.destroyed && swiper.autoplay.running) swiper.autoplay.stop();
+    };
+  }, [swiper, multipleImages]);
 
   return (
 
@@ -29,24 +60,28 @@ function PortfolioViewMobile({
 
       <button
         className="mobile-close"
+        aria-label="Projektdetail schließen"
         onClick={onBack}
       >
         ✕
       </button>
 
-      <h2>{project.title}</h2>
+      <h2 className="cursor-shine cursor-shine--copper">{project.title}</h2>
 
       <Swiper
-        modules={[Pagination, Autoplay]}
+        modules={[A11y, Pagination, Autoplay]}
         className="portfolio-mobile-swiper"
+        onSwiper={setSwiper}
+        a11y={{ paginationBulletMessage: "Zu Bild {{index}} wechseln" }}
         pagination={{
           clickable: true,
         }}
         autoplay={{
+          enabled: false,
           delay: 7000,
           disableOnInteraction: false,
         }}
-        loop
+        loop={multipleImages}
         spaceBetween={20}
         onSlideChange={(swiper) =>
         setActiveIndex(swiper.realIndex)
@@ -57,10 +92,9 @@ function PortfolioViewMobile({
 
           <SwiperSlide key={index}>
 
-            <img
-              src={image.src}
-              alt={image.title}
-            />
+            <div className="mobile-project-image">
+              <img src={image.src} alt={image.title} />
+            </div>
 
           </SwiperSlide>
 
@@ -78,7 +112,7 @@ function PortfolioViewMobile({
 
       <section className="portfolio-mobile-section">
 
-        <h3>Meine Aufgaben</h3>
+        <h3 className="cursor-shine cursor-shine--mint">Meine Aufgaben</h3>
 
         <ul>
 
@@ -96,7 +130,7 @@ function PortfolioViewMobile({
 
       <section className="portfolio-mobile-section">
 
-        <h3>Features</h3>
+        <h3 className="cursor-shine cursor-shine--mint">Features</h3>
 
         <ul>
 
@@ -114,7 +148,7 @@ function PortfolioViewMobile({
 
       <section className="portfolio-mobile-techstack">
 
-        <h3>Techstack</h3>
+        <h3 className="cursor-shine cursor-shine--mint">Techstack</h3>
 
         <TechStack
           compact

@@ -1,5 +1,6 @@
 import "./AboutViewMobile.css";
 
+import AboutChat from "../about/AboutChat";
 import TechStack from "../home/profile/TechStack";
 import ProjectsCarousel from "./ProjectsCarousel";
 
@@ -21,29 +22,19 @@ function AboutViewMobile({
 
       <button
         className="mobile-close"
+        aria-label="Über mich schließen"
         onClick={() => onNavigate("home")}
       >
         ✕
       </button>
 
-      <h2>Über mich</h2>
+      <h2 className="cursor-shine cursor-shine--mint">Über mich</h2>
 
-      <p>
-        Ich bin Designer und Developer mit einer Leidenschaft
-        für digitale Produkte, die nicht nur gut aussehen,
-        sondern auch intelligent funktionieren.
-      </p>
-
-      <p>
-        Mein Fokus liegt auf der Verbindung von kreativem
-        Design, Webentwicklung und Automatisierung,
-        um effiziente und nutzerfreundliche Lösungen
-        zu entwickeln.
-      </p>
+      <AboutChat mobile />
 
       <section className="mobile-techstack">
 
-        <h2>Techstack</h2>
+        <h2 className="cursor-shine cursor-shine--mint">Techstack</h2>
 
         <TechStack
           showTitle={false}
@@ -53,7 +44,7 @@ function AboutViewMobile({
 
       <section className="mobile-projects">
 
-        <h2>Projekte</h2>
+        <h2 className="cursor-shine cursor-shine--mint">Projekte</h2>
 
         <ProjectsCarousel
           onProjectClick={() => onNavigate("projects")}

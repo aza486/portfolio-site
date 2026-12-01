@@ -1,10 +1,7 @@
 .portfolio-mobile{
 
-    min-height:100dvh;
 
-    background:var(--color-background);
 
-    padding:var(--space-md);
 
     position:relative;
 
@@ -28,7 +25,9 @@
 
     line-height:1.2;
 
-    max-width: 95%;
+    max-width: 100%;
+    padding-inline-end: 2rem;
+    overflow-wrap: anywhere;
 }
 
 
@@ -40,28 +39,11 @@
     margin-bottom:.5rem;
 }
 
-.portfolio-mobile-swiper img{
-
-    width:100%;
-
-    display:block;
-
-    aspect-ratio:16/9;
-
-    object-fit:cover;
-
-    border-radius:8px;
-
-    border:2px solid rgba(255,255,255,.8);
-}
-
-
-
 .portfolio-mobile-caption{
 
     text-align:center;
 
-    color:rgba(255,255,255,.7);
+    color:var(--surface-secondary-text);
 
     font-size:.8rem;
 
@@ -128,13 +110,6 @@
     width:100%;
 }
 
-.portfolio-mobile-techstack .tech-icon{
-
-    height:36px;
-}
-
-
-
 .portfolio-mobile .project-button{
 
     width:auto;
@@ -143,9 +118,10 @@
 
     border:none;
 
-    border-radius:6px;
+    border-radius:12px;
+    box-shadow: none;
 
-    background:var(--color-accent-darkblue);
+    background:var(--surface-assistant-background);
 
     color:white;
 
@@ -163,8 +139,6 @@
 }
 
 .portfolio-mobile .project-button:hover{
-
-    color:var(--color-accent-red);
 
     transform:translateY(-2px);
 }
@@ -206,28 +180,6 @@
 
 
 
-
-.portfolio-mobile .swiper-pagination{
-
-    position:relative;
-
-    margin-top:1rem;
-}
-
-.portfolio-mobile .swiper-pagination-bullet{
-
-    width:14px;
-    height:14px;
-
-    opacity:1;
-
-    background:white;
-}
-
-.portfolio-mobile .swiper-pagination-bullet-active{
-
-    background:var(--color-accent-red);
-}
 
 @media (min-width:600px) and (max-width:1000px) {
 

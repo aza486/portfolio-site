@@ -25,12 +25,13 @@ function ContactViewMobile({
 
       <button
         className="mobile-close"
+        aria-label="Kontakt schließen"
         onClick={onBack}
       >
         ✕
       </button>
 
-      <h2>Kontakt</h2>
+      <h2 className="cursor-shine cursor-shine--mint">Kontakt</h2>
 
       <div className="contact-mobile-list">
 

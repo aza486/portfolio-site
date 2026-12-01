@@ -29,7 +29,7 @@ function ContactItemMobile({
 
       <div className="contact-mobile-text">
 
-        <h3>{title}</h3>
+        <h3 className="cursor-shine cursor-shine--silver">{title}</h3>
 
         <p>{subtitle}</p>
 

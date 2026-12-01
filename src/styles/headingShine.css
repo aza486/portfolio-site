@@ -1,3 +1,82 @@
+:root {
+  --heading-shine-copper: color-mix(in srgb, var(--color-accent-red) 15%, var(--color-text));
+  --heading-shine-silver: color-mix(in srgb, var(--color-text) 85%, white);
+  --heading-shine-mint: color-mix(in srgb, var(--color-accent-green) 60%, var(--color-text));
+}
+
+@media (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .app-view {
+    /* The sweep occupies the first 13% of each cycle (1.3s at 10s). */
+    --mobile-heading-cycle: 10s;
+    --mobile-heading-stagger: .55s;
+    --mobile-heading-start: .45s;
+    --mobile-heading-hero-start: 1.3s;
+  }
+
+  .app-view .cursor-shine--copper {
+    --mobile-heading-base: var(--color-accent-red);
+    --mobile-heading-light: var(--heading-shine-copper);
+  }
+
+  .app-view :is(.cursor-shine--silver, .legal-view h1) {
+    --mobile-heading-base: var(--color-text);
+    --mobile-heading-light: var(--heading-shine-silver);
+  }
+
+  .app-view :is(.cursor-shine--mint, .legal-view h2) {
+    --mobile-heading-base: var(--color-accent-green);
+    --mobile-heading-light: var(--heading-shine-mint);
+  }
+
+  .app-view :is(.intro-title, .intro-name) {
+    --mobile-heading-start: var(--mobile-heading-hero-start);
+  }
+
+  @supports (background-clip: text) {
+    .app-view [data-mobile-shine-visible]:not(.intro-title, .intro-name),
+    .app-view .intro-title.show[data-mobile-shine-visible],
+    .app-view .intro-name.show[data-mobile-shine-visible] {
+      background-image: linear-gradient(110deg, var(--mobile-heading-base) 42%, var(--mobile-heading-light) 50%, var(--mobile-heading-base) 58%);
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      background-clip: text;
+      color: transparent;
+      animation: mobileHeadingShine var(--mobile-heading-cycle) linear infinite;
+      animation-delay: calc(var(--mobile-heading-start) + var(--mobile-heading-slot) * var(--mobile-heading-stagger));
+    }
+
+    /* Keep the original hero reveal as the first animation. Always replay it
+       only when .show changes, even if the heading leaves the viewport. */
+    .app-view .intro-title.show[data-mobile-shine-visible] {
+      animation-name: heroReveal, mobileHeadingShine;
+      animation-duration: 1.2s, var(--mobile-heading-cycle);
+      animation-timing-function: cubic-bezier(.22, .61, .36, 1), linear;
+      animation-delay: 0s, calc(var(--mobile-heading-start) + var(--mobile-heading-slot) * var(--mobile-heading-stagger));
+      animation-iteration-count: 1, infinite;
+      animation-fill-mode: forwards, none;
+    }
+
+    .app-view .intro-name.show[data-mobile-shine-visible] {
+      animation-name: heroName, mobileHeadingShine;
+      animation-duration: .8s, var(--mobile-heading-cycle);
+      animation-timing-function: ease, linear;
+      animation-delay: 0s, calc(var(--mobile-heading-start) + var(--mobile-heading-slot) * var(--mobile-heading-stagger));
+      animation-iteration-count: 1, infinite;
+      animation-fill-mode: forwards, none;
+    }
+
+    .app-view[data-mobile-shine-paused] [data-mobile-shine-visible] { animation-play-state: paused; }
+    .app-view[data-mobile-shine-paused] :is(.intro-title, .intro-name).show[data-mobile-shine-visible] {
+      animation-play-state: running, paused;
+    }
+  }
+
+  @keyframes mobileHeadingShine {
+    from { background-position: 100% 0; }
+    13%, to { background-position: 0 0; }
+  }
+}
+
 /* Central tuning: radius/size in px, lag/fade in ms, strength from 0 to 1. */
 @media (min-width: 1001px) {
   :root {
@@ -7,9 +86,6 @@
     --heading-shine-height: 75px;
     --heading-shine-lag: 10;
     --heading-shine-fade: 650;
-    --heading-shine-copper: color-mix(in srgb, var(--color-accent-red) 15%, var(--color-text));
-    --heading-shine-silver: color-mix(in srgb, var(--color-text) 85%, white);
-    --heading-shine-mint: color-mix(in srgb, var(--color-accent-green) 60%, var(--color-text));
   }
 }
 

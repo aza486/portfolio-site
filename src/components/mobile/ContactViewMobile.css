@@ -1,12 +1,5 @@
 .contact-mobile{
 
-    min-height:100dvh;
-
-    background:var(--color-background);
-
-    padding:var(--space-md);
-    padding-bottom:0;
-
     display:flex;
     flex-direction:column;
 }
@@ -40,7 +33,7 @@
     text-decoration:none;
     color:inherit;
 
-    border-bottom:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid var(--surface-divider-blue);
 
     transition:
         transform .25s ease,
@@ -62,7 +55,7 @@
 .contact-mobile-item:active
 .contact-mobile-icon{
 
-    border-color:var(--color-accent-red);
+    --mobile-contact-ring: var(--surface-frame-red);
 
     color:var(--color-accent-red);
 
@@ -74,13 +67,8 @@
 .contact-mobile-text h3{
 
     color:var(--color-accent-red);
-
-}
-
-.contact-mobile-item:active
-.contact-mobile-text p{
-
-    opacity:1;
+    --mobile-heading-base: var(--color-accent-red);
+    --mobile-heading-light: var(--heading-shine-copper);
 
 }
 
@@ -91,10 +79,11 @@
 
     border-radius:50%;
 
-    border:2px solid rgba(255, 255, 255, 0.5);
+    border:2px solid transparent;
     box-shadow: var(--shadow);
 
-    background:var(--color-accent-darkblue);
+    background:linear-gradient(var(--mesh-midnight), var(--mesh-midnight)) padding-box,
+        var(--mobile-contact-ring, var(--surface-frame-silver)) border-box;
 
     display:flex;
     justify-content:center;
@@ -116,6 +105,8 @@
 
     display:flex;
     flex-direction:column;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .contact-mobile-text h3{
@@ -137,39 +128,11 @@
 
     margin-top:.2rem;
 
-    color:rgba(255,255,255,.72);
+    color:var(--surface-secondary-text);
 
     font-size:var(--fs-small);
 
     transition:color .25s ease;
-}
-
-/* Hover */
-
-.contact-mobile-item:hover{
-
-    transform:translateX(6px);
-
-}
-
-.contact-mobile-item:hover .contact-mobile-icon{
-
-    border-color:var(--color-accent-red);
-
-    color:var(--color-accent-red);
-
-}
-
-.contact-mobile-item:hover .contact-mobile-text h3{
-
-    color:var(--color-accent-red);
-
-}
-
-.contact-mobile-item:hover .contact-mobile-text p{
-
-    color:white;
-
 }
 
 /* Portrait */
@@ -226,7 +189,7 @@
 
     .contact-mobile-item:hover .contact-mobile-icon{
 
-        border-color:var(--color-accent-red);
+        --mobile-contact-ring: var(--surface-frame-red);
         color:var(--color-accent-red);
 
     }
@@ -234,6 +197,8 @@
     .contact-mobile-item:hover .contact-mobile-text h3{
 
         color:var(--color-accent-red);
+        --mobile-heading-base: var(--color-accent-red);
+        --mobile-heading-light: var(--heading-shine-copper);
 
     }
 

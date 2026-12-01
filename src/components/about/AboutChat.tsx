@@ -25,9 +25,10 @@ function Message({ visitor = false, animate = false, children }: {
   );
 }
 
-function StreamingAnswer({ question, onFinish }: {
+function StreamingAnswer({ question, onFinish, mobile }: {
   question: AboutChatQuestion;
   onFinish: (question: AboutChatQuestion) => void;
+  mobile: boolean;
 }) {
   const [text, setText] = useState("");
 
@@ -36,8 +37,11 @@ function StreamingAnswer({ question, onFinish }: {
     const words = question.answer.split(/\s+/);
     let timer: number;
     let nextWord = 0;
+    let finished = false;
 
     const finish = () => {
+      if (finished) return;
+      finished = true;
       window.clearTimeout(timer);
       onFinish(question);
     };
@@ -53,14 +57,24 @@ function StreamingAnswer({ question, onFinish }: {
     const onMotionChange = () => {
       if (motion.matches) finish();
     };
+    const onVisibilityChange = () => {
+      window.clearTimeout(timer);
+      if (!document.hidden && !finished) {
+        timer = window.setTimeout(revealWord, nextWord === 0 ? 490 : 32);
+      }
+    };
 
-    timer = window.setTimeout(motion.matches ? finish : revealWord, motion.matches ? 0 : 490);
+    if (!mobile || !document.hidden || motion.matches) {
+      timer = window.setTimeout(motion.matches ? finish : revealWord, motion.matches ? 0 : 490);
+    }
     motion.addEventListener("change", onMotionChange);
+    if (mobile) document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       window.clearTimeout(timer);
       motion.removeEventListener("change", onMotionChange);
+      if (mobile) document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [question, onFinish]);
+  }, [question, onFinish, mobile]);
 
   return (
     <div aria-hidden="true">
@@ -71,7 +85,7 @@ function StreamingAnswer({ question, onFinish }: {
   );
 }
 
-export default function AboutChat() {
+export default function AboutChat({ mobile = false }: { mobile?: boolean } = {}) {
   const [history, setHistory] = useState(INITIAL_HISTORY);
   const [pending, setPending] = useState<AboutChatQuestion | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -166,7 +180,7 @@ export default function AboutChat() {
   }
 
   return (
-    <div className="about-chat" role="region" aria-labelledby={titleId}>
+    <div className={`about-chat${mobile ? " about-chat--mobile" : ""}`} role="region" aria-labelledby={titleId}>
       <div className="about-chat-header">
         <LuSparkles aria-hidden="true" />
         <span id={titleId}>Über mich – Assistent</span>
@@ -220,7 +234,7 @@ export default function AboutChat() {
             <Fragment key={question.id}>
               <Message visitor animate={index > 0}>{question.question}</Message>
               {question === pending
-                ? <StreamingAnswer question={question} onFinish={finishAnswer} />
+                ? <StreamingAnswer question={question} onFinish={finishAnswer} mobile={mobile} />
                 : <Message>{question.answer}</Message>}
             </Fragment>
           ))}

@@ -1,3 +1,9 @@
+@keyframes featuredSweep {
+    from { transform: translateX(-75%); opacity: 0; }
+    15%, 75% { opacity: 1; }
+    to { transform: translateX(75%); opacity: 0; }
+}
+
 .view-enter{
 
     animation:viewEnter .78s ease forwards;

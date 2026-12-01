@@ -78,7 +78,8 @@ button.tech-token:focus { outline: none; }
   .tech-mode-skills .tech-loop { height: 84px; margin-top: 0; overflow: hidden; }
   .tech-mode-skills .tech-ring-progress { stroke-dashoffset: var(--ring-offset); }
   .tech-mode-skills .tech-percent { bottom: auto; top: 64px; opacity: 1; }
-  .tech-detail-mobile .tech-detail { width: 100%; box-sizing: border-box; }
+  .tech-detail-mobile .tech-detail { width: 100%; box-sizing: border-box; background: var(--mesh-midnight); }
+  .tech-detail-mobile .tech-missing { color: var(--surface-secondary-text); opacity: 1; }
   .tech-detail-mobile .tech-detail::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -97,6 +98,12 @@ button.tech-token:focus { outline: none; }
 .tech-mode-project .tech-ring img { width: 25px; height: 25px; }
 /* Keep the line at 1.75 screen pixels despite the shared 60-unit SVG viewBox. */
 .tech-mode-project .tech-ring circle { stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+
+@media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
+  .tech-mode-skills .tech-loop { overflow-x: auto; height: calc(84px + 1rem); }
+  .tech-mode-project .tech-loop { height: calc(38px + 1rem); }
+  .tech-loop { scrollbar-width: thin; }
+}
 
 /* One desktop setting for both skills and compact project rings. */
 @media (min-width: 1001px) {

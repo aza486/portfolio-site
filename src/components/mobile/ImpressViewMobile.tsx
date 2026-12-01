@@ -1,5 +1,3 @@
-import "./DatenschutzViewMobile.css";
-
 import ImpressumView from "../home/ImpressView";
 
 import type { MobileViewState } from "../../types/viewState";
@@ -18,6 +16,7 @@ function ImpressumViewMobile({
 
       <button
         className="mobile-close"
+        aria-label="Impressum schließen"
         onClick={() => onNavigate("home")}
       >
         ✕
