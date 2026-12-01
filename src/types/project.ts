@@ -10,6 +10,7 @@ export interface ProjectImage {
 
 export interface Project {
   id: string;
+  featured?: boolean;
 
   title: string;
 

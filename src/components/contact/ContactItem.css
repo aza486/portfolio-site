@@ -131,7 +131,13 @@
     }
 
     .contact-view .contact-icon {
-        --contact-ring-background: var(--surface-frame-green);
+        --contact-ring-background: linear-gradient(125deg,
+            var(--color-text),
+            var(--color-text) 24%,
+            color-mix(in srgb, var(--color-text) 90%, white) 39%,
+            var(--color-text) 62%,
+            color-mix(in srgb, var(--color-text) 85%, #aeb8c6) 80%,
+            var(--color-text));
         position: relative;
         border-color: transparent;
     }

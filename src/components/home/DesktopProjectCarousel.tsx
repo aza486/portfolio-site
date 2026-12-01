@@ -5,32 +5,36 @@ import type { Project } from "../../types/project";
 import ProjectCard from "./ProjectCard";
 import "./DesktopProjectCarousel.css";
 import { projectIndex, cardPose, snapDirection, carouselEase } from "./carouselMath";
+import { initialFeaturedCenter, featuredOccurrence, canHighlight } from "./featuredCarousel";
 
 interface Props {
   projects: Project[];
   onProjectClick: (project: Project) => void;
   active: boolean;
+  introComplete?: boolean;
 }
 
 // Unbounded occurrence indices allow the three-project loop to cross its seam
 // without recycling a visible DOM node during a transition.
 
-export default function DesktopProjectCarousel({ projects, onProjectClick, active }: Props) {
+export default function DesktopProjectCarousel({ projects, onProjectClick, active, introComplete = active }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const engine = useRef<{ paint: () => void; resetIdle: () => void } | null>(null);
-  const [center, setCenter] = useState(1);
-  const settledPosition = useRef(1);
+  const [center, setCenter] = useState(() => initialFeaturedCenter(projects));
+  const settledPosition = useRef(center);
   const [paused, setPaused] = useState(false);
-  const configuration = useRef({ active, paused });
+  const configuration = useRef({ active, paused, introComplete });
   const count = projects.length;
   const looping = count >= 3;
   const indices = looping ? Array.from({ length: 7 }, (_, i) => center + i - 3) : projects.map((_, i) => i);
 
   useLayoutEffect(() => { engine.current?.paint(); }, [center]);
   useLayoutEffect(() => {
-    configuration.current = { active, paused };
+    configuration.current.active = active;
+    configuration.current.paused = paused;
     engine.current?.resetIdle();
   }, [active, paused]);
+  useLayoutEffect(() => { configuration.current.introComplete = introComplete; }, [introComplete]);
 
   useEffect(() => {
     const element = root.current;
@@ -49,6 +53,40 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
     let wheelTime = 0;
     let wheelStep = 0;
     let suppressClick = false;
+    const initial = initialFeaturedCenter(projects);
+    let initialPending = settled === initial;
+    let automaticMove = false;
+    let highlight: { node: HTMLElement; grow: Animation } | null = null;
+    const ending = new Set<Animation>();
+    const cancelHighlight = (immediate = false) => {
+      if (!highlight) return;
+      const { node, grow } = highlight;
+      highlight = null;
+      const transform = getComputedStyle(node).transform;
+      grow.cancel();
+      node.classList.remove("is-featured");
+      node.classList.add("featured-ending");
+      if (!immediate) {
+        const returnAnimation = node.animate([{ transform }, { transform: "scale(1)" }], { duration: 180, easing: "ease-out" });
+        ending.add(returnAnimation);
+        returnAnimation.onfinish = () => { ending.delete(returnAnimation); node.classList.remove("featured-ending"); };
+      } else node.classList.remove("featured-ending");
+    };
+    const startHighlight = (index: number) => {
+      if (!canHighlight({ desktop: desktop.matches, reduced: reduced.matches, hidden: document.hidden, hovered, focused, dragging: !!drag, queued: !!queued, introComplete: configuration.current.introComplete })) return;
+      if (!projects[projectIndex(index, count)]?.featured) return;
+      const node = element.querySelector<HTMLElement>(`[data-index="${index}"] .carousel-highlight`);
+      if (!node) return;
+      cancelHighlight();
+      const style = getComputedStyle(element);
+      const duration = parseFloat(style.getPropertyValue("--featured-grow-duration"));
+      const scale = parseFloat(style.getPropertyValue("--featured-scale"));
+      node.classList.remove("featured-ending");
+      node.classList.add("is-featured");
+      const grow = node.animate([{ transform: "scale(1)", offset: 0 }, { transform: `scale(${scale})`, offset: .36 }, { transform: "scale(1)", offset: 1 }], { duration, easing: "cubic-bezier(.22,.61,.36,1)" });
+      highlight = { node, grow };
+      grow.onfinish = () => { if (highlight?.grow === grow) { highlight = null; node.classList.remove("is-featured"); } };
+    };
     let drag: { id: number; y: number; start: number; lastY: number; time: number; velocity: number; moved: boolean } | null = null;
     const slots = () => Array.from(element.querySelectorAll<HTMLElement>(".carousel-measure"));
     const paint = () => {
@@ -69,10 +107,14 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       });
     };
     const finish = (target: number) => {
+      const candidate = featuredOccurrence(settled, target, initial, initialPending, automaticMove);
+      if (target !== settled) initialPending = false;
+      automaticMove = false;
       position = settled = settledPosition.current = target;
       animating = false;
       paint();
       setCenter(target);
+      if (candidate !== null) startHighlight(candidate);
       if (queued) {
         const direction = queued;
         queued = 0;
@@ -93,25 +135,30 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       };
       frame = requestAnimationFrame(tick);
     };
-    const requestMove = (direction: number) => {
+    const requestMove = (direction: number, automatic = false) => {
       if (!desktop.matches || !looping || drag) return;
+      cancelHighlight();
+      if (!automatic) automaticMove = false;
       lastInteraction = performance.now();
       if (animating) { queued = direction; return; }
+      automaticMove = automatic;
       animate(settled + direction);
     };
     engine.current = { paint, resetIdle: () => { lastInteraction = performance.now(); } };
     paint();
     const observer = new ResizeObserver(paint);
     observer.observe(element);
-    const enter = () => { hovered = true; };
+    const enter = () => { hovered = true; automaticMove = false; cancelHighlight(); };
     const leave = () => { hovered = false; lastInteraction = performance.now(); };
-    const focus = () => { focused = true; };
+    const focus = () => { focused = true; automaticMove = false; cancelHighlight(); };
     const blur = (event: FocusEvent) => {
       focused = element.contains(event.relatedTarget as Node | null);
       lastInteraction = performance.now();
     };
     const wheel = (event: WheelEvent) => {
       if (!desktop.matches || !looping || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      cancelHighlight();
+      automaticMove = false;
       const now = performance.now();
       // A fresh gesture may navigate; momentum tails are allowed to scroll
       // the page after a short consumption window, avoiding a scroll trap.
@@ -128,6 +175,8 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       }
     };
     const down = (event: PointerEvent) => {
+      cancelHighlight();
+      automaticMove = false;
       if (!desktop.matches || !looping || event.button !== 0 || (event.target as Element).closest(".carousel-controls")) return;
       lastInteraction = performance.now();
       suppressClick = false;
@@ -167,6 +216,7 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       animate(settled + direction);
     };
     const click = (event: MouseEvent) => {
+      cancelHighlight();
       if (suppressClick && event.detail !== 0) { event.preventDefault(); event.stopPropagation(); suppressClick = false; }
     };
     const key = (event: KeyboardEvent) => {
@@ -177,8 +227,10 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
         requestMove(event.key === "ArrowDown" ? 1 : -1);
       }
     };
-    const visibility = () => { lastInteraction = performance.now(); };
+    const visibility = () => { lastInteraction = performance.now(); automaticMove = false; cancelHighlight(true); };
     const breakpoint = () => {
+      automaticMove = false;
+      cancelHighlight(true);
       cancelAnimationFrame(frame);
       drag = null;
       queued = 0;
@@ -200,9 +252,11 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
     desktop.addEventListener("change", breakpoint);
     reduced.addEventListener("change", breakpoint);
     const timer = window.setInterval(() => {
-      if (configuration.current.active && desktop.matches && !configuration.current.paused && !reduced.matches && !document.hidden && !hovered && !focused && !drag && !animating && performance.now() - lastInteraction >= 7000) requestMove(1);
+      if (configuration.current.active && desktop.matches && !configuration.current.paused && !reduced.matches && !document.hidden && !hovered && !focused && !drag && !animating && performance.now() - lastInteraction >= 7000) requestMove(1, true);
     }, 100);
     return () => {
+      cancelHighlight(true);
+      ending.forEach(animation => animation.cancel());
       cancelAnimationFrame(frame);
       clearInterval(timer);
       observer.disconnect();
@@ -222,7 +276,7 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       desktop.removeEventListener("change", breakpoint);
       reduced.removeEventListener("change", breakpoint);
     };
-  }, [count, looping]);
+  }, [count, looping, projects]);
 
   return <div ref={root} className="desktop-project-carousel" role="region" aria-roledescription="Karussell" aria-label="Projekte" tabIndex={0}>
     <div className="project-sidebar-list carousel-measures" aria-hidden="true" inert>
@@ -233,7 +287,10 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
         const project = projects[projectIndex(index, count)];
         const hidden = looping && Math.abs(index - center) > 1;
         return <div className="carousel-occurrence" data-index={index} key={index} inert={hidden} aria-hidden={hidden}>
-          <ProjectCard project={project} onClick={() => onProjectClick(project)} />
+          <div className="carousel-highlight">
+            <ProjectCard project={project} onClick={() => onProjectClick(project)} />
+            <span className="featured-light" aria-hidden="true" />
+          </div>
         </div>;
       })}
     </div>

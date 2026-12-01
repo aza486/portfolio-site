@@ -1,4 +1,5 @@
 import type { Project } from "../types/project";
+import { desktopProjectOrder } from "./projectOrder";
 
 import libreDeskCover from "../assets/projects/KI_Antwort.webp";
 import libreDesk2 from "../assets/projects/n8n_Workflow.webp";
@@ -16,7 +17,18 @@ import wireframessmart2 from "../assets/projects/WireframesSmartphone2.webp";
 import wireframesdesktop1 from "../assets/projects/WireframesDesktop.webp";
 import wireframesdesktop2 from "../assets/projects/WireframesDesktop2.webp";
 
-import fitknightcover from "../assets/projects/FitKnighCover.webp";
+import artScreen1 from "../assets/projects/ArtScreen1.webp";
+import artScreen2 from "../assets/projects/ArtScreen2.webp";
+import artWireframes from "../assets/projects/ArtWireframes.webp";
+
+import PBXdownloaderCover from "../assets/projects/PBXDownloaderCover.webp";
+import pbxdownload from "../assets/projects/PBXdownloader.webp";
+
+import FitKnightCover from "../assets/projects/FitKnightCover.webp";
+import FitKnightScreens from "../assets/projects/FitKnightScreens.webp";
+import FitKnightColors from "../assets/projects/FitKnightColors.webp";
+import FitKnightFirstDesigns from "../assets/projects/FitKnightFirstDesigns.webp";
+import FitKnightGameloop from "../assets/projects/FitKnightGameloop.webp";
 
 
 import { techStackMap } from "./techStack";
@@ -24,6 +36,7 @@ import { techStackMap } from "./techStack";
 export const projects: Project[] = [
   {
     id: "project-a",
+    featured: true,
 
     title: "KI Mail Automatisierung",
 
@@ -77,6 +90,7 @@ export const projects: Project[] = [
 
   {
     id: "project-b",
+    featured: true,
 
     title: "Profotolab: E-Commerce Plattform",
 
@@ -205,16 +219,14 @@ export const projects: Project[] = [
     title: "FitKnight: Gamified Fitness App",
 
     shortDescription:
-      "Konzeption eines mobilen Exergames zur nachhaltigen Bewegungsmotivation von Jugendlichen im Alter von 12 bis 14 Jahren. Im Rahmen meiner Bachelorarbeit entstand ein wissenschaftlich fundiertes App-Konzept mit Gamification-Mechanismen, Rollenspielelementen und einem interaktiven UI/UX-Prototyp.",
+      "Konzeption eines mobilen Exergames zur nachhaltigen Bewegungsmotivation von Jugendlichen im Alter von 12 bis 14 Jahren.",
 
     responsibilities: [
       "Wissenschaftliche Recherche zu Motivation und Bewegungsverhalten",
       "Zielgruppenanalyse und Anforderungsdefinition",
       "Konzeption der Spielmechaniken und Belohnungssysteme",
-      "Entwicklung der Informationsarchitektur und User Flows",
       "Wireframing und visuelle Gestaltung",
       "Interaktiven High-Fidelity-Prototyp entwickelt",
-      "Konzeption eines adaptiven Schwierigkeitssystems",
     ],
 
     features: [
@@ -225,42 +237,40 @@ export const projects: Project[] = [
       "Sammelkarten und virtuelle Belohnungen",
       "Soziale Interaktion und Kartentausch",
       "Konzept zur Bewegungserfassung über Smartphone-Sensoren",
-      "Interaktiver App-Prototyp in Adobe XD",
     ],
 
     techIcons: [
       techStackMap["Adobe XD"],
+      techStackMap["Photoshop"],
+      techStackMap["Illustrator"],
+      techStackMap["openAI"],
     ],
 
     images: [
       {
-        src: fitknightcover,
+        src: FitKnightCover,
         title: "FitKnight – App-Design und Produktkonzept",
       },
       {
-        src: wireframessmart1,
-        title: "UX-Research und Zielgruppenanalyse",
+        src: FitKnightScreens,
+        title: "FitKnight – Bildschirmmockups",
       },
       {
-        src: wireframessmart2,
-        title: "Informationsarchitektur und User Flows",
+        src: FitKnightColors,
+        title: "FitKnight – Farbkonzept",
       },
       {
-        src: wireframessmart1,
-        title: "Entwicklung der ersten Wireframes",
+        src: FitKnightFirstDesigns,
+        title: "FitKnight – Erste Designiterationen",
       },
       {
-        src: wireframessmart2,
-        title: "High-Fidelity UI und visuelles Design",
-      },
-      {
-        src: portfoliocover,
-        title: "Interaktiver Adobe XD Prototyp",
+        src: FitKnightGameloop,
+        title: "FitKnight – Spielloop Konzept Skizze",
       },
     ],
 
-    ctaLabel: "",
-    ctaUrl: "",
+    ctaLabel: "Zum Prototyp →",
+    ctaUrl: "https://xd.adobe.com/view/4542360f-610c-4595-af40-eead46651a86-1011/",
   },
 
   {
@@ -339,7 +349,7 @@ export const projects: Project[] = [
     title: "PBX Downloader",
 
     shortDescription:
-      "Entwicklung eines Python-basierten Automatisierungstools zum gebündelten Herunterladen von Kundenbildern aus Printbox-Projekten. Das Tool ersetzt zeitaufwendige manuelle Arbeitsschritte durch einen automatisierten, benutzerfreundlichen Downloadprozess.",
+      "Python-basiertes Automatisierungstools zum gebündelten Herunterladen von Kundenbildern aus Printbox-Projekten.",
 
     responsibilities: [
       "Analyse und Optimierung bestehender Arbeitsprozesse",
@@ -351,7 +361,6 @@ export const projects: Project[] = [
     features: [
       "Automatisierter Download vollständiger Bildprojekte",
       "Unterstützung mehrerer Printbox-Instanzen",
-      "Benutzerdefinierte Auswahl des Speicherorts",
       "Fortschrittsanzeige während des Downloads",
       "Reduzierung wiederkehrender manueller Arbeitsschritte",
     ],
@@ -366,29 +375,18 @@ export const projects: Project[] = [
 
     images: [
       {
-        src: profotoPBX,
+        src: PBXdownloaderCover,
+        title: "PBX Downloader – Zeitersparnis durch Automatisierung",
+      },
+      {
+        src: pbxdownload,
         title: "PBX Downloader – Benutzeroberfläche",
       },
-      {
-        src: profoto_editor,
-        title: "Ursprünglicher manueller Downloadprozess",
-      },
-      {
-        src: libreDesk3,
-        title: "API-Integration und Downloadlogik",
-      },
-      {
-        src: profotoPBX,
-        title: "Automatisierter Download mit Fortschrittsanzeige",
-      },
-      {
-        src: libreDesk2,
-        title: "Zeitersparnis durch Prozessautomatisierung",
-      },
+
     ],
 
-    ctaLabel: "",
-    ctaUrl: "",
+    ctaLabel: "Github Repo →",
+    ctaUrl: "https://github.com/aza486/pbx-downloader",
   },
 
   {
@@ -419,28 +417,21 @@ export const projects: Project[] = [
       techStackMap["Adobe XD"],
       techStackMap["Photoshop"],
       techStackMap["Illustrator"],
+      techStackMap["openAI"],
     ],
 
     images: [
       {
-        src: portfoliocover,
+        src: artScreen1,
         title: "Kunstgalerie – Website Design",
       },
       {
-        src: wireframesdesktop1,
+        src: artScreen2,
         title: "Corporate Design und visuelle Identität",
       },
       {
-        src: wireframesdesktop1,
+        src: artWireframes,
         title: "Erste Wireframes und Layoutkonzepte",
-      },
-      {
-        src: wireframesdesktop2,
-        title: "High-Fidelity Desktop-Design",
-      },
-      {
-        src: portfoliocover,
-        title: "Interaktiver Website-Prototyp",
       },
     ],
 
@@ -448,3 +439,6 @@ export const projects: Project[] = [
     ctaUrl: "https://xd.adobe.com/view/384bc98f-dc88-4981-b034-1197c3e88e7b-6d18/",
   },
 ];
+
+// Desktop presentation order; mobile keeps its existing project sequence.
+export const desktopProjects = desktopProjectOrder(projects);

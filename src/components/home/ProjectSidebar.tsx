@@ -1,4 +1,4 @@
-import { projects } from "../../data/projects";
+import { desktopProjects } from "../../data/projects";
 import type { Project } from "../../types/project";
 
 import DesktopProjectCarousel from "./DesktopProjectCarousel";
@@ -30,7 +30,7 @@ function ProjectSidebar({
     >
       <h2 className="cursor-shine cursor-shine--mint">Projekte</h2>
 
-      <DesktopProjectCarousel projects={projects} onProjectClick={onProjectClick} active={visible} />
+      <DesktopProjectCarousel projects={desktopProjects} onProjectClick={onProjectClick} active={visible} introComplete={timeline === undefined || timeline >= 9} />
     </aside>
   );
 }
