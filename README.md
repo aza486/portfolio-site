@@ -111,3 +111,41 @@ Validation (2026-11-30):
 - Browser verification was attempted but the browser access host was unavailable.
   Visual layout, hover reflections, real wheel/trackpad and drag behavior, responsive
   switching, timing, and browser-console checks still require interactive verification.
+
+## Cursor-reactive desktop headings
+
+`src/hooks/useHeadingShine.ts` controls only the HomeView name, the two hero text
+spans, and the About, Techstack and Projects headings. It waits for their existing
+reveal animations; both hero spans must finish before the headline can reflect.
+`HomeView.tsx` provides the scoped root. No shared heading markup, layout, mobile
+components or existing animation timings are changed.
+
+Tune the desktop parameters in `src/styles/headingShine.css`:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `--heading-shine-radius` | `150` | Activation distance outside actual text, in pixels |
+| `--heading-shine-strength` | `.45` | Maximum reflection opacity, from 0 to 1 |
+| `--heading-shine-width` | `180px` | Horizontal radius of the elliptical light |
+| `--heading-shine-height` | `70px` | Vertical radius of the elliptical light |
+| `--heading-shine-lag` | `100` | Position interpolation time constant in milliseconds; larger means slower |
+| `--heading-shine-fade` | `350` | Full intensity fade duration in milliseconds |
+
+Copper, silver and mint highlights are derived from the established accent/text
+colors in the same file. At rest the effect removes its active styling entirely,
+restoring the original text color. It uses no text transforms, extra filters,
+shadows, duplicate text or background layers outside the letters.
+
+One central mouse-pointer listener drives a shared, on-demand RAF loop without
+React state updates. Text fragment geometry is cached and invalidated on resize,
+scroll, font loading, and completion of the relevant reveal animations. Unrelated
+portrait animations do not invalidate the cache. Interpolation converges exactly,
+so a stationary pointer does not keep the loop running. Window exit fades the
+reflection; blur and tab hiding clear it immediately. Reduced motion, coarse
+pointers and mobile disable the effect, with listener/frame cleanup on unmount.
+
+Validation: production build and all 12 tests passed, including four focused
+proximity/interpolation/fade tests in `tests/headingShine.test.mjs`. Targeted ESLint
+for the hook, math helpers and HomeView passed. Browser access was attempted but
+reported `The browser access host is unavailable`; visual browser compatibility
+and rendering performance alongside the existing animations remain unverified.

@@ -1,10 +1,12 @@
 import "./HomeView.css";
+import "../../styles/headingShine.css";
+import { useHeadingShine } from "../../hooks/useHeadingShine";
 
 import HeroSection from "./HeroSection";
 import ProfileSection from "./profile/ProfileSection";
 import ProjectSidebar from "./ProjectSidebar";
 import type { Project } from "../../types/project";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import profile from "../../assets/profile/profile.webp";
 import wave1 from "../../assets/profile/wave1.webp";
@@ -21,6 +23,8 @@ interface HomeViewProps {
 function HomeView({ onAbout, onContact, onProjectClick }: HomeViewProps) {
 
   const [timeline, setTimeline] = useState(0);
+  const shineRoot = useRef<HTMLDivElement>(null);
+  useHeadingShine(shineRoot);
 
 
 useEffect(() => {
@@ -79,7 +83,7 @@ useEffect(() => {
 
   return (
     
-    <div className="home-view">
+    <div className="home-view" ref={shineRoot}>
       <header className="home-header">
         <HeroSection 
         timeline={timeline} 

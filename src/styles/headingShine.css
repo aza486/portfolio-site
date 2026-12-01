@@ -1,0 +1,35 @@
+/* Central tuning: radius/size in px, lag/fade in ms, strength from 0 to 1. */
+@media (min-width: 1001px) {
+  :root {
+    --heading-shine-radius: 1000;
+    --heading-shine-strength: 1;
+    --heading-shine-width: 75px;
+    --heading-shine-height: 75px;
+    --heading-shine-lag: 10;
+    --heading-shine-fade: 650;
+    --heading-shine-copper: color-mix(in srgb, var(--color-accent-red) 15%, var(--color-text));
+    --heading-shine-silver: color-mix(in srgb, var(--color-text) 85%, white);
+    --heading-shine-mint: color-mix(in srgb, var(--color-accent-green) 60%, var(--color-text));
+  }
+}
+
+/* No color or geometry override at rest. Existing reveal masks stay untouched. */
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) and (color: color-mix(in srgb, red, transparent)) {
+    .cursor-shine--copper { --shine-highlight: var(--heading-shine-copper); }
+    .cursor-shine--silver { --shine-highlight: var(--heading-shine-silver); }
+    .cursor-shine--mint { --shine-highlight: var(--heading-shine-mint); }
+
+    .cursor-shine[data-shine-active="true"] {
+      background-image:
+        radial-gradient(ellipse var(--heading-shine-width) var(--heading-shine-height) at var(--shine-x) var(--shine-y),
+          color-mix(in srgb, var(--shine-highlight) calc(var(--shine-intensity) * var(--heading-shine-strength) * 100%), transparent), transparent 100%),
+        linear-gradient(var(--shine-base), var(--shine-base));
+      background-repeat: no-repeat;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}

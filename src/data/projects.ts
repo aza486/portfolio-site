@@ -358,10 +358,10 @@ export const projects: Project[] = [
 
     techIcons: [
       techStackMap["Python"],
-      techStackMap["OpenAI"],
+      techStackMap["openAI"],
       techStackMap["Git"],
-      techStackMap["HTML5"],
       techStackMap["JavaScript"],
+      techStackMap["HTML5"],
     ],
 
     images: [
