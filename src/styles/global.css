@@ -61,7 +61,7 @@ button {
   font: inherit;
 }
 
-/* Desktop mesh: one static body background, no filters or extra paint layers. */
+/* Desktop mesh: one static root background, including the scrollable canvas. */
 @media (min-width: 1001px) {
   :root {
     --mesh-base: #0b1326;
@@ -100,11 +100,8 @@ button {
     --mesh-vignette-start: 30%;
     --mesh-base-angle: 125deg;
 
-    /* The root provides only the solid fallback; the mesh is painted once. */
-    background: var(--mesh-base);
-  }
-
-  body {
+    /* A fixed positioning area keeps the mesh covering every scrolled viewport,
+       even when visual overflow extends beyond the root/body layout boxes. */
     background:
       radial-gradient(ellipse var(--mesh-vignette-size) at var(--mesh-vignette-position),
         transparent var(--mesh-vignette-start), color-mix(in srgb, var(--mesh-vignette-color) var(--mesh-vignette-intensity), transparent) 100%),
@@ -119,6 +116,12 @@ button {
       linear-gradient(var(--mesh-base-angle), var(--mesh-base), var(--mesh-midnight) 48%, var(--mesh-ocean));
     background-color: var(--mesh-base);
     background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: 100% 100%;
+  }
+
+  body {
+    background: transparent;
   }
 }
 
