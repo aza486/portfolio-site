@@ -79,6 +79,18 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
+@media (min-width: 1001px) {
+  .contact-button {
+    background: var(--surface-assistant-background);
+    border-radius: 12px;
+  }
+
+  .contact-button,
+  .contact-button:hover {
+    box-shadow: none;
+  }
+}
+
 /* ===========================
    DESKTOP TIMELINE
    =========================== */

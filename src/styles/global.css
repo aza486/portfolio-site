@@ -129,6 +129,7 @@ button {
 @media (min-width: 1001px) {
   :root {
     --surface-frame-width: 3px;
+    --surface-assistant-background: linear-gradient(115deg, #335e8c, #3b6594);
     --surface-frame-green: linear-gradient(125deg,
       var(--color-accent-green),
       var(--color-accent-green) 24%,
