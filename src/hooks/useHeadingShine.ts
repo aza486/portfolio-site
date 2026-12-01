@@ -27,7 +27,7 @@ export function useHeadingShine(rootRef: RefObject<HTMLDivElement | null>) {
 
     const eligibility = matchMedia("(min-width: 1001px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     const headings: Heading[] = [];
-    const add = (selector: string, revealSelector: string, animation: string, visibleClass: string, tone: string) => {
+    const add = (selector: string, revealSelector: string, animation: string, visibleClass: string) => {
       const elements = Array.from(root.querySelectorAll<HTMLElement>(selector));
       for (const element of elements) {
         // Both independently revealed hero spans must finish before either shines.
@@ -35,16 +35,15 @@ export function useHeadingShine(rootRef: RefObject<HTMLDivElement | null>) {
           [element.closest<HTMLElement>(revealSelector)].filter((value): value is HTMLElement => value !== null);
         if (!reveals.length) continue;
         element.style.setProperty("--shine-base", getComputedStyle(element).color);
-        element.classList.add("cursor-shine", `cursor-shine--${tone}`);
         headings.push({ element, reveals, animation, visibleClass, ready: false,
           fragments: [], left: 0, top: 0, x: 0, y: 0, intensity: 0, positioned: false });
       }
     };
-    add(".hero-name", ".hero-name", "heroName", "show", "silver");
-    add(".hero-title > span", ".intro-title", "heroReveal", "show", "copper");
-    add(".profile-content > .about-content > .about-title", ".about-content", "aboutContentReveal", "about-content-show", "mint");
-    add(".profile-content > .tech-stack > h2", ".tech-stack", "profileContentReveal", "tech-stack-show", "mint");
-    add(".project-sidebar > h2", ".project-sidebar", "projectSidebarReveal", "project-sidebar-show", "mint");
+    add(".hero-name", ".hero-name", "heroName", "show");
+    add(".hero-title > span", ".intro-title", "heroReveal", "show");
+    add(".profile-content > .about-content > .about-title", ".about-content", "aboutContentReveal", "about-content-show");
+    add(".profile-content > .tech-stack > h2", ".tech-stack", "profileContentReveal", "tech-stack-show");
+    add(".project-sidebar > h2", ".project-sidebar", "projectSidebarReveal", "project-sidebar-show");
 
     let active = false;
     let disposed = false;
@@ -198,7 +197,6 @@ export function useHeadingShine(rootRef: RefObject<HTMLDivElement | null>) {
       document.fonts.removeEventListener("loadingdone", invalidate);
       eligibility.removeEventListener("change", sync);
       for (const { element } of headings) {
-        element.classList.remove("cursor-shine", "cursor-shine--silver", "cursor-shine--copper", "cursor-shine--mint");
         for (const property of ["--shine-base", "--shine-x", "--shine-y", "--shine-intensity"]) element.style.removeProperty(property);
       }
     };

@@ -31,7 +31,7 @@ function HeroSection({
 
   return (
     <div className="hero-section" >
-        <p className={`hero-name ${
+        <p className={`hero-name cursor-shine cursor-shine--silver ${
           nameVisible
             ? "intro-name show"
             : "intro-name"
@@ -44,8 +44,8 @@ function HeroSection({
             <span
                 className={
                     helloVisible
-                        ? "intro-title show"
-                        : "intro-title"
+                        ? "intro-title cursor-shine cursor-shine--copper show"
+                        : "intro-title cursor-shine cursor-shine--copper"
                 }
             >
                 Hallo
@@ -54,8 +54,8 @@ function HeroSection({
             <span
                 className={
                     titleVisible
-                        ? "intro-title show"
-                        : "intro-title"
+                        ? "intro-title cursor-shine cursor-shine--copper show"
+                        : "intro-title cursor-shine cursor-shine--copper"
                 }
             >
                 , ich bin Designer&Developer

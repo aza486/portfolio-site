@@ -444,7 +444,7 @@ export const projects: Project[] = [
       },
     ],
 
-    ctaLabel: "",
-    ctaUrl: "",
+    ctaLabel: "Zum Prototyp →",
+    ctaUrl: "https://xd.adobe.com/view/384bc98f-dc88-4981-b034-1197c3e88e7b-6d18/",
   },
 ];

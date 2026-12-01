@@ -28,7 +28,7 @@ function ProjectSidebar({
           : "project-sidebar-hidden"
       }`}
     >
-      <h2>Projekte</h2>
+      <h2 className="cursor-shine cursor-shine--mint">Projekte</h2>
 
       <DesktopProjectCarousel projects={projects} onProjectClick={onProjectClick} active={visible} />
     </aside>

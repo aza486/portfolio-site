@@ -186,7 +186,7 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
   );
 
   return <section className={`tech-stack ${timeline === undefined || timeline >= 6 ? "tech-stack-show" : "tech-stack-hidden"} tech-mode-${mode}`}>
-    {showTitle && <h2>Techstack</h2>}
+    {showTitle && <h2 className="cursor-shine cursor-shine--mint">Techstack</h2>}
     <div ref={viewport} className="tech-loop" aria-label="Technologien">
       <div ref={track} className="tech-loop-track">
         {[0, 1].map(part => <div ref={part === 0 ? group : undefined} className="tech-loop-group" key={part}>

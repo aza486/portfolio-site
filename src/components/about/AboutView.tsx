@@ -24,7 +24,7 @@ function AboutView({
           : "about-content-hidden"
       }`}
     >
-      <h2 className="about-title">
+      <h2 className="about-title cursor-shine cursor-shine--mint">
         Über mich
       </h2>
 
