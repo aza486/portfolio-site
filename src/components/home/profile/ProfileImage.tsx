@@ -6,7 +6,6 @@ import wave1 from "../../../assets/profile/wave1.webp";
 import wave2 from "../../../assets/profile/wave2.webp";
 
 import coffee from "../../../assets/profile/coffee.webp";
-import dab from "../../../assets/profile/dab.webp";
 import sleeping from "../../../assets/profile/sleeping.webp";
 import thinking from "../../../assets/profile/thinking.webp";
 import thumbsup from "../../../assets/profile/thumbsup.webp";
@@ -24,7 +23,6 @@ const images = [
 
 const idleImages = [
   coffee,
-  dab,
   sleeping,
   thinking,
   thumbsup,

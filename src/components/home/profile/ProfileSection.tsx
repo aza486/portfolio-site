@@ -25,7 +25,7 @@ function ProfileSection({
       </div>
 
       <div className="profile-content">
-        <AboutView>
+        <AboutView timeline={timeline}>
           <AboutChat />
         </AboutView>
 

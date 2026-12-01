@@ -198,7 +198,7 @@ export default function AboutChat() {
           <div className="about-chat-dropdown" id={menuId} role="menu" aria-label="Chat-Menü" hidden={!menuOpen}>
             <button type="button" ref={resetButton} role="menuitem" tabIndex={-1} onClick={reset}>
               <LuRotateCcw aria-hidden="true" />
-              Chat zurücksetzen
+              <span>Chat zurücksetzen</span>
             </button>
           </div>
         </div>
