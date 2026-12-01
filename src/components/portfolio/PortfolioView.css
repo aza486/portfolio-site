@@ -233,3 +233,43 @@
 
     transform: scale(1.1);
 }
+
+/* Desktop project details only; shared contact/legal overlays and mobile retain
+   their existing surfaces. No layout or gallery interaction rules are changed. */
+@media (min-width: 1001px) {
+  .portfolio-view {
+    background:
+      radial-gradient(ellipse at 82% 12%, color-mix(in srgb, var(--mesh-steel) 48%, transparent), transparent 68%),
+      radial-gradient(ellipse at 20% 85%, color-mix(in srgb, var(--mesh-ocean) 65%, transparent), transparent 72%),
+      linear-gradient(140deg, var(--mesh-midnight), var(--mesh-base));
+  }
+
+  .overlay-content.overlay-portfolio:has(> .portfolio-view) {
+    box-shadow: 0 0 24px rgb(0 0 0 / 24%);
+  }
+
+  .portfolio-view .portfolio-image {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--mesh-midnight), var(--mesh-midnight)) padding-box,
+      var(--surface-frame-green) border-box;
+  }
+
+  /* Match the HomeView's 3px painted ring without resizing the image box. */
+  .portfolio-view .portfolio-image::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    padding: var(--surface-frame-width);
+    border-radius: inherit;
+    background: var(--surface-frame-green);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .portfolio-view .project-button,
+  .portfolio-view .project-button:hover {
+    background: var(--surface-assistant-background);
+  }
+}
