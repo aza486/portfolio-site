@@ -124,3 +124,41 @@
     transform:translateX(8px);
 
 }
+
+@media (min-width: 1001px) {
+    .contact-view .contact-item {
+        border-bottom-color: var(--surface-divider-blue);
+    }
+
+    .contact-view .contact-icon {
+        --contact-ring-background: var(--surface-frame-green);
+        position: relative;
+        border-color: transparent;
+    }
+
+    /* A painted 3px ring preserves the existing icon box and centering. */
+    .contact-view .contact-icon::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        padding: var(--surface-frame-width);
+        border-radius: inherit;
+        background: var(--contact-ring-background);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    .contact-view .contact-item:hover .contact-icon {
+        --contact-ring-background: var(--surface-frame-red);
+        border-color: transparent;
+    }
+
+    .contact-view .contact-text span {
+        color: var(--surface-secondary-text);
+    }
+
+    .contact-view .contact-item:hover .contact-text span {
+        color: var(--color-accent-red);
+    }
+}

@@ -238,14 +238,11 @@
    their existing surfaces. No layout or gallery interaction rules are changed. */
 @media (min-width: 1001px) {
   .portfolio-view {
-    background:
-      radial-gradient(ellipse at 82% 12%, color-mix(in srgb, var(--mesh-steel) 48%, transparent), transparent 68%),
-      radial-gradient(ellipse at 20% 85%, color-mix(in srgb, var(--mesh-ocean) 65%, transparent), transparent 72%),
-      linear-gradient(140deg, var(--mesh-midnight), var(--mesh-base));
+    background: var(--surface-detail-background);
   }
 
   .overlay-content.overlay-portfolio:has(> .portfolio-view) {
-    box-shadow: 0 0 24px rgb(0 0 0 / 24%);
+    box-shadow: var(--surface-detail-shadow);
   }
 
   .portfolio-view .portfolio-image {

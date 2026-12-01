@@ -129,6 +129,13 @@ button {
 @media (min-width: 1001px) {
   :root {
     --surface-frame-width: 3px;
+    --surface-detail-background:
+      radial-gradient(ellipse at 82% 12%, color-mix(in srgb, var(--mesh-steel) 48%, transparent), transparent 68%),
+      radial-gradient(ellipse at 20% 85%, color-mix(in srgb, var(--mesh-ocean) 65%, transparent), transparent 72%),
+      linear-gradient(140deg, var(--mesh-midnight), var(--mesh-base));
+    --surface-detail-shadow: 0 0 24px rgb(0 0 0 / 24%);
+    --surface-divider-blue: #345675;
+    --surface-secondary-text: #bccfdf;
     --surface-assistant-background: linear-gradient(115deg, #335e8c, #3b6594);
     --surface-frame-green: linear-gradient(125deg,
       var(--color-accent-green),

@@ -333,7 +333,7 @@
 @media (min-width: 1001px) {
   .about-chat {
     --chat-silver: #52718f;
-    --chat-divider: #345675;
+    --chat-divider: var(--surface-divider-blue);
     --chat-accent: #80c4ef;
     --chat-navy: #14233b;
     --chat-blue-border: #548cb9;

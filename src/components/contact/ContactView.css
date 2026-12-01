@@ -73,3 +73,13 @@
 
     height:640px;
 }
+
+@media (min-width: 1001px) {
+    .contact-view {
+        background: var(--surface-detail-background);
+    }
+
+    .overlay-content.overlay-contact:has(> .contact-view) {
+        box-shadow: var(--surface-detail-shadow);
+    }
+}

@@ -345,28 +345,23 @@ export const projects: Project[] = [
       "Analyse und Optimierung bestehender Arbeitsprozesse",
       "Untersuchung von API-Endpunkten und Netzwerkkommunikation",
       "Entwicklung der Downloadlogik mit Python",
-      "Browser-Automatisierung mit Selenium",
-      "Implementierung einer Flask-basierten Benutzeroberfläche",
-      "Wiederverwendung authentifizierter Browser-Sitzungen",
-      "Implementierung einer dynamischen Fortschrittsanzeige",
       "Fehleranalyse und Stabilitätsoptimierung",
     ],
 
     features: [
       "Automatisierter Download vollständiger Bildprojekte",
-      "Integration der Printbox-API",
-      "Wiederverwendung bestehender Browser-Sitzungen",
       "Unterstützung mehrerer Printbox-Instanzen",
       "Benutzerdefinierte Auswahl des Speicherorts",
-      "Beibehaltung ursprünglicher Dateinamen",
       "Fortschrittsanzeige während des Downloads",
       "Reduzierung wiederkehrender manueller Arbeitsschritte",
     ],
 
     techIcons: [
       techStackMap["Python"],
-      techStackMap["HTML5"],
+      techStackMap["OpenAI"],
       techStackMap["Git"],
+      techStackMap["HTML5"],
+      techStackMap["JavaScript"],
     ],
 
     images: [
@@ -399,18 +394,15 @@ export const projects: Project[] = [
   {
     id: "project-g",
 
-    title: "Kunstgalerie: Corporate & Web Design",
+    title: "Kunstgalerie: Webdesign Prototyp",
 
     shortDescription:
-      "Konzeption einer digitalen Präsenz für eine Kunstgalerie. Das Projekt verbindet die Entwicklung einer visuellen Identität mit einem nutzerorientierten Website-Konzept und einem interaktiven Desktop-Prototyp.",
+      "Webdesign-Prototyp-Desktop für eine fiktive Kunstgalerie. Ziel war die Entwicklung eines visuellen Gestaltungskonzepts, das die künstlerische Identität der Galerie widerspiegelt und eine ansprechende Benutzererfahrung bietet.",
 
     responsibilities: [
       "Entwicklung eines visuellen Gestaltungskonzepts",
-      "Konzeption des Corporate Designs",
-      "Definition von Farbwelt und Typografie",
       "Entwicklung der Seiten- und Navigationsstruktur",
       "Erstellung von Wireframes",
-      "Gestaltung der Benutzeroberfläche",
       "Entwicklung eines interaktiven Desktop-Prototyps",
     ],
 
@@ -420,12 +412,13 @@ export const projects: Project[] = [
       "Nutzerorientierte Informationsarchitektur",
       "Konsistentes Farb- und Typografiesystem",
       "Übersichtliche Navigation",
-      "High-Fidelity Desktop-Design",
       "Interaktiver Klickprototyp",
     ],
 
     techIcons: [
-      // Tatsächlich verwendete Design-Tools ergänzen.
+      techStackMap["Adobe XD"],
+      techStackMap["Photoshop"],
+      techStackMap["Illustrator"],
     ],
 
     images: [
