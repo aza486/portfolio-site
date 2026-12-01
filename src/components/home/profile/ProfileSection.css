@@ -3,13 +3,11 @@
   position: relative;
   display: flex;
   justify-content: flex-end;
-  min-height: 680px;
+  min-height: 0;
 }
 
 .profile-image-layer {
   position: absolute;
-  left: -13rem;
-  bottom: -10rem;
   z-index: 2;
 }
 
@@ -118,52 +116,4 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-@media (min-width: 1001px) and (max-width: 1279px) {
-  .contact-button {
-    width: 150px;
-    min-height: 45px;
-  }
-
-  .profile-actions {
-    width: auto;
-    margin-top: 0;
-  }
-
-  .profile-content {
-    width: 55%;
-  }
-
-  .profile-section {
-    min-height: auto;
-  }
-
-  .profile-image-layer {
-    position: absolute;
-    left: 10%;
-    /* Keep the compact desktop portrait on its original anchor as the chat
-       takes up more space than the previous text. */
-    top: 184px;
-    bottom: auto;
-    z-index: 2;
-    clip-path: ellipse(44% 50% at 50% 50%);
-  }
-
-  .about-content {
-    display: grid;
-    gap: 1.9rem;
-    width: 350px;
-  }
-
-  .tech-stack {
-    display: grid;
-    width: 350px;
-    gap: 1.4rem;
-    font-family: var(--font-display);
-    font-size: var(--fs-body);
-    font-weight: var(--font-weight-normal);
-  }
-
-
 }

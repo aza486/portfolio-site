@@ -7,15 +7,37 @@
     --featured-light-intensity: .26;
     --featured-frame-brightness: 55%;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: none;
     cursor: grab;
     touch-action: pan-x;
     user-select: none;
   }
-  .carousel-measures { visibility: hidden; pointer-events: none; }
+  .carousel-viewport {
+    position: relative;
+    min-width: 0;
+    /* 1lh matches the section heading's real font metrics. */
+    font-size: var(--fs-h2);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--home-heading-line-height, normal);
+  }
+  .desktop-project-carousel .carousel-measures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    aspect-ratio: auto;
+    flex: none;
+    gap: 1.6rem;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .carousel-viewport[data-visible-count="3"] .carousel-measures {
+    /* Grow naturally beyond this floor: three card heights + two gaps.
+       At 1920 x 1080 retain the original 680px column and card spacing. */
+    min-block-size: max(0px, calc(var(--home-column-min-height, 680px) - 1lh - var(--home-heading-content-gap, 2.2rem)));
+  }
   .carousel-measure { width: 80%; aspect-ratio: 16 / 9; flex-shrink: 0; }
   .carousel-measure .project-card { width: 100%; display: block; }
   /* Reserve paint space for the soft shadow without changing the layout box. */
@@ -23,7 +45,7 @@
   .carousel-occurrence { position: absolute; top: 0; left: 0; width: 80%; will-change: transform, opacity; }
   .carousel-occurrence .project-card { width: 100%; display: block; cursor: inherit; position: relative; }
   .carousel-occurrence img { -webkit-user-drag: none; pointer-events: none; }
-  .carousel-stage { overflow-clip-margin: clamp(12px, 2vw, 48px); }
+  .carousel-stage { overflow-clip-margin: var(--home-project-paint-space, clamp(12px, 2vw, 48px)); }
   .carousel-highlight { position: relative; transform-origin: center; }
   .carousel-occurrence:has(.is-featured),
   .carousel-occurrence:has(.featured-ending) { z-index: 3; }
@@ -70,8 +92,7 @@
   .desktop-project-carousel.is-dragging,
   .desktop-project-carousel.is-dragging .project-card { cursor: grabbing; }
   .carousel-controls {
-    position: absolute;
-    top: calc(100% + 1.25rem);
+    margin-top: 1.25rem;
     width: 80%;
     display: flex;
     align-items: center;
@@ -126,7 +147,6 @@
   .carousel-occurrence .project-card:focus-visible .project-card-overlay h3 { opacity: 1; visibility: visible; transform: translateY(0); }
 }
 @media (min-width: 1001px) and (max-width: 1279px) {
-  .desktop-project-carousel { flex: 0; }
   .carousel-controls { width: 100%; justify-content: flex-start; gap: .3rem; }
   .carousel-hint { gap: .3rem; font-size: .75rem; }
 }

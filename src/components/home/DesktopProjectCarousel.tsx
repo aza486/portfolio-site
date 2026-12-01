@@ -4,7 +4,7 @@ import { LuMouse, LuPointer } from "react-icons/lu";
 import type { Project } from "../../types/project";
 import ProjectCard from "./ProjectCard";
 import "./DesktopProjectCarousel.css";
-import { projectIndex, cardPose, snapDirection, carouselEase } from "./carouselMath";
+import { projectIndex, cardPose, snapDirection, carouselEase, carouselGeometry } from "./carouselMath";
 import { initialFeaturedCenter, featuredOccurrence, canHighlight } from "./featuredCarousel";
 
 interface Props {
@@ -89,11 +89,17 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
     };
     let drag: { id: number; y: number; start: number; lastY: number; time: number; velocity: number; moved: boolean } | null = null;
     const slots = () => Array.from(element.querySelectorAll<HTMLElement>(".carousel-measure"));
-    const paint = () => {
+    let geometry = carouselGeometry(0, 0, 0);
+    const measure = () => {
       const measures = slots();
       if (!measures.length) return;
-      const height = measures[0].offsetHeight;
-      const step = measures[1] ? measures[1].offsetTop - measures[0].offsetTop : height + 26;
+      const first = measures[0].getBoundingClientRect();
+      const gap = measures[1] ? measures[1].getBoundingClientRect().top - first.bottom : 0;
+      geometry = carouselGeometry(first.height, gap, measures.length);
+    };
+    const paint = () => {
+      const { step } = geometry;
+      if (!step) return;
       element.querySelectorAll<HTMLElement>(".carousel-occurrence").forEach(node => {
         const index = Number(node.dataset.index);
         const offset = looping ? index - position : index - 1;
@@ -145,9 +151,11 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       animate(settled + direction);
     };
     engine.current = { paint, resetIdle: () => { lastInteraction = performance.now(); } };
+    measure();
     paint();
-    const observer = new ResizeObserver(paint);
-    observer.observe(element);
+    const observer = new ResizeObserver(() => { measure(); paint(); });
+    const viewport = element.querySelector<HTMLElement>(".carousel-viewport");
+    if (viewport) observer.observe(viewport);
     const enter = () => { hovered = true; automaticMove = false; cancelHighlight(); };
     const leave = () => { hovered = false; lastInteraction = performance.now(); };
     const focus = () => { focused = true; automaticMove = false; cancelHighlight(); };
@@ -197,8 +205,8 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       }
       if (!drag.moved) return;
       event.preventDefault();
-      const measures = slots();
-      const step = measures[1].offsetTop - measures[0].offsetTop;
+      const { step } = geometry;
+      if (!step) return;
       position = drag.start + Math.max(-1, Math.min(1, -distance / step));
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(paint);
@@ -279,6 +287,7 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
   }, [count, looping, projects]);
 
   return <div ref={root} className="desktop-project-carousel" role="region" aria-roledescription="Karussell" aria-label="Projekte" tabIndex={0}>
+    <div className="carousel-viewport" data-visible-count={Math.min(3, count)}>
     <div className="project-sidebar-list carousel-measures" aria-hidden="true" inert>
       {projects.slice(0, 3).map(project => <div className="carousel-measure" key={project.id}><ProjectCard project={project} onClick={() => {}} /></div>)}
     </div>
@@ -293,6 +302,7 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
           </div>
         </div>;
       })}
+    </div>
     </div>
     {looping && <div className="carousel-controls">
       <span className="carousel-hint"><LuMouse aria-hidden="true" /><span className="carousel-divider" /><LuPointer aria-hidden="true" /> Scrollen oder ziehen</span>

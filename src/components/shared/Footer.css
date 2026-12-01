@@ -54,3 +54,10 @@
     padding:1rem 0;
 
 }
+
+@media (min-width: 1001px) {
+    /* Home reserves this row in both columns. The footer follows document
+       growth instead of covering content while a short window scrolls. */
+    #root:has(> .home-view) { position: relative; }
+    .home-view + .footer:not(.footer-mobile) { position: absolute; }
+}

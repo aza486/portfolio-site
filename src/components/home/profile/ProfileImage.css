@@ -156,16 +156,3 @@
   }
 
 }
-
-
-/* =========================
-   SMALL DESKTOP
-========================= */
-
-@media (min-width: 1001px) and (max-width: 1279px) {
-
-  .profile-image-wrapper {
-    width: 250px;
-  }
-
-}

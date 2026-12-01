@@ -3,6 +3,14 @@ export function projectIndex(occurrence: number, count: number): number {
   return count > 0 ? ((occurrence % count) + count) % count : 0;
 }
 
+/** Geometry shared by measured slots and translation; never shrink the stack. */
+export function carouselGeometry(cardHeight: number, gap: number, visibleCount: number) {
+  const count = Math.max(0, Math.min(3, visibleCount));
+  const height = Math.max(0, cardHeight);
+  const spacing = Math.max(0, gap);
+  return { step: height + spacing, height: count * height + Math.max(0, count - 1) * spacing };
+}
+
 export function cardPose(offset: number, looping = true) {
   const outside = looping ? Math.min(1, Math.max(0, Math.abs(offset) - 1)) : 0;
   return {

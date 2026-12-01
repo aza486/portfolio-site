@@ -97,10 +97,12 @@ useEffect(() => {
           onContact={onContact}
         />
 
-        <ProjectSidebar
-          timeline={timeline}
-          onProjectClick={onProjectClick}
-        />
+        <div className="project-sidebar-slot">
+          <ProjectSidebar
+            timeline={timeline}
+            onProjectClick={onProjectClick}
+          />
+        </div>
       </main>
     </div>
   );
