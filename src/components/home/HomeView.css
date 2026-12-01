@@ -41,6 +41,35 @@
   margin-top: 4.8rem;
 }
 
+@media (min-width: 1001px) {
+  .home-main {
+    /* Match the existing project column without moving its carousel. */
+    --home-heading-content-gap: 2.2rem;
+    --home-heading-line-height: normal;
+  }
+
+  .home-main .project-sidebar h2,
+  .home-main .about-content:has(> .about-chat) > .about-title {
+    line-height: var(--home-heading-line-height);
+  }
+
+  .home-main .project-sidebar h2 {
+    margin-bottom: var(--home-heading-content-gap);
+  }
+
+  .home-main .about-content:has(> .about-chat) {
+    row-gap: var(--home-heading-content-gap);
+    /* Reuse the former chat gap to compensate before Techstack and Contact. */
+    margin-bottom: calc(var(--about-chat-heading-gap) - var(--home-heading-content-gap));
+  }
+
+  .home-main .profile-content > .tech-stack {
+    /* Move heading and track together without shifting the Contact layout. */
+    position: relative;
+    top: 1.25rem;
+  }
+}
+
 
 @media (min-width:1001px) and (max-width:1279px) {
 

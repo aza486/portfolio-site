@@ -6,8 +6,6 @@ export function projectIndex(occurrence: number, count: number): number {
 export function cardPose(offset: number, looping = true) {
   const outside = looping ? Math.min(1, Math.max(0, Math.abs(offset) - 1)) : 0;
   return {
-    rotateX: looping ? -Math.max(-1, Math.min(1, offset)) * 15 : 0,
-    depth: looping ? -Math.min(Math.abs(offset), 2) * 18 : 0,
     scale: 1 - outside * .08,
     opacity: 1 - outside,
   };

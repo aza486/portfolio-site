@@ -1,5 +1,6 @@
 .about-content:has(> .about-chat) {
-  row-gap: 1.15rem;
+  --about-chat-heading-gap: 1.15rem;
+  row-gap: var(--about-chat-heading-gap);
 }
 
 .about-chat {
@@ -325,6 +326,87 @@
 @media (min-width: 3840px) {
   .about-chat {
     block-size: 33.59rem;
+  }
+}
+
+/* Only static paints: no new filters, shadow transitions or gradient animations. */
+@media (min-width: 1001px) {
+  .about-chat {
+    --chat-silver: #52718f;
+    --chat-divider: #345675;
+    --chat-accent: #80c4ef;
+    --chat-navy: #14233b;
+    --chat-blue-border: #548cb9;
+    position: relative;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--chat-navy), #1b304d);
+    backdrop-filter: none;
+    box-shadow: inset 0 1px rgb(172 210 244 / 10%), var(--surface-glow-green);
+  }
+
+  /* Paint a 3px ring over the existing border without moving any content. */
+  .about-chat::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: var(--surface-frame-width);
+    border-radius: inherit;
+    background: var(--surface-frame-green);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .about-chat-header {
+    border-radius: 13px 13px 0 0;
+    background: linear-gradient(110deg, #14233b, #294a72 78%, #1b304d);
+  }
+
+  .about-chat-avatar {
+    background: linear-gradient(135deg, #3e5675, #304660);
+  }
+
+  .about-chat-bubble {
+    border-color: #5a7393;
+    background: linear-gradient(115deg, #425a7a, #384e6c);
+    box-shadow: inset 0 1px rgb(192 216 242 / 10%);
+  }
+
+  .about-chat-message--assistant .about-chat-avatar {
+    border-color: var(--chat-blue-border);
+    background: linear-gradient(135deg, #285a87, #244666);
+  }
+
+  .about-chat-message--assistant .about-chat-bubble {
+    border-color: var(--chat-blue-border);
+    background: linear-gradient(115deg, #335e8c, #3b6594);
+    box-shadow: inset 0 1px rgb(192 216 242 / 15%);
+  }
+
+  .about-chat-suggestions button {
+    border-color: var(--chat-blue-border);
+    background: linear-gradient(110deg, #2c5079, #3b628c);
+  }
+
+  .about-chat-suggestions button:not([aria-disabled="true"]):hover {
+    border-color: var(--chat-accent);
+    background: linear-gradient(110deg, #365f8a, #446f9b);
+  }
+
+  .about-chat-menu-toggle svg {
+    color: #d3e2f2;
+  }
+
+  .about-chat-dropdown {
+    background: linear-gradient(135deg, #1b304d, #263f5e);
+    box-shadow: none;
+  }
+
+  .about-chat-menu-toggle:hover,
+  .about-chat-menu-toggle[aria-expanded="true"],
+  .about-chat-dropdown button:hover {
+    background: #355779;
   }
 }
 

@@ -15,31 +15,22 @@ test('loop seams preserve ordered, unique three-card windows in both directions'
   assert.equal(projectIndex(-1, 1), 0);
 });
 
-test('resting poses have symmetric 15 degree X tilt and a frontal center', () => {
-  const top = cardPose(-1);
-  const middle = cardPose(0);
-  const bottom = cardPose(1);
-  assert.equal(top.rotateX, 15);
-  assert.equal(bottom.rotateX, -15);
-  assert.equal(Math.abs(middle.rotateX), 0);
-  assert.equal(top.depth, bottom.depth);
-  assert.ok(middle.depth > top.depth);
-  for (const pose of [top, middle, bottom]) {
-    assert.equal(pose.opacity, 1);
-    assert.equal(pose.scale, 1);
+test('all visible cards stay equally sized and fully opaque throughout navigation', () => {
+  for (let i = -100; i <= 100; i++) {
+    assert.deepEqual(cardPose(i / 100), { scale: 1, opacity: 1 });
   }
 });
 
 test('entering and exiting cards fade and shrink continuously, only outside the visible slots', () => {
   for (let i = 0; i <= 100; i++) {
     const offset = 1 + i / 100;
-    assert.deepEqual({ ...cardPose(offset), rotateX: 0 }, { ...cardPose(-offset), rotateX: 0 });
+    assert.deepEqual(cardPose(offset), cardPose(-offset));
     assert.ok(Math.abs(cardPose(offset).opacity - (2 - offset)) < 1e-10);
   }
   assert.equal(cardPose(2).opacity, 0);
   assert.equal(cardPose(2).scale, .92);
-  assert.equal(cardPose(-1, false).rotateX, 0);
-  assert.equal(cardPose(1, false).depth, 0);
+  assert.deepEqual(cardPose(-1, false), { scale: 1, opacity: 1 });
+  assert.deepEqual(cardPose(1, false), { scale: 1, opacity: 1 });
 });
 
 test('snap distinguishes short drags, deliberate distance, flicks and cancellation', () => {

@@ -203,6 +203,7 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
               "--tech-color": tech.color,
               "--ring-length": `${RING_CIRCUMFERENCE}px`,
               "--ring-offset": `${RING_CIRCUMFERENCE * (1 - (value ?? 0) / 100)}px`,
+              "--ring-remaining": 1 - (value ?? 0) / 100,
               "--logo-scale": tech.scale * (mode === "project" ? (tech.projectScale ?? 1) : 1),
               "--logo-offset-x": `${tech.logoOffsetX ?? 0}px`,
             } as CSSProperties;

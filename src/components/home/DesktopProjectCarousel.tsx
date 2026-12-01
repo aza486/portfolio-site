@@ -60,9 +60,8 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
         const index = Number(node.dataset.index);
         const offset = looping ? index - position : index - 1;
         const pose = cardPose(offset, looping);
-        node.style.transform = `translateY(${(offset + 1) * step}px) perspective(800px) translateZ(${pose.depth}px) rotateX(${pose.rotateX}deg) scale(${pose.scale})`;
+        node.style.transform = `translateY(${(offset + 1) * step}px) scale(${pose.scale})`;
         node.style.opacity = String(pose.opacity);
-        node.style.zIndex = String(10 - Math.round(Math.abs(offset) * 2));
         const visible = Math.abs(offset) < 1.01;
         node.inert = !visible;
         node.setAttribute("aria-hidden", String(!visible));

@@ -97,3 +97,28 @@ button.tech-token:focus { outline: none; }
 .tech-mode-project .tech-ring img { width: 25px; height: 25px; }
 /* Keep the line at 1.75 screen pixels despite the shared 60-unit SVG viewBox. */
 .tech-mode-project .tech-ring circle { stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+
+/* One desktop setting for both skills and compact project rings. */
+@media (min-width: 1001px) {
+  :root { --tech-ring-width: 3px; }
+
+  /* Move the centerline inward to preserve the original outer diameter. */
+  .tech-ring {
+    --tech-ring-radius: calc(28.5px + (2.5px - var(--tech-ring-width)) / 2);
+  }
+  .tech-ring svg {
+    --ring-length: calc(6.28318530718 * var(--tech-ring-radius));
+    --ring-offset: calc(var(--ring-length) * var(--ring-remaining));
+  }
+  .tech-ring circle {
+    r: var(--tech-ring-radius);
+    stroke-width: var(--tech-ring-width);
+  }
+  .tech-ring-progress { stroke-dasharray: var(--ring-length) var(--ring-length); }
+
+  /* Compact SVGs use a 60-unit viewBox at 38px and a non-scaling stroke. */
+  .tech-mode-project .tech-ring {
+    --tech-ring-radius: calc(28.5px + (1.75px - var(--tech-ring-width)) * 30 / 38);
+  }
+  .tech-mode-project .tech-ring circle { stroke-width: var(--tech-ring-width); }
+}

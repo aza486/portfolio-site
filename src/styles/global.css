@@ -61,6 +61,28 @@ button {
   font: inherit;
 }
 
+/* Static desktop surface colors; the page background remains unchanged. */
+@media (min-width: 1001px) {
+  :root {
+    --surface-frame-width: 3px;
+    --surface-frame-green: linear-gradient(125deg,
+      var(--color-accent-green),
+      var(--color-accent-green) 24%,
+      color-mix(in srgb, var(--color-accent-green) 65%, white) 39%,
+      var(--color-accent-green) 62%,
+      color-mix(in srgb, var(--color-accent-green) 80%, white) 80%,
+      var(--color-accent-green));
+    --surface-frame-red: linear-gradient(125deg,
+      var(--color-accent-red), var(--color-accent-red) 24%,
+      color-mix(in srgb, var(--color-accent-red) 65%, white) 39%,
+      var(--color-accent-red) 62%,
+      color-mix(in srgb, var(--color-accent-red) 80%, white) 80%,
+      var(--color-accent-red));
+    --surface-glow-green: 0 0 8px color-mix(in srgb, var(--color-accent-green) 20%, transparent);
+    --surface-glow-red: 0 0 8px color-mix(in srgb, var(--color-accent-red) 20%, transparent);
+  }
+}
+
 img,
 svg {
   display: block;
