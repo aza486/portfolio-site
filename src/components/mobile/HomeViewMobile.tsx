@@ -1,5 +1,6 @@
 import "./HomeViewMobile.css";
 import HeroSection from "../home/HeroSection";
+import InteractionHint from "./InteractionHint";
 import { useEffect, useRef, useState } from "react";
 
 import heroStill from "../../assets/profile/profile.webp";
@@ -428,6 +429,7 @@ function HomeViewMobile({
 
         )}
 
+        <InteractionHint variant="portrait" ready={!playIntro} />
       </div>
 
 

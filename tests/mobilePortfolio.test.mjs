@@ -42,6 +42,7 @@ test('mobile About renders the shared chat, opening history, suggestions and res
     '../about/AboutChat': AboutChat,
     '../home/profile/TechStack': () => null,
     './ProjectsCarousel': () => null,
+    './InteractionHint': load('src/components/mobile/InteractionHint.tsx', {}).default,
   }).default;
   const html = renderToStaticMarkup(createElement(About));
   assert.match(html, /<h2 class="cursor-shine cursor-shine--mint">Über mich<\/h2><div class="about-chat about-chat--mobile"/);
@@ -175,5 +176,83 @@ test('mobile heading shine tracks visibility, reduced motion and tab state witho
     assert.equal(flags.size, 0);
     assert.ok(disconnects >= 2);
     assert.equal(heading.className, 'cursor-shine cursor-shine--mint show');
+  });
+});
+
+test('interaction hints render decorative SVG connectors and wait for portrait intro readiness', () => {
+  const Hint = load('src/components/mobile/InteractionHint.tsx', {}).default;
+  const portrait = renderToStaticMarkup(createElement(Hint, { variant: 'portrait', ready: false }));
+  assert.match(portrait, /interaction-hint--portrait" hidden="" aria-hidden="true"/);
+  assert.ok(portrait.includes('Tap me'));
+  assert.ok(portrait.includes('M3 28 C16 9 23 3 46 3'));
+  const tech = renderToStaticMarkup(createElement(Hint, { variant: 'techstack' }));
+  assert.ok(tech.includes('Tap for more'));
+  assert.ok(tech.includes('M3 16 H46'));
+  assert.ok(!tech.includes('<button'));
+});
+
+test('hint pulse follows visibility, reveal completion, reduced motion and tab state; cleanup removes observers', () => {
+  let observeEntries;
+  let cleanup;
+  let disconnected = false;
+  let entering = false;
+  let leaving = false;
+  const flags = new Map();
+  const motion = Object.assign(new EventTarget(), { matches: false });
+  const doc = Object.assign(new EventTarget(), { hidden: false });
+  const view = Object.assign(new EventTarget(), {
+    parentElement: null,
+    classList: { contains: () => leaving },
+    getAnimations: () => entering ? [{ playState: 'running', effect: { getComputedTiming: () => ({ iterations: 1 }) } }] : [],
+  });
+  const element = {
+    parentElement: view,
+    closest: () => view,
+    toggleAttribute: (name, value) => flags.set(name, value),
+    removeAttribute: name => flags.delete(name),
+  };
+  withGlobals({
+    window: { matchMedia: () => motion }, document: doc,
+    IntersectionObserver: class {
+      constructor(callback) { observeEntries = callback; }
+      observe() {}
+      disconnect() { disconnected = true; }
+    },
+  }, () => {
+    const Hint = load('src/components/mobile/InteractionHint.tsx', {
+      react: { useRef: () => ({ current: element }), useEffect: effect => { cleanup = effect(); } },
+    }).default;
+    Hint({ variant: 'portrait', ready: false });
+    assert.equal(observeEntries, undefined, 'no visibility work before intro completion');
+    Hint({ variant: 'portrait', ready: true });
+    observeEntries([{ isIntersecting: true, intersectionRatio: 1 }]);
+    assert.equal(flags.get('data-hint-running'), true);
+    entering = true;
+    view.dispatchEvent(new Event('animationstart'));
+    assert.equal(flags.get('data-hint-running'), false);
+    entering = false;
+    view.dispatchEvent(new Event('animationend'));
+    assert.equal(flags.get('data-hint-running'), true);
+    doc.hidden = true;
+    doc.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(flags.get('data-hint-running'), false);
+    doc.hidden = false;
+    motion.matches = true;
+    motion.dispatchEvent(new Event('change'));
+    assert.equal(flags.get('data-hint-running'), false);
+    motion.matches = false;
+    motion.dispatchEvent(new Event('change'));
+    assert.equal(flags.get('data-hint-running'), true);
+    leaving = true;
+    view.dispatchEvent(new Event('animationstart'));
+    assert.equal(flags.get('data-hint-running'), false);
+    leaving = false;
+    observeEntries([{ isIntersecting: false, intersectionRatio: 0 }]);
+    assert.equal(flags.get('data-hint-running'), false);
+    cleanup();
+    assert.ok(disconnected);
+    doc.dispatchEvent(new Event('visibilitychange'));
+    view.dispatchEvent(new Event('animationend'));
+    assert.equal(flags.size, 0, 'all listeners cleaned up');
   });
 });

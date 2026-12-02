@@ -1,0 +1,87 @@
+.interaction-hint { display: none; }
+
+@media (max-width: 1000px) {
+  .interaction-hint {
+    /* Shared controls for both hints. */
+    --interaction-hint-font-size: clamp(.65rem, 2.7vw, .8125rem);
+    --interaction-hint-dot-size: 5px;
+    --interaction-hint-ring-size: 18px;
+    --interaction-hint-duration: 3s;
+    --interaction-hint-line-width: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    color: var(--color-accent-green);
+    font: 400 var(--interaction-hint-font-size)/1.25 var(--font-body);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  .interaction-hint[hidden] { display: none; }
+  .interaction-hint-connector {
+    position: relative;
+    display: block;
+    flex: 0 0 var(--interaction-hint-line-width);
+    height: 1.5rem;
+  }
+  .interaction-hint svg { width: 100%; height: 100%; overflow: visible; }
+  .interaction-hint path { stroke: currentColor; stroke-width: 1; }
+  .interaction-hint-point {
+    position: absolute;
+    left: 6.25%;
+    top: 50%;
+    width: var(--interaction-hint-dot-size);
+    height: var(--interaction-hint-dot-size);
+    border-radius: 50%;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+  .interaction-hint-ring {
+    position: absolute;
+    inset: calc((var(--interaction-hint-dot-size) - var(--interaction-hint-ring-size)) / 2);
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0;
+    animation: interactionHintPulse var(--interaction-hint-duration) ease-out infinite;
+    animation-delay: var(--interaction-hint-start-delay, 0s);
+    animation-play-state: paused;
+  }
+  .interaction-hint[data-hint-running] .interaction-hint-ring { animation-play-state: running; }
+  .app-view.view-leave .interaction-hint-ring { animation-play-state: paused; }
+  .interaction-hint--portrait {
+    /* Percentages refer to the unchanged portrait wrapper, including on tablet. */
+    --interaction-hint-portrait-top: 24%;
+    --interaction-hint-portrait-left: 64%;
+    --interaction-hint-portrait-width: 32%;
+    --interaction-hint-line-width: 38%;
+    --interaction-hint-start-delay: .45s;
+    position: absolute;
+    z-index: 1;
+    top: var(--interaction-hint-portrait-top);
+    left: var(--interaction-hint-portrait-left);
+    width: var(--interaction-hint-portrait-width);
+    align-items: flex-start;
+  }
+  .interaction-hint--portrait .interaction-hint-point { top: 87.5%; }
+  .interaction-hint--portrait .interaction-hint-label {
+    min-width: 0;
+    white-space: normal;
+  }
+  .interaction-hint--techstack { flex: 0 0 auto; margin-left: auto; }
+  .mobile-techstack-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-width: 0;
+  }
+  .mobile-techstack-heading h2 { min-width: 0; }
+  @keyframes interactionHintPulse {
+    from { transform: scale(.5); opacity: .45; }
+    65%, to { transform: scale(1.35); opacity: 0; }
+  }
+}
+
+@media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
+  .interaction-hint-ring { display: none; animation: none; }
+}

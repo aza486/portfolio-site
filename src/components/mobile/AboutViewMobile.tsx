@@ -3,6 +3,7 @@ import "./AboutViewMobile.css";
 import AboutChat from "../about/AboutChat";
 import TechStack from "../home/profile/TechStack";
 import ProjectsCarousel from "./ProjectsCarousel";
+import InteractionHint from "./InteractionHint";
 
 import type { MobileViewState } from "../../types/viewState";
 
@@ -34,7 +35,10 @@ function AboutViewMobile({
 
       <section className="mobile-techstack">
 
-        <h2 className="cursor-shine cursor-shine--mint">Techstack</h2>
+        <div className="mobile-techstack-heading">
+          <h2 className="cursor-shine cursor-shine--mint">Techstack</h2>
+          <InteractionHint variant="techstack" />
+        </div>
 
         <TechStack
           showTitle={false}
