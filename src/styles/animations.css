@@ -42,7 +42,7 @@
 
     from{
 
-        opacity:1;
+        opacity:var(--view-exit-opacity, 1);
 
         transform:
             translateY(0);

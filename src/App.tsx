@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./styles/animations.css";
 import "./components/mobile/MobileViews.css";
 
@@ -7,6 +7,7 @@ import type { Project } from "./types/project";
 
 import { preloadAllImages } from "./utils/preloadImages";
 import { useMobileHeadingShine } from "./hooks/useMobileHeadingShine";
+import { useMobileExit } from "./hooks/useMobileExit";
 import { projects } from "./data/projects";
 
 import HomeView from "./components/home/HomeView";
@@ -45,11 +46,18 @@ function App() {
   const { mobileView, projectId, portfolioOrigin, contactOrigin } = mobileLocation;
   const mobileProject = projects.find(project => project.id === projectId);
   const mobileRoot = useRef<HTMLDivElement>(null);
-  const navigationTimer = useRef<number | undefined>(undefined);
+  const [enterVersion, setEnterVersion] = useState(0);
+  const [playHomeIntro, setPlayHomeIntro] = useState(true);
+  const commitMobileLocation = useCallback((location: MobileLocation) => {
+    setPlayHomeIntro(false);
+    setMobileLocation(location);
+    setEnterVersion(version => version + 1);
+  }, []);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 1000);
 
   const [isLeaving, setIsLeaving] =
     useState(false);
+  const { beginExit, cancelExit, captureClose } = useMobileExit(mobileRoot, setIsLeaving);
 
   const goBackMobile = () => {
 
@@ -71,11 +79,7 @@ function App() {
 
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 1000);
-      if (window.innerWidth > 1000 && navigationTimer.current !== undefined) {
-        window.clearTimeout(navigationTimer.current);
-        navigationTimer.current = undefined;
-        setIsLeaving(false);
-      }
+      if (window.innerWidth > 1000) cancelExit();
     };
 
     window.addEventListener("resize", handleResize);
@@ -83,10 +87,9 @@ function App() {
     return () =>
       window.removeEventListener("resize", handleResize);
 
-  }, []);
+  }, [cancelExit]);
 
   const navigateMobile = (nextView: MobileViewState, project?: Project) => {
-    if (navigationTimer.current !== undefined) return;
 
     const destination: MobileLocation = {
       ...mobileLocation,
@@ -96,17 +99,10 @@ function App() {
       contactOrigin: nextView === "contact" ? mobileView : contactOrigin,
     };
     const navigate = () => {
-      navigationTimer.current = undefined;
       window.history.pushState(destination, "");
-      setMobileLocation(destination);
-      setIsLeaving(false);
+      commitMobileLocation(destination);
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      navigate();
-    } else {
-      setIsLeaving(true);
-      navigationTimer.current = window.setTimeout(navigate, 350);
-    }
+    beginExit(navigate);
   };
 
   useMobileHeadingShine(mobileRoot, mobileView, isMobile && !isLeaving);
@@ -115,9 +111,7 @@ function App() {
     if (mobileRoot.current) window.scrollTo(0, 0);
   }, [mobileLocation, isMobile]);
 
-  useEffect(() => () => window.clearTimeout(navigationTimer.current), []);
 
-  const [playHomeIntro, setPlayHomeIntro] = useState(true);
 
   const [activeOverlay, setActiveOverlay] =
     useState<ViewState | null>(null);
@@ -140,15 +134,13 @@ function App() {
     useEffect(() => {
 
         const handlePopState = (event: PopStateEvent) => {
-            if (navigationTimer.current !== undefined) {
-                window.clearTimeout(navigationTimer.current);
-                navigationTimer.current = undefined;
-                setIsLeaving(false);
-            }
+            cancelExit();
+            const commitLocation = window.innerWidth <= 1000 ? commitMobileLocation : setMobileLocation;
+            const applyLocation = () => {
 
             if (!event.state) {
 
-                setMobileLocation(mobileHome);
+                commitLocation(mobileHome);
                 setActiveOverlay(null);
                 setSelectedProject(null);
 
@@ -157,7 +149,7 @@ function App() {
 
             if (event.state.mobileView) {
 
-                setMobileLocation({ ...mobileHome, ...event.state });
+                commitLocation({ ...mobileHome, ...event.state });
 
             }
 
@@ -166,6 +158,9 @@ function App() {
                 setActiveOverlay(event.state.overlay);
 
             }
+            };
+            if (window.innerWidth <= 1000) beginExit(applyLocation);
+            else applyLocation();
 
         };
 
@@ -177,7 +172,7 @@ function App() {
                 handlePopState
             );
 
-    }, []);
+    }, [beginExit, cancelExit, commitMobileLocation]);
 
 const closeOverlay = () => {
 
@@ -188,7 +183,7 @@ const closeOverlay = () => {
 
   return isMobile ? (
 
-  <div ref={mobileRoot} key={mobileView} className={`app-view ${isLeaving ? "view-leave" : ""}`}>
+  <div ref={mobileRoot} key={`${mobileView}:${projectId ?? ""}:${enterVersion}`} onClickCapture={captureClose} className={`app-view ${enterVersion > 0 ? "view-enter" : ""} ${isLeaving ? "view-leave" : ""}`}>
 
       {mobileView === "home" && (
         <HomeViewMobile

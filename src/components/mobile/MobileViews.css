@@ -29,6 +29,35 @@
 
   .app-view {
     min-height: var(--mobile-view-height);
+    --mobile-close-exit-duration: .2s;
+    --mobile-view-exit-duration: .78s;
+    --mobile-view-enter-duration: .35s;
+  }
+
+  /* The first Home mount retains its own sequential intro. Later roots enter
+     from their first painted frame, including a change between project IDs. */
+  .app-view.view-enter {
+    animation: mobileViewEnter var(--mobile-view-enter-duration) ease both;
+  }
+  @keyframes mobileViewEnter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .app-view.view-leave {
+    animation: none;
+    opacity: var(--view-exit-opacity, 1);
+    pointer-events: none;
+  }
+  .app-view[data-exit-phase] { pointer-events: none; }
+  .app-view[data-exit-phase="view"] {
+    animation: viewLeave var(--mobile-view-exit-duration) ease forwards;
+  }
+  .app-view .mobile-close {
+    transition: transform var(--mobile-close-exit-duration) ease, color var(--mobile-close-exit-duration) ease;
+  }
+  .app-view[data-exit-phase] .mobile-close {
+    color: var(--color-accent-red);
+    transform: scale(1.08) rotate(90deg);
   }
 
   .app-view > :is(.home-mobile, .about-mobile, .projects-mobile, .portfolio-mobile, .contact-mobile, .legal-view-mobile) {
@@ -142,5 +171,8 @@
 }
 
 @media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
-  .app-view.view-leave { animation: none; }
+  .app-view.view-enter,
+  .app-view.view-leave,
+  .app-view[data-exit-phase="view"] { animation: none; }
+  .app-view[data-exit-phase] .mobile-close { transition: none; transform: none; }
 }
