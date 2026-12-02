@@ -320,6 +320,9 @@
         --tablet-portrait-width-share: 84vw;
         --tablet-portrait-reserved-height: 22rem;
         --tablet-portrait-min-height: 12rem;
+        /* Base silhouette center: 861 / 1500; canvas center: 750 / 1500.
+           Negative values move the complete masked portrait block left. */
+        --tablet-profile-offset-x: -7.4%;
         gap: 0;
 
         max-width: 700px;
@@ -347,6 +350,8 @@
         flex: none;
 
         margin-inline: auto;
+        /* Independent of the child images' intro/crossfade transforms. */
+        translate: var(--tablet-profile-offset-x) 0;
     }
 
     .mobile-portrait-wrapper .mobile-portrait {

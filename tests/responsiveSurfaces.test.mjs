@@ -88,6 +88,24 @@ test('smartphone portrait rules stay unchanged on either side of the tablet tran
   }
 });
 
+test('tablet optical centering moves mask and hint together without touching animation transforms', () => {
+  for (const [width, height] of [[600, 1024], [712, 1138], [768, 1024], [800, 1280], [820, 1180], [1000, 1380]]) {
+    const variables = declarations(portrait, '.home-mobile', width, height);
+    const wrapper = declarations(portrait, '.home-mobile .mobile-portrait-wrapper', width, height);
+    assert.equal(variables['--tablet-profile-offset-x'], '-7.4%');
+    assert.equal(wrapper.translate, 'var(--tablet-profile-offset-x) 0');
+    assert.ok(!wrapper.transform);
+    const imageWidth = Math.min(.84 * width, Math.max(192, height - 352) * 15 / 16, width - 64);
+    const left = (width - imageWidth) / 2 - .074 * imageWidth;
+    assert.ok(left >= 0 && left + imageWidth <= width, 'translated canvas stays inside the viewport');
+    assert.ok(Math.abs(left + imageWidth * 861 / 1500 - width / 2) < 1e-8, 'base silhouette aligns with the centered navigation');
+  }
+  for (const width of [599, 1001]) {
+    assert.ok(!declarations(portrait, '.home-mobile', width, 1180)['--tablet-profile-offset-x']);
+    assert.ok(!declarations(portrait, '.home-mobile .mobile-portrait-wrapper', width, 1180).translate);
+  }
+});
+
 test('tablet contact background fills the view while the former content inset is kept as padding', () => {
   for (const width of [600, 601, 712, 768, 820, 1000]) {
     const style = declarations(contact, '.app-view > .contact-mobile', width, 1180);
