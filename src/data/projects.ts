@@ -1,9 +1,14 @@
 import type { Project } from "../types/project";
 import { desktopProjectOrder } from "./projectOrder";
 
-import libreDeskCover from "../assets/projects/KI_Antwort.webp";
-import libreDesk2 from "../assets/projects/n8n_Workflow.webp";
+import libreDeskCover from "../assets/projects/UI.webp";
+import libreDeskArchitecture from "../assets/projects/Systemarchitektur.webp";
+import libreDeskLearningLoop from "../assets/projects/LearningLoop.webp";
+import libreDeskLearningUI from "../assets/projects/LearningUI.webp";
+import libreDeskPrivacy from "../assets/projects/dsgvo.webp";
 import libreDesk3 from "../assets/projects/VsCode_Docker.webp";
+// Placeholder import for project-e: uncomment when reactivating the application generator.
+// import libreDesk2 from "../assets/projects/n8n_Workflow.webp";
 
 import photolabCover from "../assets/projects/ProfotoStartseite.webp";
 import profoto_editor from "../assets/projects/ProfotoEditor.webp";
@@ -34,58 +39,86 @@ import FitKnightGameloop from "../assets/projects/FitKnightGameloop.webp";
 import { techStackMap } from "./techStack";
 
 export const projects: Project[] = [
-  {
-    id: "project-a",
-    featured: true,
 
-    title: "KI Mail Automatisierung",
+ {
+  id: "project-a",
+  featured: true,
 
-    shortDescription:
-      "Entwicklung eines KI-gestützten Helpdesks auf Basis von LibreDesk. Ziel war die Automatisierung eingehender Kundenanfragen durch intelligente Ticketanalyse, n8n-Workflows und KI-gestützte Antwortvorschläge.",
+  title: "LibreDesk - AI Customer Service Platform",
 
-    responsibilities: [
-      "Frontend-Anpassungen mit React",
-      "Backend-Anpassungen in Go",
-      "REST-API zwischen LibreDesk und n8n",
-      "PostgreSQL als Ticket-DB",
-      "Docker & Linux Deployment",
-    ],
+  shortDescription:
+    "Konzeption, individuelle Weiterentwicklung und produktiver Betrieb einer KI-gestützten Kundenservice-Plattform auf Basis des Open-Source-Helpdesks LibreDesk. Das System verbindet eine individuell angepasste Benutzeroberfläche mit agentischen KI-Workflows, intelligentem Wissensmanagement und automatisierten Geschäftsprozessen. Ziel ist die nachhaltige Entlastung des Kundenservice unter Berücksichtigung von Datenschutz, Antwortqualität und menschlicher Kontrolle.",
 
-    features: [
-      "automatische Ticketanalyse",
-      "KI-Antwortvorschläge",
-      "Workflow-Integration",
-      "Statussystem",
-      "neue UI-Komponenten",
-    ],
+  responsibilities: [
+    "Anforderungsanalyse und Konzeption der Systemarchitektur",
+    "UI/UX-Optimierung und Entwicklung neuer Benutzeroberflächen",
+    "Frontend-Entwicklung mit Vue.js und TypeScript",
+    "Backend-Entwicklung und REST-API-Erweiterungen in Go",
+    "Konzeption und Orchestrierung agentischer KI-Workflows",
+    "Entwicklung einer Feedback- und RAG-Wissensarchitektur",
+    "Datenbankdesign und systemübergreifende Schnittstellenintegration",
+    "Entwicklung von Datenschutz- und Sicherheitsmechanismen",
+    "Linux-Serveradministration, Docker-Deployment und Backup-Strategien",
+    "Qualitätssicherung, Regressionstests und kontinuierliche Weiterentwicklung",
+  ],
 
-    techIcons: [
-      techStackMap["React"],
-      techStackMap["Go"],
-      techStackMap["PostgreSQL"],
-      techStackMap["n8n"],
-      techStackMap["Git"],
-      techStackMap["Docker"],
-      techStackMap["openAI"],
-    ],
+  features: [
+    "KI-gestützte Klassifizierung und Analyse eingehender Kundenanfragen",
+    "Multi-Agenten-System mit spezialisierten KI-Agenten",
+    "Automatisierte Produkt- und Bestellrecherche",
+    "Kontextbezogene KI-Antwortvorschläge mit menschlicher Freigabe",
+    "Automatisierte Anonymisierung personenbezogener Daten",
+    "Feedback-System zur Erfassung und Aufbereitung menschlicher Korrekturen",
+    "Vektorbasierte Wissensdatenbank mit redaktioneller Qualitätskontrolle",
+    "KI-gestützte Wissensextraktion aus Unternehmensdaten",
+    "Individuelle Ticketverwaltung mit Rollen- und Berechtigungssystem",
+    "KI-gestützte Anpassung von Antwortstil und Tonalität",
+    "Integrierte Spracheingabe und individuelle Nachrichtenvorlagen",
+    "Automatisierte Benachrichtigungs- und Zuweisungsprozesse",
+    "Workflow-Steuerung mit Fehlerbehandlung und Wiederholungslogik",
+    "Produktiver Mehrbenutzerbetrieb in containerisierter Serverumgebung",
+  ],
 
-    images: [
-      {
-        src: libreDeskCover,
-        title: "KI-generierter Antwortsvorschlag im Ticketsystem",
-      },
-      {
-        src: libreDesk2,
-        title: "Einblick in n8n-Worklflow zur KI-Antwort",
-      },
-      {
-        src: libreDesk3,
-        title: "VSCode UI mit Code zum Individual-Libredesk",
-      },
-    ],
+  techIcons: [
+    techStackMap["TypeScript"],
+    techStackMap["Go"],
+    techStackMap["PostgreSQL"],
+    techStackMap["n8n"],
+    techStackMap["Python"],
+    techStackMap["openAI"],
+    techStackMap["Docker"],
+    techStackMap["Git"],
+  ],
 
-    ctaLabel: "Code auf GitHub →",
-    ctaUrl: "https://github.com/aza486/libredesk_custom",
+  images: [
+    {
+      src: libreDeskCover,
+      title: "LibreDesk – Ticketverwaltung und KI-gestützte Antwortvorschläge",
+    },
+    {
+      src: libreDeskArchitecture,
+      title: "Systemarchitektur – Zusammenspiel der zentralen Technologien",
+    },
+    {
+      src: libreDeskLearningLoop,
+      title: "Learning Loop – Konzept der feedbackbasierten Wissensverbesserung",
+    },
+    {
+      src: libreDeskLearningUI,
+      title: "KI-Lernverwaltung – Qualitätsprüfung und Veröffentlichung von Wissen",
+    },
+    {
+      src: libreDeskPrivacy,
+      title: "Datenschutz und Sicherheit – Schutzmaßnahmen im Überblick",
+    },
+    {
+      src: libreDesk3,
+      title: "Backend-Entwicklung in Go und containerisierte Systeminfrastruktur",
+    },
+  ],
+
+  ctaLabel: "Code auf GitHub →",
+  ctaUrl: "https://github.com/aza486/libredesk_custom",
   },
 
   {
