@@ -88,6 +88,7 @@ test('hook setup and cleanup never mutate JSX-owned classes', () => {
     const { useHeadingShine } = loadModule('../src/hooks/useHeadingShine.ts', {
       react: { useEffect: effect => { cleanup = effect(); } },
       '../utils/headingShineMath': shineMath,
+      '../utils/desktopScale': { readDesktopScale: () => 1 },
     });
     useHeadingShine({ current: root });
     assert.equal(classMutations, 0, 'setup must leave static classes to React');

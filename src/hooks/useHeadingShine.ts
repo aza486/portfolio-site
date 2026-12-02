@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
 import { fadeShine, followShine, textProximity } from "../utils/headingShineMath";
+import { readDesktopScale } from "../utils/desktopScale";
 import type { ShineRect } from "../utils/headingShineMath";
 
 interface Heading {
@@ -62,7 +63,7 @@ export function useHeadingShine(rootRef: RefObject<HTMLDivElement | null>) {
         const value = Number.parseFloat(style.getPropertyValue(name));
         return Number.isFinite(value) ? Math.max(0, value) : fallback;
       };
-      radius = setting("--heading-shine-radius", 150);
+      radius = setting("--heading-shine-radius", 150) * readDesktopScale();
       lag = setting("--heading-shine-lag", 100);
       fade = setting("--heading-shine-fade", 350);
       // Batch all geometry reads before writing any shine styles.

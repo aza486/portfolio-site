@@ -16,8 +16,8 @@ export function usePortfolioLayout(root: RefObject<HTMLDivElement | null>, footp
         height: space.clientHeight,
         gap: number("column-gap"),
         galleryChrome: probe.offsetHeight,
-        sidebarMinimum: number("--portfolio-sidebar-min"),
-        galleryMinimum: number("--portfolio-gallery-min"),
+        sidebarMinimum: space.clientWidth || number("--portfolio-sidebar-min"),
+        galleryMinimum: probe.offsetWidth || number("--portfolio-gallery-min"),
       });
       // The fixed-width probe is independent of the chosen mode: no resize loop.
       if (element.getAttribute("data-scroll-mode") !== layout.mode) element.setAttribute("data-scroll-mode", layout.mode);

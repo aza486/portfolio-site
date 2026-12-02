@@ -412,7 +412,7 @@
   .portfolio-caption-footprint { min-height: 42px; }
   .portfolio-space-probe {
     position: fixed;
-    width: 0;
+    width: var(--portfolio-sidebar-min);
     height: max(0px, calc(var(--portfolio-window-height) - 2 * var(--portfolio-close-space)));
     visibility: hidden;
     pointer-events: none;

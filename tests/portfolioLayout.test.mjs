@@ -92,6 +92,14 @@ test('layout observer responds to window/chrome sizes without repeated writes an
     chrome = 90;
     resize();
     assert.equal(element.dataset.scrollMode, 'split');
+    // Resolved probe widths take precedence over raw rem/calc custom properties.
+    availableSpace.clientWidth = 680;
+    probe.offsetWidth = 640;
+    resize();
+    assert.ok(Math.abs(parseFloat(variables.get('--portfolio-gallery-width')) - 692) < 1);
+    probe.offsetWidth = 800;
+    resize();
+    assert.equal(element.dataset.scrollMode, 'shared');
     cleanup();
     assert.ok(disconnected);
     assert.equal(element.dataset.scrollMode, undefined);

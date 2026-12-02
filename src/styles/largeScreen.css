@@ -1,0 +1,127 @@
+/* Full-HD is the reference canvas. One CSS pixel unit grows only when BOTH
+   viewport axes offer more room. All values below are Full-HD lengths in rem;
+   this changes real layout boxes, never a transformed/zoomed page bitmap. */
+@media (min-width: 1920px) {
+  :root {
+    --desktop-reference-width: 1920;
+    --desktop-reference-height: 1080;
+    --desktop-reference-font-size: 16;
+    --desktop-unit-max: 3px;
+    --desktop-unit: clamp(1px, min(calc(100vw / var(--desktop-reference-width)), calc(100svh / var(--desktop-reference-height))), var(--desktop-unit-max));
+    font-size: calc(var(--desktop-reference-font-size) * var(--desktop-unit));
+    /* Neutralize the legacy 2560/3840 type jumps: these are the FHD tokens. */
+    --fs-hero: 3.5rem;
+    --fs-hero-name: 1.7rem;
+    --fs-h2: 1.7rem;
+    --fs-h3: 1.5rem;
+    --fs-body: 1.25rem;
+    --fs-small: 1.1rem;
+    --fs-button: 1.55rem;
+    --content-width: 106.25rem;
+    --project-width: 27.5rem;
+    --section-gap: 5rem;
+    --icon-size: 4.875rem;
+    --button-height: 4.25rem;
+    --surface-frame-width: .1875rem;
+  }
+
+  .home-view {
+    width: min(100%, 96.25rem);
+    --home-chat-width: 31.25rem;
+    --home-content-tail: 7.5rem;
+    --home-profile-width: 38.75rem;
+    --home-project-width: 25rem;
+    --home-column-gap: 3.8rem;
+    --home-column-min-height: clamp(0px, calc(100svh - 25rem), 42.5rem);
+    --home-heading-content-gap: clamp(1.25rem, calc(2.2rem + (100svh - 53.125rem) * .02), 2.2rem);
+    --home-project-paint-space: 2.4rem;
+    --home-portrait-left: -13rem;
+    --home-portrait-overlap: 5.25rem;
+    --heading-shine-width: 4.6875rem;
+    --heading-shine-height: 4.6875rem;
+    padding-block: clamp(1.5rem, calc(3.5rem + (100svh - 56.25rem) * .1), 3.5rem) 0;
+  }
+  .home-view .hero-section { margin-left: 15.625rem; }
+  .home-view .hero-title { font-size: var(--fs-hero); }
+  .home-main { margin-top: clamp(2rem, calc(4.8rem + (100svh - 56.25rem) * .15), 4.8rem); }
+  .home-main .profile-image-layer {
+    width: min(46.875rem, 69.444444svh, calc(100% - var(--home-profile-width) - var(--home-portrait-left) + var(--home-portrait-overlap)));
+  }
+  .home-main .contact-button { width: min(100%, 18.25rem); }
+  .home-view .about-chat { block-size: 20.875rem; border-width: .0625rem; border-radius: .875rem; }
+  .home-view .about-chat::before { inset: -.0625rem; }
+  .about-chat-header { border-radius: .8125rem .8125rem 0 0; }
+  .about-chat-menu-toggle { border-radius: .375rem; }
+  .about-chat-dropdown, .about-chat-message--assistant .about-chat-avatar { border-radius: .5625rem; }
+  .about-chat-bubble { border-radius: .625rem; }
+  .carousel-occurrence .project-card, .featured-light { border-radius: .75rem; }
+  .carousel-occurrence .project-card { border-width: .125rem; }
+  .carousel-occurrence .project-card::after { inset: -.125rem; }
+  .carousel-controls svg { width: 1.0625rem; height: 1.0625rem; }
+  .carousel-divider { height: .9375rem; width: .0625rem; }
+  .home-main .contact-button { border-radius: .75rem; min-height: 3.625rem; }
+  .footer:not(.footer-mobile) { right: 2rem; bottom: 1.5rem; gap: 1rem; }
+  .footer:not(.footer-mobile) button { font-size: .8125rem; }
+
+  .tech-mode-skills .tech-loop { height: 5.125rem; margin-top: -.75rem; }
+  .tech-mode-skills .tech-loop-track { top: 1.375rem; }
+  .tech-loop-sequence { gap: 1.125rem; padding-right: 1.125rem; }
+  .tech-token { flex-basis: 3.75rem; width: 3.75rem; height: 3.75rem; font-size: .75rem; }
+  .tech-ring { width: 3.75rem; height: 3.75rem; }
+  .tech-ring img { width: 2.0625rem; height: 2.0625rem; }
+  .tech-percent { bottom: calc(100% + .25rem); line-height: 1rem; }
+  .tech-mode-project .tech-loop { height: 2.375rem; }
+  .tech-mode-project .tech-loop-sequence { gap: .75rem; padding-right: .75rem; }
+  .tech-mode-project .tech-token { flex-basis: 2.375rem; width: 2.375rem; height: 2.375rem; }
+  .tech-mode-project .tech-ring { width: 2.375rem; height: 2.375rem; }
+  .tech-mode-project .tech-ring img { width: 1.5625rem; height: 1.5625rem; }
+  /* SVG coordinates stay in their 60-unit viewBox. Only this compact variant
+     needs a physical stroke size because it uses non-scaling-stroke. */
+  .tech-mode-project .tech-ring circle { stroke-width: .1875rem; }
+  .tech-detail-desktop { width: min(21.875rem, calc(100vw - 1rem)); }
+  .tech-detail { padding: .875rem; border-radius: .625rem; font-size: .875rem; }
+  .tech-detail::before { top: -.375rem; width: .625rem; height: .625rem; left: clamp(.75rem, var(--tip, 1.5rem), calc(100% - 1.5rem)); }
+  .tech-detail-heading { gap: .5rem; min-height: 2rem; padding-right: 2rem; }
+  .tech-detail-heading img { flex-basis: 1.5rem; width: 1.5rem; height: 1.5rem; }
+  .tech-detail-heading strong { font-size: .96875rem; }
+  .tech-level { font-size: .65625rem; padding: .0625rem .375rem; }
+  .tech-detail p { font-size: .875rem; margin-block: .625rem; }
+  .tech-chips { gap: .375rem; }
+  .tech-chips span { font-size: .75rem; padding: .125rem .5625rem; }
+  .tech-close { top: -.5rem; right: -.5rem; width: 2rem; height: 2rem; }
+  .tech-close svg { width: .9375rem; height: .9375rem; }
+  @media (pointer: coarse) {
+    .tech-detail-heading { min-height: 2.75rem; padding-right: 2.5rem; }
+    .tech-close { width: 2.75rem; height: 2.75rem; top: -.875rem; right: -.875rem; }
+  }
+
+  .overlay-content { border-radius: 1rem; }
+  .overlay-portfolio { max-width: 93.75rem; width: calc(100vw - 5rem); max-height: calc(100vh - 5rem); }
+  .overlay-content.overlay-portfolio:has(> .portfolio-view) {
+    --portfolio-close-space: 4.125rem;
+    --portfolio-window-height: calc(100vh - 5rem);
+  }
+  @supports (height: 100dvh) {
+    .overlay-content.overlay-portfolio:has(> .portfolio-view) { --portfolio-window-height: calc(100dvh - 5rem); }
+  }
+  .overlay-portfolio > .portfolio-view { --portfolio-sidebar-min: 21.25rem; --portfolio-gallery-min: 20rem; }
+  .portfolio-view .portfolio-image { border-width: .125rem; border-radius: .75rem; }
+  .portfolio-view .portfolio-image::after { inset: -.125rem; }
+  .overlay-portfolio .portfolio-pagination, .portfolio-gallery-footprint .portfolio-pagination-footprint { gap: .5rem; min-height: 1.25rem; padding: .125rem; }
+  .overlay-portfolio .portfolio-pagination .swiper-pagination-bullet, .portfolio-pagination-footprint > span { flex-basis: 1rem; width: 1rem; height: 1rem; }
+  .overlay-portfolio .portfolio-gallery-footer, .portfolio-caption-footprint { min-height: 2.625rem; }
+  .overlay-close { top: .75rem; right: .75rem; width: 2.625rem; height: 2.625rem; }
+  .overlay-contact { width: min(68.75rem, 90vw); height: min(45rem, 82vh); }
+  .contact-portrait { height: 40rem; }
+  .contact-icon { width: 4rem; height: 4rem; border-width: .125rem; flex-shrink: 0; }
+  .contact-view .contact-icon::before { inset: -.125rem; }
+  .contact-view { border-radius: 1rem; }
+  .project-button { border-radius: .5rem; }
+  .overlay-legal { width: min(75rem, 92vw); height: min(56.25rem, 92vh); }
+  .overlay-content.overlay-legal { padding-top: 3.5rem; }
+  .overlay-legal > .legal-view { padding: 0 3.5rem 3.5rem; }
+  .overlay-legal .legal-view h1 { margin-bottom: 3.125rem; }
+  .overlay-legal .legal-view h2 { margin-top: 2.375rem; margin-bottom: .75rem; }
+  .overlay-portfolio :is(.portfolio-view, .portfolio-sidebar)::-webkit-scrollbar,
+  .overlay-legal > .legal-view::-webkit-scrollbar { width: .5rem; height: .5rem; }
+}

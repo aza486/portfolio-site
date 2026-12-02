@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { readDesktopScale } from "../../../utils/desktopScale";
 import { techStack, experienceLevel, proficiencyOf } from "../../../data/techStack";
 import type { TechStackItem } from "../../../data/techStack";
 import "./ProfileSection.css";
@@ -93,6 +94,7 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
     let width = 0;
     let measuredCopies = period.children.length;
     let needsMeasure = true;
+    let visualScale = 1;
     let previous = 0;
     let frame = 0;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -101,6 +103,7 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
     const canRun = () => visible && !document.hidden;
     const measure = () => {
       needsMeasure = false;
+      visualScale = readDesktopScale();
       const sequenceWidth = singleSequence.getBoundingClientRect().width;
       if (sequenceWidth <= 0) return;
       // Only the clipped layout viewport and ONE sequence determine repetition.
@@ -130,7 +133,7 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
       frame = 0;
       if (needsMeasure) measure();
       if (previous && !paused.current && !motion.matches && !document.hidden && width > 0) {
-        offset.current = (offset.current + Math.min(time - previous, 50) * 0.028) % width;
+        offset.current = (offset.current + Math.min(time - previous, 50) * 0.028 * visualScale) % width;
         row.style.transform = `translate3d(${-offset.current}px,0,0)`;
       }
       previous = time;
@@ -180,9 +183,10 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
     const place = () => {
       const rect = anchor.current?.getBoundingClientRect();
       if (!rect) return;
-      const width = Math.min(350, window.innerWidth - 16);
-      const left = Math.max(8, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 8));
-      setPosition({ left, top: rect.bottom + 10, tip: rect.left + rect.width / 2 - left });
+      const scale = readDesktopScale();
+      const width = card.current?.parentElement?.getBoundingClientRect().width || Math.min(350 * scale, window.innerWidth - 16 * scale);
+      const left = Math.max(8 * scale, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 8 * scale));
+      setPosition({ left, top: rect.bottom + 10 * scale, tip: rect.left + rect.width / 2 - left });
     };
     const close = () => { selectionOpen.current = false; paused.current = false; setSelected(null); setSelectedKey(null); };
     const outside = (event: PointerEvent) => {
