@@ -1,4 +1,12 @@
 .contact-mobile{
+    /* Scope the desktop surface token to this mobile view only. */
+    --surface-frame-width: 3px;
+    --surface-detail-background:
+        radial-gradient(ellipse at 82% 12%, color-mix(in srgb, var(--mesh-steel) 48%, transparent), transparent 68%),
+        radial-gradient(ellipse at 20% 85%, color-mix(in srgb, var(--mesh-ocean) 65%, transparent), transparent 72%),
+        linear-gradient(140deg, var(--mesh-midnight), var(--mesh-base));
+    --mobile-contact-icon-size: 64px;
+    background: var(--surface-detail-background);
 
     display:flex;
     flex-direction:column;
@@ -23,12 +31,13 @@
 
 .contact-mobile-item{
 
-    display:flex;
+    display:grid;
+    grid-template-columns: var(--mobile-contact-icon-size) minmax(0, 1fr) 2rem;
     align-items:center;
 
-    gap:1.4rem;
+    gap:clamp(.75rem, 3.2vw, 1.6rem);
 
-    padding:1.1rem 0;
+    padding:1.4rem 8px 1.4rem 0;
 
     text-decoration:none;
     color:inherit;
@@ -38,12 +47,6 @@
     transition:
         transform .25s ease,
         color .25s ease;
-}
-
-.contact-mobile-item:last-child{
-
-    border-bottom:none;
-
 }
 
 .contact-mobile-item:active{
@@ -74,16 +77,15 @@
 
 .contact-mobile-icon{
 
-    width:70px;
-    height:70px;
+    position: relative;
+    width:var(--mobile-contact-icon-size);
+    height:var(--mobile-contact-icon-size);
 
     border-radius:50%;
 
     border:2px solid transparent;
-    box-shadow: var(--shadow);
-
-    background:linear-gradient(var(--mesh-midnight), var(--mesh-midnight)) padding-box,
-        var(--mobile-contact-ring, var(--surface-frame-silver)) border-box;
+    box-shadow: none;
+    background: transparent;
 
     display:flex;
     justify-content:center;
@@ -91,7 +93,7 @@
 
     color:white;
 
-    font-size:1.65rem;
+    font-size:1.9rem;
 
     flex-shrink:0;
 
@@ -99,6 +101,37 @@
         border-color .25s ease,
         color .25s ease,
         transform .25s ease;
+}
+
+/* Same inward-painted ring as desktop: no fill, glow or doubled border. */
+.contact-mobile-icon::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    padding: var(--surface-frame-width);
+    border-radius: inherit;
+    background: var(--mobile-contact-ring, var(--surface-frame-silver));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.contact-mobile-arrow {
+    justify-self: end;
+    font-size: 2rem;
+    line-height: 1;
+    color: white;
+    transition: transform .25s ease, color .25s ease;
+}
+
+.contact-mobile-item:active .contact-mobile-arrow {
+    color: var(--color-accent-red);
+    transform: translateX(8px);
+}
+
+.contact-mobile-item:active .contact-mobile-text p {
+    color: var(--color-accent-red);
+    opacity: 1;
 }
 
 .contact-mobile-text{
@@ -129,10 +162,11 @@
     margin-top:.2rem;
 
     color:var(--surface-secondary-text);
+    opacity:.7;
 
     font-size:var(--fs-small);
 
-    transition:color .25s ease;
+    transition:color .25s ease, opacity .25s ease;
 }
 
 /* Portrait */
@@ -204,8 +238,14 @@
 
     .contact-mobile-item:hover .contact-mobile-text p{
 
-        color:white;
+        color:var(--color-accent-red);
+        opacity:1;
 
+    }
+
+    .contact-mobile-item:hover .contact-mobile-arrow {
+        color: var(--color-accent-red);
+        transform: translateX(8px);
     }
 
 }
@@ -217,7 +257,7 @@
         margin:auto;
         margin-top:1rem;
     }
-    
+
     .contact-mobile .mobile-close{
         right:4rem;
         top: 2.6rem;

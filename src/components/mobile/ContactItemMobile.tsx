@@ -35,6 +35,8 @@ function ContactItemMobile({
 
       </div>
 
+      <span className="contact-mobile-arrow" aria-hidden="true">→</span>
+
     </a>
 
   );
