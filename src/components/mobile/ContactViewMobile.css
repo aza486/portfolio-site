@@ -252,10 +252,15 @@
 
 @media (min-width:600px) and (max-width:1000px) {
 
-    .contact-mobile{
-        width:90%;
-        margin:auto;
-        margin-top:1rem;
+    .app-view > .contact-mobile{
+        --tablet-contact-portrait-height: 60svh;
+        --tablet-contact-portrait-gap: clamp(1rem, 2svh, 2rem);
+        padding-bottom: 0;
+        /* Full-bleed surface; retain the former 5% content inset as padding. */
+        width:100%;
+        margin:0;
+        --mobile-padding-left: max(calc(5vw + var(--mobile-gutter)), env(safe-area-inset-left));
+        --mobile-padding-right: max(calc(5vw + var(--mobile-gutter)), env(safe-area-inset-right));
     }
 
     .contact-mobile .mobile-close{
@@ -269,8 +274,12 @@
     }
 
     .contact-mobile-portrait{
-        width: 70%;
-        margin: auto;
-        margin-top: 1rem;
+        width: min(calc(100vw - 2 * var(--mobile-gutter)), calc(var(--tablet-contact-portrait-height) * 1215 / 1295));
+        max-width: none;
+        height: auto;
+        flex: none;
+        align-self: center;
+        margin: auto auto 0;
+        padding-top: var(--tablet-contact-portrait-gap);
     }
 }

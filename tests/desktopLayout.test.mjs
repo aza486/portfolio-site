@@ -74,6 +74,19 @@ test('reference desktop lengths are preserved and fluid widths do not jump at 12
   }
 });
 
+test('compact desktop keeps chat and featured project paint separated without squeezing the portrait', () => {
+  for (const [width, height] of matrix.filter(([width]) => width > 1000)) {
+    const size = sizes(width, height);
+    const cardGrow = size('--home-project-width') * .8 * .05;
+    const separation = size('--home-column-gap') + size('--home-content-tail');
+    assert.ok(separation >= cardGrow + 24, `${width}: featured card and shadow retain breathing room`);
+    if (width <= 1280) {
+      assert.ok(size('--home-column-gap') >= 32);
+      assert.ok(size('--home-content-tail') >= 16);
+    }
+  }
+});
+
 test('portrait scales within the available column and height, with a bottom anchor and no compact mask', () => {
   for (const [width, height] of [...matrix, [1001, 400]].filter(([width]) => width > 1000)) {
     const size = sizes(width, height);
