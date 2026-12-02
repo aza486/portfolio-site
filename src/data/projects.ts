@@ -272,7 +272,7 @@ export const projects: Project[] = [
     ctaLabel: "Zum Prototyp →",
     ctaUrl: "https://xd.adobe.com/view/4542360f-610c-4595-af40-eead46651a86-1011/",
   },
-
+/*
   {
     id: "project-e",
 
@@ -342,7 +342,7 @@ export const projects: Project[] = [
     ctaLabel: "",
     ctaUrl: "",
   },
-
+*/
   {
     id: "project-f",
 

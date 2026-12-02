@@ -1,8 +1,4 @@
 .portfolio-view {
-  max-width: 1500px;
-  width: calc(100vw - 80px);
-
-  max-height: calc(100vh - 80px);
   display: grid;
   grid-template-columns: minmax(0, 2.4fr) minmax(340px, 1fr);
   gap: 2.8rem;
@@ -71,9 +67,9 @@
 
 .portfolio-caption{
 
-    position:absolute;
-    right:0;
-    top:-70px;
+    position:static;
+    text-align:right;
+    overflow-wrap:anywhere;
 
     opacity:0;
 
@@ -103,7 +99,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  min-height: 0;
 }
 
 .portfolio-title {
@@ -213,7 +209,7 @@
 
 }
 
-.portfolio-swiper .swiper-pagination-bullet {
+.portfolio-gallery .swiper-pagination-bullet {
 
     width: 16px;
     height: 16px;
@@ -227,7 +223,7 @@
         background .25s ease;
 }
 
-.portfolio-swiper .swiper-pagination-bullet-active {
+.portfolio-gallery .swiper-pagination-bullet-active {
 
     background: var(--color-accent-red);
 
@@ -268,5 +264,183 @@
   .portfolio-view .project-button,
   .portfolio-view .project-button:hover {
     background: var(--surface-assistant-background);
+  }
+}
+
+/* One bounded desktop project surface. Shared overlays (contact/legal) keep
+   their existing sizing, scrolling and close control. */
+@media (min-width: 1001px) {
+  .overlay-content.overlay-portfolio:has(> .portfolio-view) {
+    --portfolio-close-space: 66px;
+    --portfolio-window-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    height: var(--portfolio-window-height);
+    max-height: var(--portfolio-window-height);
+    padding-top: var(--portfolio-close-space);
+    overflow: hidden;
+    background: var(--surface-detail-background);
+  }
+  @supports (height: 100dvh) {
+    .overlay-content.overlay-portfolio:has(> .portfolio-view) {
+      --portfolio-window-height: calc(100dvh - 80px);
+    }
+  }
+  .overlay-portfolio:has(> .portfolio-view) > .overlay-close { z-index: 2; }
+  .overlay-content.overlay-portfolio:has(> .portfolio-view[data-scroll-mode="split"]) {
+    height: auto;
+  }
+
+  .overlay-portfolio > .portfolio-view {
+    --portfolio-sidebar-min: 340px;
+    --portfolio-gallery-min: 320px;
+    position: relative;
+    flex: 1 1 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    grid-template-columns: minmax(0, 2.4fr) minmax(var(--portfolio-sidebar-min), 1fr);
+    grid-template-rows: auto;
+    align-content: start;
+    padding: 0 2.6rem 2.6rem;
+    background: transparent;
+    border-radius: 0;
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+  .overlay-portfolio > .portfolio-view[data-scroll-mode="split"] {
+    flex: none;
+    height: calc(var(--portfolio-content-height) + var(--portfolio-close-space));
+    padding-bottom: var(--portfolio-close-space);
+    grid-template-rows: minmax(0, 1fr);
+    align-content: normal;
+    overflow: hidden;
+  }
+  .overlay-portfolio .portfolio-left { min-height: 0; align-items: flex-start; }
+  .overlay-portfolio .portfolio-gallery {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+  .overlay-portfolio [data-scroll-mode="split"] .portfolio-gallery {
+    width: min(100%, var(--portfolio-gallery-width));
+    margin-inline: auto;
+  }
+  .overlay-portfolio .portfolio-sidebar {
+    height: auto;
+    min-height: 0;
+    display: block;
+    overflow: visible;
+  }
+  .overlay-portfolio [data-scroll-mode="split"] .portfolio-sidebar {
+    overflow: auto;
+    scrollbar-gutter: stable;
+    padding-right: .75rem;
+  }
+  .overlay-portfolio .portfolio-sidebar-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-bottom: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .overlay-portfolio .portfolio-sidebar:focus-visible {
+    outline: 2px solid var(--color-accent-green);
+    outline-offset: -2px;
+  }
+  .overlay-portfolio .portfolio-techstack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .9rem;
+  }
+  .overlay-portfolio .portfolio-techstack .tech-stack { flex: none; width: 100%; }
+
+  .overlay-portfolio .portfolio-swiper { padding-bottom: 0; }
+  .overlay-portfolio .portfolio-pagination,
+  .portfolio-gallery-footprint .portfolio-pagination-footprint {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    min-height: 20px;
+    padding: 2px;
+  }
+  .overlay-portfolio .portfolio-pagination {
+    position: static;
+    margin-top: 1rem;
+    flex-shrink: 0;
+  }
+  .overlay-portfolio .portfolio-pagination .swiper-pagination-bullet,
+  .portfolio-pagination-footprint > span {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+  .overlay-portfolio .portfolio-pagination.swiper-pagination-lock { display: flex; }
+  .overlay-portfolio .portfolio-pagination .swiper-pagination-bullet:only-child { display: inline-block !important; }
+  .overlay-portfolio .portfolio-swiper .swiper-wrapper,
+  .overlay-portfolio .portfolio-swiper .swiper-slide { height: auto; }
+  .overlay-portfolio .portfolio-gallery-footer { margin-top: 1rem; display: grid; }
+  .portfolio-gallery-footer > *,
+  .portfolio-caption-sizer > span,
+  .portfolio-caption-footprint > span { grid-area: 1 / 1; }
+  .portfolio-caption-sizer,
+  .portfolio-caption-footprint { display: grid; }
+  .portfolio-caption-sizer { visibility: hidden; font-size: .9rem; overflow-wrap: anywhere; }
+  .overlay-portfolio .portfolio-caption,
+  .portfolio-caption-footprint {
+    position: static;
+    font-size: .9rem;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .portfolio-gallery-footprint {
+    /* Fixed, hidden and inert: never contributes to either scroll area's size. */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--portfolio-gallery-min);
+    display: grid;
+    gap: 1rem;
+    padding-top: 1rem;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .portfolio-caption-footprint { min-height: 42px; }
+  .portfolio-space-probe {
+    position: fixed;
+    width: 0;
+    height: max(0px, calc(var(--portfolio-window-height) - 2 * var(--portfolio-close-space)));
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .overlay-portfolio :is(.portfolio-view, .portfolio-sidebar) {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-divider-blue) var(--mesh-midnight);
+  }
+  .overlay-portfolio :is(.portfolio-view, .portfolio-sidebar):hover {
+    scrollbar-color: color-mix(in srgb, var(--surface-divider-blue) 75%, var(--surface-secondary-text)) var(--mesh-midnight);
+  }
+  .overlay-portfolio :is(.portfolio-view, .portfolio-sidebar)::-webkit-scrollbar { width: 8px; height: 8px; }
+  .overlay-portfolio :is(.portfolio-view, .portfolio-sidebar)::-webkit-scrollbar-track {
+    background: var(--mesh-midnight);
+    border-radius: 8px;
+  }
+  .overlay-portfolio :is(.portfolio-view, .portfolio-sidebar)::-webkit-scrollbar-thumb {
+    background: var(--surface-divider-blue);
+    border-radius: 8px;
+  }
+  .overlay-portfolio :is(.portfolio-view, .portfolio-sidebar)::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--surface-divider-blue) 75%, var(--surface-secondary-text));
+  }
+}
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .overlay-portfolio > .portfolio-view[data-scroll-mode="shared"] {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -2,7 +2,8 @@ import type { Project } from "../../types/project";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import TechStack from "../home/profile/TechStack";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { usePortfolioLayout } from "../../hooks/usePortfolioLayout";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -13,13 +14,40 @@ interface PortfolioViewProps {
 }
 
 function PortfolioView({ project }: PortfolioViewProps) {
+  return <PortfolioContent key={project.id} project={project} />;
+}
+
+function PortfolioContent({ project }: PortfolioViewProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const footprint = useRef<HTMLDivElement>(null);
+  const availableSpace = useRef<HTMLDivElement>(null);
+  const paginationId = `portfolio-pagination-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const captionTimer = useRef<number | undefined>(undefined);
+  usePortfolioLayout(root, footprint, availableSpace);
   const [activeSlide, setActiveSlide] = useState(0);
   const [animateCaption, setAnimateCaption] = useState(false);
   useEffect(() => {
-  setAnimateCaption(true);
+    const initial = window.setTimeout(() => setAnimateCaption(true), 0);
+    return () => {
+      window.clearTimeout(initial);
+      window.clearTimeout(captionTimer.current);
+    };
   }, []);
   return (
-    <div className="portfolio-view">
+    <div className="portfolio-view" ref={root}>
+
+      <div className="portfolio-space-probe" ref={availableSpace} aria-hidden="true" inert />
+
+      {/* Measure chrome at the smallest split gallery width. Keeping this probe
+          independent of the actual gallery prevents mode/size oscillation. */}
+      <div className="portfolio-gallery-footprint" ref={footprint} aria-hidden="true" inert>
+        <div className="portfolio-pagination-footprint">
+          {project.images.map((_, index) => <span key={index} />)}
+        </div>
+        <div className="portfolio-caption-footprint">
+          {project.images.map((image, index) => <span key={index}>{image.title}</span>)}
+        </div>
+      </div>
 
       {/* ---------- LEFT ---------- */}
 
@@ -34,6 +62,7 @@ function PortfolioView({ project }: PortfolioViewProps) {
             loop
             spaceBetween={20}
             pagination={{
+              el: `#${paginationId}`,
               clickable: true,
             }}
 
@@ -49,7 +78,8 @@ function PortfolioView({ project }: PortfolioViewProps) {
 
               setAnimateCaption(false);
 
-              setTimeout(() => {
+              window.clearTimeout(captionTimer.current);
+              captionTimer.current = window.setTimeout(() => {
                 setActiveSlide(swiper.realIndex);
                 setAnimateCaption(true);
               }, 120);
@@ -80,6 +110,10 @@ function PortfolioView({ project }: PortfolioViewProps) {
 
             <div className="portfolio-gallery-footer">
 
+              <div className="portfolio-caption-sizer" aria-hidden="true" inert>
+                {project.images.map((image, index) => <span key={index}>{image.title}</span>)}
+              </div>
+
               <div
                 className={`portfolio-caption ${animateCaption ? "show" : ""}`}
               >
@@ -88,13 +122,16 @@ function PortfolioView({ project }: PortfolioViewProps) {
 
             </div>
 
+            <div id={paginationId} className="portfolio-pagination swiper-pagination" />
+
         </div>
 
       </section>
 
       {/* ---------- RIGHT ---------- */}
 
-      <aside className="portfolio-sidebar">
+      <aside className="portfolio-sidebar" tabIndex={0} aria-label={`Informationen zu ${project.title}`}>
+        <div className="portfolio-sidebar-content">
 
         <h2 className="portfolio-title">
           {project.title}
@@ -153,6 +190,7 @@ function PortfolioView({ project }: PortfolioViewProps) {
 
           )}
 
+        </div>
       </aside>
 
     </div>
