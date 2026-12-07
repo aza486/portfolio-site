@@ -22,9 +22,9 @@ import wireframessmart2 from "../assets/projects/WireframesSmartphone2.webp";
 import wireframesdesktop1 from "../assets/projects/WireframesDesktop.webp";
 import wireframesdesktop2 from "../assets/projects/WireframesDesktop2.webp";
 
-import artScreen1 from "../assets/projects/ArtScreen1.webp";
-import artScreen2 from "../assets/projects/ArtScreen2.webp";
-import artWireframes from "../assets/projects/ArtWireframes.webp";
+import artScreen1 from "../assets/projects/artScreen1.webp";
+import artScreen2 from "../assets/projects/artScreen2.webp";
+import artWireframes from "../assets/projects/artWireframes.webp";
 
 import PBXdownloaderCover from "../assets/projects/PBXDownloaderCover.webp";
 import pbxdownload from "../assets/projects/PBXdownloader.webp";
