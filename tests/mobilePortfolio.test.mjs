@@ -180,20 +180,21 @@ test('mobile heading shine tracks visibility, reduced motion and tab state witho
   });
 });
 
-test('initial carousel titles keep an opaque ellipsis owner separate from the animated text', () => {
+test('carousel titles use native opaque text on initial and subsequent renders, without a shine paint layer', () => {
   const projects = ['Kurz', 'Ein sehr langer Projekttitel mit deutlich mehr Text als auf ein schmales Display passt']
     .map((title, id) => ({ id, title, images: [{ src: '/test.png' }] }));
   const Carousel = load('src/components/mobile/ProjectsCarousel.tsx', {
     'swiper/react': { Swiper: ({ children }) => children, SwiperSlide: Fragment },
     'swiper/modules': {}, 'swiper/css': {}, 'swiper/css/pagination': {}, '../../data/projects': { projects },
   }).default;
-  const html = renderToStaticMarkup(createElement(Carousel));
-  const titles = [...html.matchAll(/<h3([^>]*)><span class="cursor-shine cursor-shine--silver">([^<]*)<\/span><\/h3>/g)];
-  assert.equal(titles.length, 2);
-  assert.deepEqual(titles.map(([, , title]) => title), projects.map(project => project.title));
-  for (const [, attributes] of titles) {
-    assert.ok(attributes.includes('data-shine-viewport'));
-    assert.ok(!attributes.includes('cursor-shine'), 'transparent shine must never own the ellipsis');
+  for (let render = 0; render < 3; render++) {
+    const html = renderToStaticMarkup(createElement(Carousel));
+    const titles = [...html.matchAll(/<h3>([^<]*)<\/h3>/g)];
+    assert.equal(titles.length, 2, 'titles must be direct text, without a nested transparent span');
+    assert.deepEqual(titles.map(([, title]) => title), projects.map(project => project.title));
+    assert.ok(!html.includes('cursor-shine'), 'the heading shine observer must not enroll carousel titles');
+    assert.ok(!html.includes('data-mobile-shine-visible'));
+    projects.reverse();
   }
   const css = read('src/components/mobile/ProjectsCarousel.css');
   const heading = css.match(/\.projects-carousel-card h3\s*\{([^}]+)\}/)[1];
@@ -201,6 +202,7 @@ test('initial carousel titles keep an opaque ellipsis owner separate from the an
     assert.ok(heading.includes(rule), rule);
   }
   assert.ok(!heading.includes('width: max-content'), 'font metrics must not determine the clipping width');
+  assert.ok(!/color:\s*transparent|background-clip:|animation:/.test(heading), 'native ellipsis must remain outside gradient text painting');
 });
 
 test('clipped title shine observes the bounded heading instead of the overflowing inline text', () => {
