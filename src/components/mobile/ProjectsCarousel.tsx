@@ -126,7 +126,9 @@ function ProjectsCarousel({ onProjectClick }: ProjectsCarouselProps) {
             aria-label={project.title}
             onClick={() => onProjectClick(project)}
           >
-            <h3 className="cursor-shine cursor-shine--silver">{project.title}</h3>
+            <h3 data-shine-viewport>
+              <span className="cursor-shine cursor-shine--silver">{project.title}</span>
+            </h3>
             <span className="mobile-project-image">
               <img src={project.images[0].src} alt="" />
               {project.featured && <span className="mobile-project-shine" aria-hidden="true" />}

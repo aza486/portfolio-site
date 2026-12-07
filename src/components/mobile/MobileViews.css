@@ -7,14 +7,20 @@
       radial-gradient(ellipse 103% 48% at 4% 55%, color-mix(in srgb, var(--mesh-ambient) 35%, transparent), transparent),
       radial-gradient(ellipse 90% 44% at 75% 98%, var(--mesh-ocean), transparent),
       linear-gradient(155deg, var(--mesh-base), var(--mesh-midnight) 53%, var(--mesh-base));
-    background: var(--mesh-base);
+    /* Also paint the document canvas (including overscroll), not just the
+       fixed layer. Never expose a solid fallback during toolbar resizing. */
+    min-height: var(--mobile-view-height);
+    background: var(--mobile-mesh);
   }
 
   @supports (height: 100dvh) {
     :root { --mobile-view-height: 100dvh; }
   }
 
-  body { background: transparent; }
+  body, #root {
+    min-height: var(--mobile-view-height);
+    background: transparent;
+  }
 
   /* The fixed paint layer covers the viewport even when the document scrolls.
      Unlike background-attachment: fixed, this also works on mobile Safari. */
@@ -23,8 +29,15 @@
     position: fixed;
     z-index: -1;
     inset: 0;
+    /* Reserve the largest viewport from the first paint. Collapsing browser
+       chrome must not uncover an unpainted strip; fixed paint adds no scroll. */
+    min-height: 100vh;
     background: var(--mobile-mesh);
     pointer-events: none;
+  }
+
+  @supports (height: 100lvh) {
+    body::before { min-height: 100lvh; }
   }
 
   .app-view {

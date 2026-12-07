@@ -19,6 +19,9 @@
 }
 
 .projects-carousel-card h3 {
+    /* Keep the ellipsis on an opaque parent, outside the text-clipped shine. */
+    min-width: 0;
+    max-width: 100%;
     margin-bottom: 1rem;
     color: white;
     text-align: left;

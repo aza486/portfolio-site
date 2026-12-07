@@ -10,9 +10,15 @@ export function useMobileHeadingShine(root: RefObject<HTMLDivElement | null>, vi
     const headings = container.querySelectorAll<HTMLElement>(
       ".cursor-shine, .legal-view-mobile .legal-view :is(h1, h2)",
     );
+    // Measure the visible line, not an overflowing inline title. Font loading
+    // and long titles must not change the visibility threshold for its shine.
+    const paintTargets = new Map<Element, HTMLElement>();
+    for (const heading of headings) {
+      paintTargets.set(heading.closest("[data-shine-viewport]") ?? heading, heading);
+    }
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting, intersectionRatio } of entries) {
-        target.toggleAttribute("data-mobile-shine-visible", isIntersecting && intersectionRatio >= .4);
+        paintTargets.get(target)?.toggleAttribute("data-mobile-shine-visible", isIntersecting && intersectionRatio >= .4);
       }
     }, { threshold: .4 });
 
@@ -28,8 +34,8 @@ export function useMobileHeadingShine(root: RefObject<HTMLDivElement | null>, vi
       if (motion.matches) return;
       headings.forEach((heading, index) => {
         heading.style.setProperty("--mobile-heading-slot", String(index));
-        observer.observe(heading);
       });
+      for (const target of paintTargets.keys()) observer.observe(target);
     };
     const updateVisibility = () => container.toggleAttribute("data-mobile-shine-paused", document.hidden);
     updateMotion();
