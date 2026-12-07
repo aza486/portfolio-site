@@ -8,6 +8,7 @@ const portrait = postcss.parse(read('src/components/mobile/HomeViewMobile.css'))
 const contact = postcss.parse(read('src/components/mobile/ContactViewMobile.css'));
 const overlay = postcss.parse(read('src/components/shared/Overlay.css'));
 const portfolio = postcss.parse(read('src/components/portfolio/PortfolioView.css'));
+const mobile = postcss.parse(read('src/components/mobile/MobileViews.css'));
 function declarations(sheet, selector, width, height) {
   const result = {};
   sheet.walkRules(rule => {
@@ -24,6 +25,35 @@ function declarations(sheet, selector, width, height) {
   });
   return result;
 }
+
+test('mobile mesh covers the document canvas and reserves expanded browser height without a scroll container', () => {
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932], [844, 390], [932, 430], [1000, 768]]) {
+    const root = declarations(mobile, ':root', width, height);
+    assert.equal(root.background, 'var(--mobile-mesh)');
+    assert.equal(root['min-height'], 'var(--mobile-view-height)');
+    assert.equal(root['--mobile-view-height'], '100dvh');
+    assert.match(root['--mobile-mesh'], /radial-gradient/);
+    assert.match(root['--mobile-mesh'], /linear-gradient/);
+    for (const selector of ['body', '#root']) {
+      const style = declarations(mobile, selector, width, height);
+      assert.equal(style.background, 'transparent');
+      assert.equal(style['min-height'], 'var(--mobile-view-height)');
+      assert.ok(!style.height && !style.overflow, 'document must grow naturally, without another scroll owner');
+    }
+    const paint = declarations(mobile, 'body::before', width, height);
+    assert.equal(paint.position, 'fixed');
+    assert.equal(paint.inset, '0');
+    assert.equal(paint['min-height'], '100lvh');
+    assert.equal(paint.background, 'var(--mobile-mesh)');
+    assert.equal(paint['pointer-events'], 'none');
+  }
+  const css = read('src/components/mobile/MobileViews.css');
+  assert.match(css, /min-height: 100vh;/, 'legacy browsers retain a viewport-sized paint fallback');
+  assert.match(css, /@supports \(height: 100lvh\)/);
+  for (const selector of [':root', 'body', '#root', 'body::before']) {
+    assert.deepEqual(declarations(mobile, selector, 1001, 768), {}, 'mobile fixes must not change desktop');
+  }
+});
 
 test('tablet portrait preserves the whole image canvas and the curved mask for every animation frame', () => {
   for (const width of [600, 601, 712, 768, 820, 1000]) {

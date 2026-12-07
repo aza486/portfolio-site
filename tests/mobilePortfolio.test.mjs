@@ -141,6 +141,7 @@ test('mobile heading shine tracks visibility, reduced motion and tab state witho
   const doc = Object.assign(new EventTarget(), { hidden: false });
   const heading = {
     className: 'cursor-shine cursor-shine--mint show',
+    closest: () => null,
     toggleAttribute: (name, value) => flags.set(name, value),
     removeAttribute: name => flags.delete(name),
     style: { setProperty() {}, removeProperty() {} },
@@ -176,6 +177,68 @@ test('mobile heading shine tracks visibility, reduced motion and tab state witho
     assert.equal(flags.size, 0);
     assert.ok(disconnects >= 2);
     assert.equal(heading.className, 'cursor-shine cursor-shine--mint show');
+  });
+});
+
+test('initial carousel titles keep an opaque ellipsis owner separate from the animated text', () => {
+  const projects = ['Kurz', 'Ein sehr langer Projekttitel mit deutlich mehr Text als auf ein schmales Display passt']
+    .map((title, id) => ({ id, title, images: [{ src: '/test.png' }] }));
+  const Carousel = load('src/components/mobile/ProjectsCarousel.tsx', {
+    'swiper/react': { Swiper: ({ children }) => children, SwiperSlide: Fragment },
+    'swiper/modules': {}, 'swiper/css': {}, 'swiper/css/pagination': {}, '../../data/projects': { projects },
+  }).default;
+  const html = renderToStaticMarkup(createElement(Carousel));
+  const titles = [...html.matchAll(/<h3([^>]*)><span class="cursor-shine cursor-shine--silver">([^<]*)<\/span><\/h3>/g)];
+  assert.equal(titles.length, 2);
+  assert.deepEqual(titles.map(([, , title]) => title), projects.map(project => project.title));
+  for (const [, attributes] of titles) {
+    assert.ok(attributes.includes('data-shine-viewport'));
+    assert.ok(!attributes.includes('cursor-shine'), 'transparent shine must never own the ellipsis');
+  }
+  const css = read('src/components/mobile/ProjectsCarousel.css');
+  const heading = css.match(/\.projects-carousel-card h3\s*\{([^}]+)\}/)[1];
+  for (const rule of ['min-width: 0', 'max-width: 100%', 'color: white', 'white-space: nowrap', 'overflow: hidden', 'text-overflow: ellipsis']) {
+    assert.ok(heading.includes(rule), rule);
+  }
+  assert.ok(!heading.includes('width: max-content'), 'font metrics must not determine the clipping width');
+});
+
+test('clipped title shine observes the bounded heading instead of the overflowing inline text', () => {
+  let entries;
+  let cleanup;
+  const observed = [];
+  const flags = new Map();
+  const clip = { toggleAttribute() { assert.fail('ellipsis owner must stay opaque'); } };
+  const heading = {
+    closest: selector => { assert.equal(selector, '[data-shine-viewport]'); return clip; },
+    toggleAttribute: (name, value) => flags.set(name, value),
+    removeAttribute: name => flags.delete(name),
+    style: { setProperty() {}, removeProperty() {} },
+  };
+  const motion = Object.assign(new EventTarget(), { matches: false });
+  const root = { querySelectorAll: () => [heading], toggleAttribute() {}, removeAttribute() {} };
+  withGlobals({
+    document: Object.assign(new EventTarget(), { hidden: false }),
+    window: { matchMedia: () => motion },
+    IntersectionObserver: class {
+      constructor(callback) { entries = callback; }
+      observe(target) { observed.push(target); }
+      disconnect() {}
+    },
+  }, () => {
+    const { useMobileHeadingShine } = load('src/hooks/useMobileHeadingShine.ts', {
+      react: { useEffect: effect => { cleanup = effect(); } },
+    });
+    useMobileHeadingShine({ current: root }, 'about', true);
+    assert.deepEqual(observed, [clip]);
+    // The clipping box remains the observation target when font metrics or
+    // the slide change; the overflowing inline span is never measured.
+    for (const ratio of [1, .8, 0, 1]) {
+      entries([{ target: clip, isIntersecting: ratio > 0, intersectionRatio: ratio }]);
+      assert.equal(flags.get('data-mobile-shine-visible'), ratio >= .4);
+    }
+    cleanup();
+    assert.equal(flags.size, 0);
   });
 });
 
