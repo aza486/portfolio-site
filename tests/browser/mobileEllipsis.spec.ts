@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+test.use({ locale: 'de-DE' });
+
 import type { Locator, Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 

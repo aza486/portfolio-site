@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "test:carousel": "node --experimental-strip-types --test tests/carousel.test.mjs",
     "dev": "vite",

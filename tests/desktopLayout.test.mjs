@@ -163,7 +163,7 @@ test('actual carousel JSX keeps stage and measurement in one viewport, with cont
   const overrides = { './carouselMath': math, './featuredCarousel': featured,
     './ProjectCard': () => createElement('button', null, 'Project') };
   new Function('require', 'module', 'exports', outputText)(specifier =>
-    overrides[specifier] ?? (specifier.endsWith('.css') ? {} : require(specifier)), module, module.exports);
+    overrides[specifier] ?? (specifier.endsWith('/i18n/context') ? { useLanguage: () => ({ language: 'de', t: text => text, content: text => text ?? '' }) } : specifier.endsWith('/LanguageSwitch') ? { default: () => null } : specifier.endsWith('.css') ? {} : require(specifier)), module, module.exports);
   const Carousel = module.exports.default;
   for (const count of [0, 1, 2, 3, 7]) {
     const projects = Array.from({ length: count }, (_, id) => ({ id: String(id) }));

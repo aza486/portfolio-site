@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../i18n/context";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
@@ -20,6 +21,7 @@ interface TechStackProps {
 }
 
 function TechStack({ timeline, compact = false, showTitle = true, items = techStack, mode = compact ? "project" : "skills" }: TechStackProps) {
+  const { t, content } = useLanguage();
   const interactive = mode === "skills";
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -190,6 +192,7 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
     };
     const close = () => { selectionOpen.current = false; paused.current = false; setSelected(null); setSelectedKey(null); };
     const outside = (event: PointerEvent) => {
+      if (event.target instanceof Element && event.target.closest('.language-switch')) return;
       if (event.target instanceof Node && !card.current?.contains(event.target) && !track.current?.contains(event.target)) close();
     };
     const key = (event: KeyboardEvent) => {
@@ -218,24 +221,24 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
     }
   };
   const details = selected && (
-    <div ref={card} id={id} role="region" aria-label={`Kenntnisse: ${selected.name}`} className="tech-detail"
+    <div ref={card} id={id} role="region" aria-label={`${t("Kenntnisse:")} ${selected.name}`} className="tech-detail"
       style={{ "--tech-color": selected.color, "--tip": `${position.tip}px` } as CSSProperties}>
       <div className="tech-detail-heading">
         <img src={selected.icon} alt="" />
         <strong>{selected.name}</strong>
-        <span className="tech-level">{proficiencyOf(selected) === undefined ? "Noch offen" : experienceLevel(proficiencyOf(selected)!)}</span>
-        <button className="tech-close" aria-label="Details schließen" onClick={() => {
+        <span className="tech-level">{proficiencyOf(selected) === undefined ? t("Erfahrungswert noch offen") : content(experienceLevel(proficiencyOf(selected)!))}</span>
+        <button className="tech-close" aria-label={t("Details schließen")} onClick={() => {
           selectionOpen.current = false; setSelected(null); setSelectedKey(null); restoreAnchorFocus(); paused.current = false;
         }}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
       </div>
-      <p>{selected.description || "Eine persönliche Beschreibung wird noch ergänzt."}</p>
-      {selected.skills?.length ? <div className="tech-chips">{selected.skills.map(skill => <span key={skill}>{skill}</span>)}</div> : <p className="tech-missing">Kenntnisse noch nicht hinterlegt.</p>}
+      <p>{content(selected.description || "Eine persönliche Beschreibung wird noch ergänzt.")}</p>
+      {selected.skills?.length ? <div className="tech-chips">{selected.skills.map(skill => <span key={skill}>{content(skill)}</span>)}</div> : <p className="tech-missing">{t("Kenntnisse noch nicht hinterlegt.")}</p>}
     </div>
   );
 
   return <section className={`tech-stack ${timeline === undefined || timeline >= 6 ? "tech-stack-show" : "tech-stack-hidden"} tech-mode-${mode}`}>
-    {showTitle && <h2 className="cursor-shine cursor-shine--mint">Techstack</h2>}
-    <div ref={viewport} className="tech-loop" aria-label="Technologien">
+    {showTitle && <h2 className="cursor-shine cursor-shine--mint">{t("Techstack")}</h2>}
+    <div ref={viewport} className="tech-loop" aria-label={t("Technologien")}>
       <div ref={track} className="tech-loop-track">
         {[0, 1].map(part => <div ref={part === 0 ? group : undefined} className="tech-loop-group" key={part}>
           {Array.from({ length: copies }, (_, copy) => <div
@@ -267,7 +270,7 @@ function TechStack({ timeline, compact = false, showTitle = true, items = techSt
               {interactive && <span className="tech-percent">{value === undefined ? "–" : `${value} %`}</span>}
             </>;
             return interactive ? <button key={key} type="button" className={`tech-token ${active ? "is-active" : ""}`} style={style}
-              aria-label={`${tech.name}, ${value === undefined ? "Erfahrungswert noch offen" : `${value} Prozent Erfahrung`}`}
+              aria-label={`${tech.name}, ${value === undefined ? t("Erfahrungswert noch offen") : `${value} ${t("Prozent Erfahrung")}`}`}
               aria-expanded={active} aria-controls={active ? id : undefined}
               onPointerDown={event => {
                 if (!event.isPrimary || event.button !== 0) return;

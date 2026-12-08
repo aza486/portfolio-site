@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../i18n/context";
 import ProfileImage from "./ProfileImage";
 import AboutView from "../../about/AboutView";
 import AboutChat from "../../about/AboutChat";
@@ -12,15 +13,16 @@ interface ProfileSectionProps {
 }
 
 function ProfileSection({
-  timeline, 
-  onAbout, 
-  onContact, 
+  timeline,
+  onAbout,
+  onContact,
   }: ProfileSectionProps) {
+  const { t } = useLanguage();
   return (
     <section className="profile-section">
       <div className="profile-image-layer">
-        <ProfileImage 
-        timeline={timeline} 
+        <ProfileImage
+        timeline={timeline}
     />
       </div>
 
@@ -33,11 +35,10 @@ function ProfileSection({
 
         <div className="profile-actions">
           <button className="profile-about-button" onClick={onAbout}>
-            Mehr über mich
-          </button>
+            {t("Mehr über mich")}</button>
 
-          <ContactButton 
-            timeline={timeline} 
+          <ContactButton
+            timeline={timeline}
             onClick={onContact} />
         </div>
       </div>

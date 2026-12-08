@@ -17,7 +17,7 @@ function loadModule(path, overrides = {}) {
   });
   const module = { exports: {} };
   const localRequire = specifier => Object.hasOwn(overrides, specifier) ? overrides[specifier] :
-    specifier.endsWith('.css') ? {} : require(specifier);
+    specifier.endsWith('/i18n/useSwiperAccessibility') ? { useSwiperAccessibility: () => ({}) } : specifier.endsWith('/i18n/context') ? { useLanguage: () => ({ language: 'de', t: text => text, content: text => text ?? '' }) } : specifier.endsWith('/LanguageSwitch') ? { default: () => null } : specifier.endsWith('.css') ? {} : require(specifier);
   new Function('require', 'module', 'exports', outputText)(localRequire, module, module.exports);
   return module.exports;
 }

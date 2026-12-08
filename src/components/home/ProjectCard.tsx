@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import type { Project } from "../../types/project";
 
 import "./ProjectCard.css";
@@ -11,21 +12,22 @@ function ProjectCard({
   project,
   onClick,
 }: ProjectCardProps) {
+  const { t, content } = useLanguage();
   return (
     <button
       type="button"
       className="project-card"
       onClick={onClick}
-      aria-label={`Projekt ${project.title} öffnen`}
+      aria-label={`${t("Projekt öffnen")}: ${content(project.title)}`}
     >
       <div className="project-card-image">
         <img
           src={project.images[0].src}
-          alt={project.images[0].title}
+          alt={content(project.images[0].title)}
         />
 
         <div className="project-card-overlay">
-          <h3>{project.title}</h3>
+          <h3>{content(project.title)}</h3>
         </div>
       </div>
     </button>

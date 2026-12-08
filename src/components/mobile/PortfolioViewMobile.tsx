@@ -1,3 +1,5 @@
+import { useSwiperAccessibility } from "../../i18n/useSwiperAccessibility";
+import { useLanguage } from "../../i18n/context";
 import "./PortfolioViewMobile.css";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -21,9 +23,11 @@ function PortfolioViewMobile({
   project,
   onBack,
 }: PortfolioViewMobileProps) {
+  const { t, content } = useLanguage();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
+  const a11y = useSwiperAccessibility(swiper, "image");
   const multipleImages = project.images.length > 1;
 
   useEffect(() => {
@@ -60,19 +64,19 @@ function PortfolioViewMobile({
 
       <button
         className="mobile-close"
-        aria-label="Projektdetail schließen"
+        aria-label={t("Projektdetail schließen")}
         onClick={onBack}
       >
         ✕
       </button>
 
-      <h2 className="cursor-shine cursor-shine--copper">{project.title}</h2>
+      <h2 className="cursor-shine cursor-shine--copper">{content(project.title)}</h2>
 
       <Swiper
         modules={[A11y, Pagination, Autoplay]}
         className="portfolio-mobile-swiper"
         onSwiper={setSwiper}
-        a11y={{ paginationBulletMessage: "Zu Bild {{index}} wechseln" }}
+        a11y={a11y}
         pagination={{
           clickable: true,
         }}
@@ -93,7 +97,7 @@ function PortfolioViewMobile({
           <SwiperSlide key={index}>
 
             <div className="mobile-project-image">
-              <img src={image.src} alt={image.title} />
+              <img src={image.src} alt={content(image.title)} />
             </div>
 
           </SwiperSlide>
@@ -103,23 +107,23 @@ function PortfolioViewMobile({
       </Swiper>
 
       <div className="portfolio-mobile-caption">
-        {project.images[activeIndex].title}
+        {content(project.images[activeIndex].title)}
       </div>
 
       <p className="portfolio-mobile-description">
-        {project.shortDescription}
+        {content(project.shortDescription)}
       </p>
 
       <section className="portfolio-mobile-section">
 
-        <h3 className="cursor-shine cursor-shine--mint">Meine Aufgaben</h3>
+        <h3 className="cursor-shine cursor-shine--mint">{t("Meine Aufgaben")}</h3>
 
         <ul>
 
           {project.responsibilities.map((item) => (
 
             <li key={item}>
-              {item}
+              {content(item)}
             </li>
 
           ))}
@@ -130,14 +134,14 @@ function PortfolioViewMobile({
 
       <section className="portfolio-mobile-section">
 
-        <h3 className="cursor-shine cursor-shine--mint">Features</h3>
+        <h3 className="cursor-shine cursor-shine--mint">{t("Features")}</h3>
 
         <ul>
 
           {project.features.map((item) => (
 
             <li key={item}>
-              {item}
+              {content(item)}
             </li>
 
           ))}
@@ -148,7 +152,7 @@ function PortfolioViewMobile({
 
       <section className="portfolio-mobile-techstack">
 
-        <h3 className="cursor-shine cursor-shine--mint">Techstack</h3>
+        <h3 className="cursor-shine cursor-shine--mint">{t("Techstack")}</h3>
 
         <TechStack
           compact
@@ -166,7 +170,7 @@ function PortfolioViewMobile({
           target="_blank"
           rel="noopener noreferrer"
         >
-          {project.ctaLabel}
+          {content(project.ctaLabel)}
         </a>
 
       )}

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import type { ReactNode } from "react";
 import "./AboutView.css";
 
@@ -10,6 +11,7 @@ function AboutView({
   timeline,
   children,
 }: AboutViewProps) {
+  const { t } = useLanguage();
 
   const visible =
     timeline === undefined
@@ -25,24 +27,15 @@ function AboutView({
       }`}
     >
       <h2 className="about-title cursor-shine cursor-shine--mint">
-        Über mich
-      </h2>
+        {t("Über mich")}</h2>
 
       {children ?? (
         <>
           <p className="about-description">
-            Ich bin Designer und Developer mit einer Leidenschaft für digitale
-            Produkte, die nicht nur gut aussehen, sondern auch intelligent
-            funktionieren. Mein Fokus liegt auf der Verbindung von kreativem
-            Design, Webentwicklung und Automatisierung, um effiziente und
-            nutzerfreundliche Lösungen zu schaffen.
-          </p>
+            {t("Ich bin Designer und Developer mit einer Leidenschaft für digitale Produkte, die nicht nur gut aussehen, sondern auch intelligent funktionieren. Mein Fokus liegt auf der Verbindung von kreativem Design, Webentwicklung und Automatisierung, um effiziente und nutzerfreundliche Lösungen zu schaffen.")}</p>
 
           <p className="about-description">
-            Von UI/UX-Konzepten über individuelle Webanwendungen bis hin zu
-            komplexen Workflows entwickle ich digitale Erlebnisse, die Ästhetik
-            und Funktionalität miteinander verbinden.
-          </p>
+            {t("Von UI/UX-Konzepten über individuelle Webanwendungen bis hin zu komplexen Workflows entwickle ich digitale Erlebnisse, die Ästhetik und Funktionalität miteinander verbinden.")}</p>
         </>
       )}
     </section>

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import DatenschutzView from "../home/DatenschutzView";
 
 import type { MobileViewState } from "../../types/viewState";
@@ -9,6 +10,7 @@ interface DatenschutzViewMobileProps {
 function DatenschutzViewMobile({
   onNavigate,
 }: DatenschutzViewMobileProps) {
+  const { t } = useLanguage();
 
   return (
 
@@ -16,7 +18,7 @@ function DatenschutzViewMobile({
 
       <button
         className="mobile-close"
-        aria-label="Datenschutz schließen"
+        aria-label={t("Datenschutz schließen")}
         onClick={() => onNavigate("home")}
       >
         ✕

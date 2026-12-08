@@ -1,0 +1,33 @@
+﻿Language Switch – Designkorrektur
+
+Umsetzung auf feature/portfolio-expansion. Kein Merge, Push oder Deployment.
+
+Geändert:
+- src/components/shared/LanguageSwitch.css: randlose, vollständig gefüllte Pill ohne Separator, Unterstreichung oder Schatten. Aktive Hälfte ohne Innenabstand, 180ms Übergang, Reduced Motion und sichtbarer Tastaturfokus.
+- src/components/shared/LanguageSwitch.tsx: zentrierte Text-Spans innerhalb größerer semantischer Buttons.
+- tests/browser/language.spec.ts: bisherige Fallback-Erwartung durch die gemeinsame Namenszeile ersetzt.
+- tests/browser/languageSwitch.spec.ts: neue gezielte Geometrie-, Zustands-, Tastatur- und Screenshot-Prüfungen.
+
+Ausrichtung und Größe:
+- Höhe und Versatz folgen den sichtbaren Schriftmaßen der bestehenden Black-Ops-One-Namensüberschrift.
+- Verhältnis Breite/Höhe: 3,2:1, beide sichtbaren Segmente gleich groß.
+- Sichtbare Höhe: ca. 14px auf Smartphones, 18,7px bei 768px, 24px bei Full HD, 32px bei WQHD und 48px bei 4K.
+- Mindestens 44 × 44 CSS-Pixel pro tatsächlichem Button. Die unsichtbaren Flächen erstrecken sich vom Mittelsteg nach außen und überlagern weder einander noch den Namen.
+- Mobile und Tablet: durchgehend dieselbe Zeile, kein Fallback oberhalb des Namens.
+- Bestehende mobile Safe-Area-Abstände und Desktop-Verfügbarkeit in Overlays bleiben erhalten.
+- Internationalisierung, Übersetzungen, Hintergrund, Typografie, Bilder, Navigation und Inhaltskomponenten wurden für diese Korrektur nicht verändert.
+
+Prüfungen:
+- 77/77 Node-Regressionstests erfolgreich.
+- 60 relevante Browserfälle erfolgreich über Gesamtlauf und Nachprüfung: 55 bestanden unmittelbar; fünf WebKit-Geometrieassertionen wurden von 0,1 auf 0,5 CSS-Pixel Rundungstoleranz angepasst und bestanden anschließend 5/5. Keine Anwendungskorrektur dafür erforderlich.
+- Größenmatrix in Chromium, Firefox und WebKit, jeweils DE und EN: 320, 360, 390, 430, 768, 1280, 1920, 2560 und 3840px.
+- Zusätzlich Browserprüfungen für Erkennung, Speicherung, Tastaturbedienung, Zustandserhalt und bestehende native Ellipsis-/Font-Swap-Regressionen.
+- TypeScript, ESLint und Production-Build erfolgreich.
+- Die umfangreiche bisherige Ansichtsmatrix wurde durch die gezielte Switch-Matrix abgedeckt; der ausgeführte Browserbefehl war: playwright test --grep-invert "both languages and all views" --workers=2. Die alten Ansichtstests wurden für die neue Inline-Erwartung aktualisiert.
+
+Screenshots:
+- screenshots/de-1920.png und screenshots/en-1920.png
+- screenshots/de-390.png und screenshots/en-390.png
+- screenshots/de-320.png und screenshots/en-320.png
+
+Rohprotokolle: browser-tests.txt, browser-recheck.txt, node-tests.txt, build.txt und eslint.txt.

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../i18n/context";
 import "./ProfileImage.css";
 import { useEffect, useState } from "react";
 
@@ -32,6 +33,7 @@ const idleImages = [
 function ProfileImage({
   timeline,
 }: ProfileImageProps) {
+  const { t } = useLanguage();
 
   const visible =
     timeline === undefined
@@ -70,7 +72,6 @@ function ProfileImage({
   useEffect(() => {
 
     if (timeline !== 2) {
-      setFrame(0);
       return;
     }
 
@@ -101,7 +102,6 @@ function ProfileImage({
   useEffect(() => {
 
     if (!introReady) {
-      setIdleImage(null);
       return;
     }
 
@@ -174,7 +174,7 @@ function ProfileImage({
           ? "profile-image-show"
           : "profile-image-hidden"
       } ${
-        idleImage
+        introReady && idleImage
           ? "idle-active"
           : ""
       }`}
@@ -183,14 +183,14 @@ function ProfileImage({
       {/* Basisbild */}
       <img
         className="profile-image base-image"
-        src={images[frame]}
+        src={images[timeline === 2 ? frame : 0]}
         loading="eager"
         fetchPriority="high"
-        alt="Daniel Podjapolski"
+        alt={t("Daniel Podjapolski")}
       />
 
       {/* Idle-Bild */}
-      {idleImage && (
+      {introReady && idleImage && (
         <img
           className="profile-image idle-image"
           src={idleImage}

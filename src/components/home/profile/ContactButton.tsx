@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../i18n/context";
 interface ContactButtonProps {
   timeline?: number;
   onClick?: () => void;
@@ -7,6 +8,7 @@ function ContactButton({
   timeline,
   onClick,
 }: ContactButtonProps) {
+  const { t } = useLanguage();
 
   const visible =
   timeline === undefined
@@ -22,8 +24,7 @@ function ContactButton({
       }`}
       onClick={onClick}
     >
-      Kontakt
-    </button>
+      {t("Kontakt")}</button>
   );
 }
 

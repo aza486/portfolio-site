@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import "./HomeViewMobile.css";
 import HeroSection from "../home/HeroSection";
 import InteractionHint from "./InteractionHint";
@@ -47,6 +48,7 @@ function HomeViewMobile({
   playIntro,
   onIntroFinished,
 }: HomeViewMobileProps) {
+  const { t } = useLanguage();
 
   const [heroFrame, setHeroFrame] = useState(0);
 
@@ -368,6 +370,7 @@ function HomeViewMobile({
     <div className="home-mobile view-animation">
 
       <HeroSection
+        mobile
         showHello={showHello}
         showTitle={showTitle}
         showName={showName}
@@ -387,7 +390,7 @@ function HomeViewMobile({
         onClick={triggerIdleAnimation}
         role="button"
         tabIndex={playIntro ? -1 : 0}
-        aria-label="Portrait-Animation starten"
+        aria-label={t("Portrait-Animation starten")}
         onKeyDown={(event) => {
 
           if (
@@ -407,7 +410,7 @@ function HomeViewMobile({
         {/* Normales Portrait */}
         <img
           src={heroImages[heroFrame]}
-          alt="Daniel"
+          alt={t("Daniel")}
           className={`mobile-portrait ${
             playIntro
               ? showPortrait
@@ -444,7 +447,7 @@ function HomeViewMobile({
           onClick={() =>
             setMobileView("about")
           }
-          aria-label="Über mich"
+          aria-label={t("Über mich")}
           disabled={!showButtons}
         >
           <FaUser />
@@ -460,7 +463,7 @@ function HomeViewMobile({
           onClick={() =>
             setMobileView("projects")
           }
-          aria-label="Projekte"
+          aria-label={t("Projekte")}
           disabled={!showButtons}
         >
           <FaFolderOpen />
@@ -476,7 +479,7 @@ function HomeViewMobile({
           onClick={() =>
             setMobileView("contact")
           }
-          aria-label="Kontakt"
+          aria-label={t("Kontakt")}
           disabled={!showButtons}
         >
           <FaEnvelope />

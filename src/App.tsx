@@ -27,6 +27,7 @@ import DatenschutzViewMobile from "./components/mobile/DatenschutzViewMobile";
 
 import Overlay from "./components/shared/Overlay";
 import Footer from "./components/shared/Footer";
+import LanguageSwitch from "./components/shared/LanguageSwitch";
 
 interface MobileLocation {
   mobileView: MobileViewState;
@@ -179,7 +180,7 @@ const closeOverlay = () => {
     window.history.back();
 
 };
-  
+
 
   return isMobile ? (
 
@@ -255,6 +256,7 @@ const closeOverlay = () => {
   ) : (
 
     <>
+      <LanguageSwitch desktop />
       <HomeView
         onAbout={() => {
 

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import "./ContactView.css";
 import ContactItem from "./ContactItem";
 import bananaPortrait from "../../assets/profile/banana.webp";
@@ -11,6 +12,7 @@ import { MdEmail } from "react-icons/md";
 import { IoCall } from "react-icons/io5";
 
 function ContactView() {
+  const { t } = useLanguage();
   return (
     <section className="contact-view">
 
@@ -18,34 +20,34 @@ function ContactView() {
 
         <div className="contact-left">
 
-          <h2>Kontakt</h2>
+          <h2>{t("Kontakt")}</h2>
 
           <div className="contact-list">
 
             <ContactItem
               icon={<FaGithub />}
-              title="GitHub"
+              title={t("GitHub")}
               value="github.com/aza486"
               href="https://github.com/aza486"
             />
 
             <ContactItem
               icon={<FaLinkedin />}
-              title="LinkedIn"
+              title={t("LinkedIn")}
               value="linkedin.com/in/daniel-podjapolski"
               href="https://www.linkedin.com/in/daniel-podjapolski-615447424/"
             />
 
             <ContactItem
               icon={<MdEmail />}
-              title="E-Mail"
+              title={t("E-Mail")}
               value="hello@dp-studio.dev"
               href="mailto:hello@dp-studio.dev"
             />
 
             <ContactItem
               icon={<IoCall />}
-              title="Telefon"
+              title={t("Telefon")}
               value="+49 1590 5808384"
               href="tel:+4915905808384"
             />
@@ -60,7 +62,7 @@ function ContactView() {
 
       <img
         src={bananaPortrait}
-        alt="Daniel mit Banane"
+        alt={t("Daniel mit Banane")}
         className="contact-portrait"
         loading="eager"
         fetchPriority="high"

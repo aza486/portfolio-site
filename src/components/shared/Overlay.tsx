@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import { useEffect } from "react";
 import "./Overlay.css";
 
@@ -13,6 +14,7 @@ function Overlay({
   onClose,
   size = "portfolio",
 }: OverlayProps) {
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleKeyDown = (
@@ -51,7 +53,7 @@ function Overlay({
         <button
           className="overlay-close"
           onClick={onClose}
-          aria-label="Overlay schließen"
+          aria-label={t("Overlay schließen")}
         >
           ✕
         </button>

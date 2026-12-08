@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import ImpressumView from "../home/ImpressView";
 
 import type { MobileViewState } from "../../types/viewState";
@@ -9,6 +10,7 @@ interface ImpressumViewMobileProps {
 function ImpressumViewMobile({
   onNavigate,
 }: ImpressumViewMobileProps) {
+  const { t } = useLanguage();
 
   return (
 
@@ -16,7 +18,7 @@ function ImpressumViewMobile({
 
       <button
         className="mobile-close"
-        aria-label="Impressum schließen"
+        aria-label={t("Impressum schließen")}
         onClick={() => onNavigate("home")}
       >
         ✕

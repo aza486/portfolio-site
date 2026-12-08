@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import "./Footer.css";
 
 interface FooterProps {
@@ -11,18 +12,17 @@ function Footer({
     onDatenschutz,
     mobile = false,
 }: FooterProps) {
+  const { t } = useLanguage();
 
     return (
 
         <footer className={`footer ${mobile ? "footer-mobile" : ""}`}>
 
             <button onClick={onImpressum}>
-                Impressum
-            </button>
+                {t("Impressum")}</button>
 
             <button onClick={onDatenschutz}>
-                Datenschutz
-            </button>
+                {t("Datenschutz")}</button>
 
         </footer>
 

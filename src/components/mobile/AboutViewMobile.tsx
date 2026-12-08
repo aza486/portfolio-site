@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import "./AboutViewMobile.css";
 
 import AboutChat from "../about/AboutChat";
@@ -16,6 +17,7 @@ function AboutViewMobile({
   onNavigate,
   onContact,
 }: AboutViewMobileProps) {
+  const { t } = useLanguage();
 
   return (
 
@@ -23,20 +25,20 @@ function AboutViewMobile({
 
       <button
         className="mobile-close"
-        aria-label="Über mich schließen"
+        aria-label={t("Über mich schließen")}
         onClick={() => onNavigate("home")}
       >
         ✕
       </button>
 
-      <h2 className="cursor-shine cursor-shine--mint">Über mich</h2>
+      <h2 className="cursor-shine cursor-shine--mint">{t("Über mich")}</h2>
 
       <AboutChat mobile />
 
       <section className="mobile-techstack">
 
         <div className="mobile-techstack-heading">
-          <h2 className="cursor-shine cursor-shine--mint">Techstack</h2>
+          <h2 className="cursor-shine cursor-shine--mint">{t("Techstack")}</h2>
           <InteractionHint variant="techstack" />
         </div>
 
@@ -48,7 +50,7 @@ function AboutViewMobile({
 
       <section className="mobile-projects">
 
-        <h2 className="cursor-shine cursor-shine--mint">Projekte</h2>
+        <h2 className="cursor-shine cursor-shine--mint">{t("Projekte")}</h2>
 
         <ProjectsCarousel
           onProjectClick={() => onNavigate("projects")}
@@ -60,8 +62,7 @@ function AboutViewMobile({
           className="contact-button-mobile"
           onClick={onContact}
       >
-          Kontakt →
-      </button>
+          {t("Kontakt →")}</button>
 
     </section>
 

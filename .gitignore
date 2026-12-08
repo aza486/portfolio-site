@@ -26,3 +26,6 @@ dist-ssr
 # Playwright reports, measurements and screenshots
 /test-results/
 /playwright-report/
+
+# Artifacts
+/artifacts/i18n

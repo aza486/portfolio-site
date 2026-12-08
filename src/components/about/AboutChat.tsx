@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { LuEllipsis, LuMessageCircle, LuRotateCcw, LuSparkles, LuUserRound } from "react-icons/lu";
@@ -13,12 +14,13 @@ function Message({ visitor = false, animate = false, children }: {
   animate?: boolean;
   children: ReactNode;
 }) {
+  const { t } = useLanguage();
   const Icon = visitor ? LuUserRound : LuSparkles;
   return (
     <div className={`about-chat-message about-chat-message--${visitor ? "visitor" : "assistant"}${animate ? " about-chat-message--enter" : ""}`}>
       <span className="about-chat-avatar"><Icon aria-hidden="true" /></span>
       <div className="about-chat-bubble">
-        <span className="about-chat-sr-only">{visitor ? "Frage: " : "Assistent: "}</span>
+        <span className="about-chat-sr-only">{visitor ? t("Frage: ") : t("Assistent: ")}</span>
         {children}
       </div>
     </div>
@@ -30,11 +32,14 @@ function StreamingAnswer({ question, onFinish, mobile }: {
   onFinish: (question: AboutChatQuestion) => void;
   mobile: boolean;
 }) {
-  const [text, setText] = useState("");
+  const { content } = useLanguage();
+  const [wordCount, setWordCount] = useState(0);
+  const words = content(question.answer).split(/\s+/);
+  const answerLength = useRef(words.length);
+  useLayoutEffect(() => { answerLength.current = words.length; }, [words.length]);
 
   useEffect(() => {
     const motion = window.matchMedia(REDUCED_MOTION);
-    const words = question.answer.split(/\s+/);
     let timer: number;
     let nextWord = 0;
     let finished = false;
@@ -47,11 +52,11 @@ function StreamingAnswer({ question, onFinish, mobile }: {
     };
     const revealWord = () => {
       nextWord += 1;
-      if (nextWord >= words.length) {
+      if (nextWord >= answerLength.current) {
         finish();
         return;
       }
-      setText(words.slice(0, nextWord).join(" "));
+      setWordCount(nextWord);
       timer = window.setTimeout(revealWord, 32);
     };
     const onMotionChange = () => {
@@ -79,13 +84,14 @@ function StreamingAnswer({ question, onFinish, mobile }: {
   return (
     <div aria-hidden="true">
       <Message>
-        {text || <span className="about-chat-typing"><i /><i /><i /></span>}
+        {words.slice(0, wordCount).join(" ") || <span className="about-chat-typing"><i /><i /><i /></span>}
       </Message>
     </div>
   );
 }
 
 export default function AboutChat({ mobile = false }: { mobile?: boolean } = {}) {
+  const { t, content } = useLanguage();
   const [history, setHistory] = useState(INITIAL_HISTORY);
   const [pending, setPending] = useState<AboutChatQuestion | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -183,7 +189,7 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
     <div className={`about-chat${mobile ? " about-chat--mobile" : ""}`} role="region" aria-labelledby={titleId}>
       <div className="about-chat-header">
         <LuSparkles aria-hidden="true" />
-        <span id={titleId}>Über mich – Assistent</span>
+        <span id={titleId}>{t("Über mich – Assistent")}</span>
         <div
           className="about-chat-menu"
           ref={menu}
@@ -195,7 +201,7 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
             type="button"
             className="about-chat-menu-toggle"
             ref={menuButton}
-            aria-label="Chat-Menü"
+            aria-label={t("Chat-Menü")}
             aria-haspopup="menu"
             aria-expanded={menuOpen}
             aria-controls={menuId}
@@ -209,10 +215,10 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
           >
             <LuEllipsis aria-hidden="true" />
           </button>
-          <div className="about-chat-dropdown" id={menuId} role="menu" aria-label="Chat-Menü" hidden={!menuOpen}>
+          <div className="about-chat-dropdown" id={menuId} role="menu" aria-label={t("Chat-Menü")} hidden={!menuOpen}>
             <button type="button" ref={resetButton} role="menuitem" tabIndex={-1} onClick={reset}>
               <LuRotateCcw aria-hidden="true" />
-              <span>Chat zurücksetzen</span>
+              <span>{t("Chat zurücksetzen")}</span>
             </button>
           </div>
         </div>
@@ -223,7 +229,7 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
         ref={scrollport}
         role="region"
         tabIndex={0}
-        aria-label="Chatverlauf"
+        aria-label={t("Chatverlauf")}
         onScroll={event => {
           const viewport = event.currentTarget;
           following.current = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 12;
@@ -232,33 +238,33 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
         <div className="about-chat-messages" ref={messages}>
           {(pending ? [...history, pending] : history).map((question, index) => (
             <Fragment key={question.id}>
-              <Message visitor animate={index > 0}>{question.question}</Message>
+              <Message visitor animate={index > 0}>{content(question.question)}</Message>
               {question === pending
                 ? <StreamingAnswer question={question} onFinish={finishAnswer} mobile={mobile} />
-                : <Message>{question.answer}</Message>}
+                : <Message>{content(question.answer)}</Message>}
             </Fragment>
           ))}
         </div>
       </div>
 
-      <div className="about-chat-footer" ref={suggestionsPanel} tabIndex={-1} role="group" aria-label="Weitere Fragen (Auswahl)">
-        <div className="about-chat-label"><LuMessageCircle aria-hidden="true" /> Weitere Fragen (Auswahl)</div>
+      <div className="about-chat-footer" ref={suggestionsPanel} tabIndex={-1} role="group" aria-label={t("Weitere Fragen (Auswahl)")}>
+        <div className="about-chat-label"><LuMessageCircle aria-hidden="true" /> {t("Weitere Fragen (Auswahl)")}</div>
         <div className="about-chat-suggestions" key={latest.id} data-busy={Boolean(pending)}>
           {suggestions.length ? suggestions.map(question => (
             <button type="button" key={question.id} aria-disabled={Boolean(pending)} tabIndex={pending ? -1 : undefined} onClick={() => ask(question)}>
               <LuMessageCircle aria-hidden="true" />
-              <span>{question.question}</span>
+              <span>{content(question.question)}</span>
             </button>
           )) : (
             <button type="button" onClick={reset}>
               <LuRotateCcw aria-hidden="true" />
-              <span>Chat neu starten</span>
+              <span>{t("Chat neu starten")}</span>
             </button>
           )}
         </div>
       </div>
       <div className="about-chat-sr-only" role="status" aria-atomic="true">
-        {latest !== initialAboutChatQuestion ? `Assistent: ${latest.answer}` : ""}
+        {latest !== initialAboutChatQuestion ? `${t("Assistent: ")}${content(latest.answer)}` : ""}
       </div>
     </div>
   );

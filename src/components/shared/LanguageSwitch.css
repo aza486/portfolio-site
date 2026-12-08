@@ -1,0 +1,114 @@
+.language-switch {
+  /* Black Ops One: match the name's visible ink, rather than its line box.
+     Rem-based name tokens also follow the existing desktop scale. */
+  --switch-height: calc(var(--fs-hero-name) * .882353);
+  --switch-ink-offset: calc(var(--fs-hero-name) * .073529);
+  --switch-width: calc(var(--switch-height) * 3.2);
+  --switch-target: max(44px, var(--switch-height));
+  position: relative;
+  isolation: isolate;
+  display: block;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mesh-midnight);
+  font-size: clamp(.675rem, calc(var(--switch-height) * .58), .875rem);
+}
+.language-switch::before {
+  /* A continuous inset contour stays behind the sliding active half. */
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 2px;
+  background: var(--color-accent-green);
+  /* Mask padding preserves fractional CSS pixels without border rounding. */
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.language-switch-active {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 50%;
+  border-radius: inherit;
+  background: var(--color-accent-green);
+  transition: transform 180ms ease;
+}
+.language-switch[data-language="en"] .language-switch-active { transform: translateX(100%); }
+.language-switch button {
+  /* Touch areas extend outwards from the centre seam, never into each other.
+     Their labels remain centred in the two visible halves of the pill. */
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: max(44px, 50%);
+  height: var(--switch-target);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.language-switch button:first-of-type { right: 50%; }
+.language-switch button:last-of-type { left: 50%; }
+.language-switch button span { position: absolute; top: 50%; }
+.language-switch button:first-of-type span { right: calc(var(--switch-width) / 4); translate: 50% -50%; }
+.language-switch button:last-of-type span { left: calc(var(--switch-width) / 4); translate: -50% -50%; }
+.language-switch button[aria-pressed="true"] { color: var(--mesh-base); font-weight: 700; }
+.language-switch button:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+.language-switch--desktop {
+  position: fixed;
+  top: calc(clamp(1.5rem, calc(3.5rem + (100svh - 900px) * .1), 3.5rem) + var(--switch-ink-offset));
+  right: max(2rem, env(safe-area-inset-right));
+  z-index: 1100;
+}
+/* Retain availability and clearance beside overlay close controls. */
+body:has(.overlay-backdrop) .language-switch--desktop { right: 10rem; top: 1.25rem; }
+@media (min-width: 1920px) {
+  .language-switch--desktop {
+    top: calc(clamp(1.5rem, calc(3.5rem + (100svh - 56.25rem) * .1), 3.5rem) + var(--switch-ink-offset));
+  }
+  body:has(.overlay-backdrop) .language-switch--desktop { top: 1.25rem; }
+}
+@media (max-width: 1000px) {
+  .home-mobile .hero-section { position: relative; width: 100%; }
+  .home-mobile .hero-name-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(.375rem, 2vw, .75rem);
+    min-width: 0;
+  }
+  .hero-name-row .hero-name { flex: 0 0 auto; white-space: nowrap; }
+  .language-switch {
+    --switch-height: calc(var(--fs-hero-name) * .875);
+    --switch-ink-offset: calc(var(--fs-hero-name) * .125);
+    margin-top: var(--switch-ink-offset);
+  }
+  .hero-title { overflow-wrap: anywhere; }
+}
+@media (max-width: 599px) {
+  .language-switch {
+    font-size: clamp(.54rem, calc(var(--switch-height) * .464), .7rem);
+  }
+}
+@media (min-width: 480px) and (max-width: 599px) {
+  .language-switch { --switch-height: calc(var(--fs-hero-name) * .9); --switch-ink-offset: calc(var(--fs-hero-name) * .075); }
+}
+@media (min-width: 600px) and (max-width: 1000px) {
+  .language-switch { --switch-height: calc(var(--fs-hero-name) * .9); --switch-ink-offset: calc(var(--fs-hero-name) * .05); }
+}
+@media (prefers-reduced-motion: reduce) { .language-switch-active { transition: none; } }

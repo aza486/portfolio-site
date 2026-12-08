@@ -16,7 +16,7 @@ function load(path, imports) {
   });
   const module = { exports: {} };
   new Function('require', 'module', 'exports', outputText)(specifier =>
-    Object.hasOwn(imports, specifier) ? imports[specifier] : specifier.endsWith('.css') ? {} : require(specifier),
+    Object.hasOwn(imports, specifier) ? imports[specifier] : specifier.endsWith('/i18n/useSwiperAccessibility') ? { useSwiperAccessibility: () => ({}) } : specifier.endsWith('/i18n/context') ? { useLanguage: () => ({ language: 'de', t: text => text, content: text => text ?? '' }) } : specifier.endsWith('/LanguageSwitch') ? { default: () => null } : specifier.endsWith('.css') ? {} : require(specifier),
   module, module.exports);
   return module.exports;
 }

@@ -1,3 +1,5 @@
+import { useSwiperAccessibility } from "../../i18n/useSwiperAccessibility";
+import { useLanguage } from "../../i18n/context";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Pagination } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -19,7 +21,9 @@ interface ProjectsCarouselProps {
 }
 
 function ProjectsCarousel({ onProjectClick }: ProjectsCarouselProps) {
+  const { content } = useLanguage();
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
+  const a11y = useSwiperAccessibility(swiper, "project");
 
   useEffect(() => {
     if (!swiper || swiper.destroyed || lastFeaturedIndex < 0 || typeof IntersectionObserver === "undefined") return;
@@ -116,17 +120,17 @@ function ProjectsCarousel({ onProjectClick }: ProjectsCarouselProps) {
       slidesPerView={1}
       spaceBetween={20}
       pagination={{ clickable: true }}
-      a11y={{ paginationBulletMessage: "Zu Projekt {{index}} wechseln" }}
+      a11y={a11y}
       onSwiper={setSwiper}
     >
       {projects.map(project => (
         <SwiperSlide key={project.id}>
           <button
             className="projects-carousel-card"
-            aria-label={project.title}
+            aria-label={content(project.title)}
             onClick={() => onProjectClick(project)}
           >
-            <h3>{project.title}</h3>
+            <h3>{content(project.title)}</h3>
             <span className="mobile-project-image">
               <img src={project.images[0].src} alt="" />
               {project.featured && <span className="mobile-project-shine" aria-hidden="true" />}

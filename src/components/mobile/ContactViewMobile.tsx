@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import "./ContactViewMobile.css";
 
 import portrait from "../../assets/profile/banana.webp";
@@ -18,6 +19,7 @@ interface ContactViewMobileProps {
 function ContactViewMobile({
   onBack,
 }: ContactViewMobileProps) {
+  const { t } = useLanguage();
 
   return (
 
@@ -25,40 +27,40 @@ function ContactViewMobile({
 
       <button
         className="mobile-close"
-        aria-label="Kontakt schließen"
+        aria-label={t("Kontakt schließen")}
         onClick={onBack}
       >
         ✕
       </button>
 
-      <h2 className="cursor-shine cursor-shine--mint">Kontakt</h2>
+      <h2 className="cursor-shine cursor-shine--mint">{t("Kontakt")}</h2>
 
       <div className="contact-mobile-list">
 
         <ContactItemMobile
           icon={<FaGithub />}
-          title="GitHub"
+          title={t("GitHub")}
           subtitle="github.com/aza486"
           href="https://github.com/aza486"
         />
 
         <ContactItemMobile
           icon={<FaLinkedin />}
-          title="LinkedIn"
+          title={t("LinkedIn")}
           subtitle="linkedin.com/in/daniel-podjapolski"
           href="https://www.linkedin.com/in/daniel-podjapolski-615447424/"
         />
 
         <ContactItemMobile
           icon={<FaEnvelope />}
-          title="E-Mail"
+          title={t("E-Mail")}
           subtitle="hello@dp-studio.dev"
           href="mailto:hello@dp-studio.dev"
         />
 
         <ContactItemMobile
           icon={<FaPhone />}
-          title="Telefon"
+          title={t("Telefon")}
           subtitle="+49 1590 5808384"
           href="tel:+4915905808384"
         />
@@ -67,7 +69,7 @@ function ContactViewMobile({
 
       <img
         src={portrait}
-        alt="Daniel"
+        alt={t("Daniel")}
         className="contact-mobile-portrait"
       />
 

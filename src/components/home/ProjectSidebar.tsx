@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import { desktopProjects } from "../../data/projects";
 import type { Project } from "../../types/project";
 
@@ -14,6 +15,7 @@ function ProjectSidebar({
   timeline,
   onProjectClick,
 }: ProjectSidebarProps) {
+  const { t } = useLanguage();
 
   const visible =
   timeline === undefined
@@ -28,7 +30,7 @@ function ProjectSidebar({
           : "project-sidebar-hidden"
       }`}
     >
-      <h2 className="cursor-shine cursor-shine--mint">Projekte</h2>
+      <h2 className="cursor-shine cursor-shine--mint">{t("Projekte")}</h2>
 
       <DesktopProjectCarousel projects={desktopProjects} onProjectClick={onProjectClick} active={visible} introComplete={timeline === undefined || timeline >= 9} />
     </aside>

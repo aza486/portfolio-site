@@ -1,6 +1,9 @@
+import { useSwiperAccessibility } from "../../i18n/useSwiperAccessibility";
+import type { Swiper as SwiperInstance } from "swiper";
+import { useLanguage } from "../../i18n/context";
 import type { Project } from "../../types/project";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay } from "swiper/modules";
+import { A11y, Pagination, Autoplay } from "swiper/modules";
 import TechStack from "../home/profile/TechStack";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePortfolioLayout } from "../../hooks/usePortfolioLayout";
@@ -18,6 +21,9 @@ function PortfolioView({ project }: PortfolioViewProps) {
 }
 
 function PortfolioContent({ project }: PortfolioViewProps) {
+  const { t, content } = useLanguage();
+  const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
+  const a11y = useSwiperAccessibility(swiper);
   const root = useRef<HTMLDivElement>(null);
   const footprint = useRef<HTMLDivElement>(null);
   const availableSpace = useRef<HTMLDivElement>(null);
@@ -45,7 +51,7 @@ function PortfolioContent({ project }: PortfolioViewProps) {
           {project.images.map((_, index) => <span key={index} />)}
         </div>
         <div className="portfolio-caption-footprint">
-          {project.images.map((image, index) => <span key={index}>{image.title}</span>)}
+          {project.images.map((image, index) => <span key={index}>{content(image.title)}</span>)}
         </div>
       </div>
 
@@ -56,7 +62,9 @@ function PortfolioContent({ project }: PortfolioViewProps) {
         <div className="portfolio-gallery">
 
           <Swiper
-            modules={[Pagination, Autoplay]}
+            modules={[A11y, Pagination, Autoplay]}
+            onSwiper={setSwiper}
+            a11y={a11y}
             className="portfolio-swiper"
 
             loop
@@ -85,7 +93,7 @@ function PortfolioContent({ project }: PortfolioViewProps) {
               }, 120);
 
             }}
-            
+
 
           >
 
@@ -97,7 +105,7 @@ function PortfolioContent({ project }: PortfolioViewProps) {
 
                   <img
                     src={image.src}
-                    alt={image.title}
+                    alt={content(image.title)}
                   />
 
                 </div>
@@ -111,13 +119,13 @@ function PortfolioContent({ project }: PortfolioViewProps) {
             <div className="portfolio-gallery-footer">
 
               <div className="portfolio-caption-sizer" aria-hidden="true" inert>
-                {project.images.map((image, index) => <span key={index}>{image.title}</span>)}
+                {project.images.map((image, index) => <span key={index}>{content(image.title)}</span>)}
               </div>
 
               <div
                 className={`portfolio-caption ${animateCaption ? "show" : ""}`}
               >
-                {project.images[activeSlide]?.title}
+                {content(project.images[activeSlide]?.title)}
               </div>
 
             </div>
@@ -130,24 +138,24 @@ function PortfolioContent({ project }: PortfolioViewProps) {
 
       {/* ---------- RIGHT ---------- */}
 
-      <aside className="portfolio-sidebar" tabIndex={0} aria-label={`Informationen zu ${project.title}`}>
+      <aside className="portfolio-sidebar" tabIndex={0} aria-label={`${t("Informationen zu")} ${content(project.title)}`}>
         <div className="portfolio-sidebar-content">
 
         <h2 className="portfolio-title">
-          {project.title}
+          {content(project.title)}
         </h2>
 
         <section className="portfolio-description">
-          <p>{project.shortDescription}</p>
+          <p>{content(project.shortDescription)}</p>
         </section>
 
         <section className="portfolio-section">
 
-          <h3>Meine Aufgaben</h3>
+          <h3>{t("Meine Aufgaben")}</h3>
 
           <ul>
             {project.responsibilities.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>{content(item)}</li>
             ))}
           </ul>
 
@@ -155,11 +163,11 @@ function PortfolioContent({ project }: PortfolioViewProps) {
 
         <section className="portfolio-section">
 
-          <h3>Features</h3>
+          <h3>{t("Features")}</h3>
 
           <ul>
             {project.features.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>{content(item)}</li>
             ))}
           </ul>
 
@@ -167,7 +175,7 @@ function PortfolioContent({ project }: PortfolioViewProps) {
 
         <section className="portfolio-techstack">
 
-          <h3>Techstack</h3>
+          <h3>{t("Techstack")}</h3>
 
           <TechStack
             compact
@@ -185,7 +193,7 @@ function PortfolioContent({ project }: PortfolioViewProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {project.ctaLabel}
+              {content(project.ctaLabel)}
             </a>
 
           )}

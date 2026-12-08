@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FiPause, FiPlay } from "react-icons/fi";
 import { LuMouse, LuPointer } from "react-icons/lu";
@@ -18,6 +19,7 @@ interface Props {
 // without recycling a visible DOM node during a transition.
 
 export default function DesktopProjectCarousel({ projects, onProjectClick, active, introComplete = active }: Props) {
+  const { t } = useLanguage();
   const root = useRef<HTMLDivElement>(null);
   const engine = useRef<{ paint: () => void; resetIdle: () => void } | null>(null);
   const [center, setCenter] = useState(() => initialFeaturedCenter(projects));
@@ -286,7 +288,7 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
     };
   }, [count, looping, projects]);
 
-  return <div ref={root} className="desktop-project-carousel" role="region" aria-roledescription="Karussell" aria-label="Projekte" tabIndex={0}>
+  return <div ref={root} className="desktop-project-carousel" role="region" aria-roledescription={t("Karussell")} aria-label={t("Projekte")} tabIndex={0}>
     <div className="carousel-viewport" data-visible-count={Math.min(3, count)}>
     <div className="project-sidebar-list carousel-measures" aria-hidden="true" inert>
       {projects.slice(0, 3).map(project => <div className="carousel-measure" key={project.id}><ProjectCard project={project} onClick={() => {}} /></div>)}
@@ -305,8 +307,8 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
     </div>
     </div>
     {looping && <div className="carousel-controls">
-      <span className="carousel-hint"><LuMouse aria-hidden="true" /><span className="carousel-divider" /><LuPointer aria-hidden="true" /> Scrollen oder ziehen</span>
-      {looping && <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} aria-label={paused ? "Automatische Rotation fortsetzen" : "Automatische Rotation pausieren"}>{paused ? <FiPlay /> : <FiPause />}</button>}
+      <span className="carousel-hint"><LuMouse aria-hidden="true" /><span className="carousel-divider" /><LuPointer aria-hidden="true" /> {t("Scrollen oder ziehen")}</span>
+      {looping && <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} aria-label={paused ? t("Automatische Rotation fortsetzen") : t("Automatische Rotation pausieren")}>{paused ? <FiPlay /> : <FiPause />}</button>}
     </div>}
   </div>;
 }

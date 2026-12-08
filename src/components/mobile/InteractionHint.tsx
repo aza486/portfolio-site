@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n/context";
 import { useEffect, useRef } from "react";
 import "./InteractionHint.css";
 
@@ -8,6 +9,7 @@ interface InteractionHintProps {
 
 /** Decorative instructions: never intercept the existing portrait/icon taps. */
 export default function InteractionHint({ variant, ready = true }: InteractionHintProps) {
+  const { t } = useLanguage();
   const root = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -57,6 +59,6 @@ export default function InteractionHint({ variant, ready = true }: InteractionHi
       </svg>
       <span className="interaction-hint-point"><span className="interaction-hint-ring" /></span>
     </span>
-    <span className="interaction-hint-label">{variant === "portrait" ? "Tap me" : "Tap for more"}</span>
+    <span className="interaction-hint-label">{variant === "portrait" ? t("Tap me") : t("Tap for more")}</span>
   </span>;
 }
