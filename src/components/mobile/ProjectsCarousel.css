@@ -19,7 +19,8 @@
 }
 
 .projects-carousel-card h3 {
-    /* Keep the ellipsis on an opaque parent, outside the text-clipped shine. */
+    /* Native, opaque text only: transparent text-clipped shine can also hide
+       the generated ellipsis in mobile browsers, even on a nested span. */
     min-width: 0;
     max-width: 100%;
     margin-bottom: 1rem;

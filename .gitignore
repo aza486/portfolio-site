@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Playwright reports, measurements and screenshots
+/test-results/
+/playwright-report/
