@@ -107,6 +107,9 @@
 }
 
 .about-chat-scroll {
+  /* Keep absolutely positioned screen-reader labels inside this scrollport.
+     Otherwise their static positions escape its clipping and grow the page. */
+  position: relative;
   min-width: 0;
   overflow: hidden auto;
   overflow-anchor: none;

@@ -68,7 +68,7 @@ for (const [width,height] of sizes) test(`compact switch alignment and both stat
     expect(g.pill.width / g.pill.height).toBeLessThanOrEqual(3.5);
     expect(g.border).toBe('0px'); expect(g.padding).toBe('0px');
     expect(g.shadow).toBe('none'); expect(g.backgroundImage).toBe('none'); expect(g.separator).toBe('none');
-    expect(g.contour.width).toBe('1.5px'); expect(g.contour.style).toContain('exclude');
+    expect(g.contour.width).toBe('2px'); expect(g.contour.style).toContain('exclude');
     expect(g.contour.color).toBe(g.activeColor); expect(g.contour.inset).toBe('0px');
     expect(g.contour.layer).toBe('-2'); expect(g.contour.pointerEvents).toBe('none');
     expect(Math.abs(g.indicator.x - (g.pill.x + index * g.pill.width / 2))).toBeLessThan(.5);
@@ -147,7 +147,7 @@ test('inner contour stays continuous beneath the moving active half', async ({ p
   });
   expect(frames).toHaveLength(6);
   for (const frame of frames) {
-    expect(frame.border).toBe('1.5px'); expect(frame.color).toBe(frame.activeColor);
+    expect(frame.border).toBe('2px'); expect(frame.color).toBe(frame.activeColor);
     expect(frame.opacity).toBe('1'); expect(frame.display).not.toBe('none');
     expect(frame.layer).toBeLessThan(frame.activeLayer);
     expect(frame.width).toBe(0); expect(frame.height).toBe(0);

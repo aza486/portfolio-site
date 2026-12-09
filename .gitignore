@@ -28,4 +28,4 @@ dist-ssr
 /playwright-report/
 
 # Artifacts
-/artifacts/i18n
+/artifacts

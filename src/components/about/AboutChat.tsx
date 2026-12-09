@@ -97,6 +97,7 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
   const [menuOpen, setMenuOpen] = useState(false);
   const busy = useRef(false);
   const following = useRef(false);
+  const lastScrollTop = useRef(0);
   const scrollport = useRef<HTMLDivElement>(null);
   const messages = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -107,6 +108,26 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
   const titleId = useId();
   const suggestions = getAboutChatSuggestions(history);
   const latest = history[history.length - 1];
+
+  useEffect(() => {
+    const viewport = scrollport.current;
+    if (!viewport || mobile || CSS.supports("overscroll-behavior-y", "contain")) return;
+    // Older WebKit needs a local fallback for the desktop scroll-chain boundary.
+    const containWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || !event.deltaY) return;
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+        ? parseFloat(getComputedStyle(viewport).lineHeight)
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? viewport.clientHeight : 1;
+      const next = viewport.scrollTop + event.deltaY * unit;
+      const end = viewport.scrollHeight - viewport.clientHeight;
+      if (next < 0 || next > end) {
+        event.preventDefault();
+        viewport.scrollTop = Math.max(0, Math.min(next, end));
+      }
+    };
+    viewport.addEventListener("wheel", containWheel, { passive: false });
+    return () => viewport.removeEventListener("wheel", containWheel);
+  }, [mobile]);
 
   useLayoutEffect(() => {
     if (menuOpen) resetButton.current?.focus({ preventScroll: true });
@@ -178,6 +199,7 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
   function reset() {
     busy.current = false;
     following.current = false;
+    lastScrollTop.current = 0;
     setPending(null);
     setHistory(INITIAL_HISTORY);
     setMenuOpen(false);
@@ -232,7 +254,11 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
         aria-label={t("Chatverlauf")}
         onScroll={event => {
           const viewport = event.currentTarget;
-          following.current = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 12;
+          // A delayed scroll event may arrive after the streaming text has grown.
+          // Keep following forward movement; only moving up leaves the live end.
+          following.current = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 12
+            || (following.current && viewport.scrollTop >= lastScrollTop.current);
+          lastScrollTop.current = viewport.scrollTop;
         }}
       >
         <div className="about-chat-messages" ref={messages}>
