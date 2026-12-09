@@ -211,7 +211,7 @@ export default function AboutChat({ mobile = false }: { mobile?: boolean } = {})
     <div className={`about-chat${mobile ? " about-chat--mobile" : ""}`} role="region" aria-labelledby={titleId}>
       <div className="about-chat-header">
         <LuSparkles aria-hidden="true" />
-        <span id={titleId}>{t("Über mich – Assistent")}</span>
+        <span id={titleId}>{t("Über mich - Assistent")}</span>
         <div
           className="about-chat-menu"
           ref={menu}

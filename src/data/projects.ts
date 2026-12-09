@@ -1,7 +1,8 @@
 import type { Project } from "../types/project";
 import { desktopProjectOrder, mobileProjectOrder } from "./projectOrder";
 
-import libreDeskCover from "../assets/projects/UI.webp";
+import libreDeskCover from "../assets/projects/LibreDeskCover.webp";
+import libreDeskUI from "../assets/projects/UI.webp";
 import libreDeskArchitecture from "../assets/projects/Systemarchitektur.webp";
 import libreDeskLearningLoop from "../assets/projects/LearningLoop.webp";
 import libreDeskLearningUI from "../assets/projects/LearningUI.webp";
@@ -95,6 +96,10 @@ const projectEntries: Project[] = [
   images: [
     {
       src: libreDeskCover,
+      title: "LibreDesk - AI Customer Service Platform",
+    },
+    {
+      src: libreDeskUI,
       title: "LibreDesk - Ticketverwaltung und KI-gestützte Antwortvorschläge",
     },
     {
