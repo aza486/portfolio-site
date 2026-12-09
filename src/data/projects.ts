@@ -7,8 +7,10 @@ import libreDeskLearningLoop from "../assets/projects/LearningLoop.webp";
 import libreDeskLearningUI from "../assets/projects/LearningUI.webp";
 import libreDeskPrivacy from "../assets/projects/dsgvo.webp";
 import libreDesk3 from "../assets/projects/VsCode_Docker.webp";
-// Placeholder import for project-e: uncomment when reactivating the application generator.
-// import libreDesk2 from "../assets/projects/n8n_Workflow.webp";
+import bewerbiusCover from "../assets/projects/BewerbiusCover.webp";
+import bewerbiusEditor from "../assets/projects/BewerbiusEditor.webp";
+import bewerbiusApplication from "../assets/projects/BewerbiusApplication.webp";
+import bewerbiusWorkflow from "../assets/projects/BewerbiusWorkflow.webp";
 
 import photolabCover from "../assets/projects/ProfotoStartseite.webp";
 import profoto_editor from "../assets/projects/ProfotoEditor.webp";
@@ -305,77 +307,71 @@ export const projects: Project[] = [
     ctaLabel: "Zum Prototyp →",
     ctaUrl: "https://xd.adobe.com/view/4542360f-610c-4595-af40-eead46651a86-1011/",
   },
-/*
   {
     id: "project-e",
 
-    title: "KI Bewerbungsgenerator",
+    title: "Bewerbius – Bewerbung in Rekordzeit",
 
     shortDescription:
-      "Entwicklung eines KI-gestützten Automatisierungssystems zur Erstellung individueller Bewerbungsanschreiben. Das System verbindet die Analyse von Stellenanzeigen mit einem strukturierten Kompetenzprofil und einer automatisierten PDF-Generierung im bestehenden Bewerbungsdesign.",
+      "Konzeption und Entwicklung einer lokal betriebenen KI-Anwendung zur Erstellung individueller Bewerbungsanschreiben. Bewerbius kombiniert eigene PDF-Vorlagen, ein strukturiertes Kompetenzprofil und Stellenanzeigen mit automatisierter Unternehmensrecherche und einer layoutgeprüften PDF-Generierung. Das Projekt befindet sich in aktiver Entwicklung.",
 
     responsibilities: [
-      "Konzeption und Entwicklung des Automatisierungssystems",
-      "Entwicklung einer webbasierten Eingabemaske",
-      "Workflow-Orchestrierung mit n8n",
-      "Integration von OpenAI und Web-Recherche",
-      "Strukturierung einer persönlichen Kompetenz- und Projektwissensbasis",
-      "Entwicklung der automatisierten PDF-Generierung",
-      "Docker-Deployment und Schnittstellenintegration",
-      "Optimierung der generierten Inhalte und Ausgabequalität",
+      "Produktkonzeption, Branding und UI/UX-Design",
+      "Entwicklung einer modularen Systemarchitektur mit Python und FastAPI",
+      "Entwicklung des visuellen PDF-Editors mit JavaScript",
+      "Implementierung der Textblockerkennung und PDF-Rendering-Logik",
+      "Orchestrierung KI-gestützter Recherche- und Schreibprozesse mit n8n und OpenAI",
+      "Konzeption eines strukturierten, wiederverwendbaren Kompetenzprofils",
+      "Entwicklung von Layoutvalidierung, Fehlerbehandlung und gezielten KI-Korrekturschleifen",
+      "Docker-Deployment, automatisierte Setup-Prozesse und Regressionstests",
     ],
 
     features: [
-      "Automatisierte Analyse von Stellenanzeigen",
-      "KI-gestützte Unternehmensrecherche",
-      "Kontextbezogene Auswahl relevanter Kompetenzen",
-      "Berücksichtigung individueller Benutzeranweisungen",
-      "Anpassung bestehender Anschreibentexte",
-      "Beibehaltung des individuellen Bewerbungsdesigns",
-      "Dynamische PDF-Generierung",
-      "Direkter Download des generierten Anschreibens",
+      "Import eigener PDF-Vorlagen mit automatischer Textblockerkennung",
+      "Drag & Drop zur Zuordnung dynamischer Felder und Bearbeitungsmodi",
+      "Manuelle Aufteilung von Textblöcken und Schutz unveränderlicher Inhalte",
+      "Lokales Kompetenzprofil mit JSON-Schema und Validierung",
+      "Stellenbezogene KI-Texterstellung und Unternehmensrecherche mit Quellenangaben",
+      "Layoutprüfung und gezielte Korrektur von KI-Absätzen bei abweichender Zeilenzahl",
+      "PDF-Ergebnisvorschau mit manueller Textbearbeitung ohne weitere KI-Aufrufe",
+      "Automatischer Bewerbungs-E-Mail-Entwurf mit Kopierfunktion",
+      "Individuelle, dauerhaft im Browser gespeicherte Download-Dateinamen",
+      "Self-hosted Betrieb mit experimenteller Standalone-Installation",
     ],
 
     techIcons: [
+      techStackMap["Python"],
       techStackMap["n8n"],
       techStackMap["openAI"],
+      techStackMap["JavaScript"],
       techStackMap["HTML5"],
       techStackMap["CSS3"],
-      techStackMap["JavaScript"],
       techStackMap["Docker"],
+      techStackMap["Git"],
     ],
 
     images: [
       {
-        src: libreDesk2,
-        title: "KI Bewerbungsgenerator – Systemübersicht",
+        src: bewerbiusCover,
+        title: "Bewerbius – Logo und Produktidentität",
       },
       {
-        src: wireframesdesktop1,
-        title: "Webbasierte Eingabemaske",
+        src: bewerbiusEditor,
+        title: "Visueller PDF-Vorlageneditor mit Drag & Drop",
       },
       {
-        src: libreDesk2,
-        title: "Automatisierter n8n-Workflow",
+        src: bewerbiusApplication,
+        title: "Anschreibengenerierung und Bewerbungs-E-Mail",
       },
       {
-        src: libreDesk3,
-        title: "Strukturierte Kompetenz- und Projektwissensbasis",
-      },
-      {
-        src: libreDesk3,
-        title: "Automatisierte PDF-Generierung",
-      },
-      {
-        src: portfoliocover,
-        title: "Fertig generiertes Bewerbungsanschreiben",
+        src: bewerbiusWorkflow,
+        title: "n8n-Workflow für Recherche, Generierung und Layoutkorrektur",
       },
     ],
 
-    ctaLabel: "",
-    ctaUrl: "",
+    ctaLabel: "Code auf GitHub →",
+    ctaUrl: "https://github.com/aza486/bewerbius",
   },
-*/
   {
     id: "project-f",
 
