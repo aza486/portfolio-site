@@ -1,5 +1,5 @@
 import type { Project } from "../types/project";
-import { desktopProjectOrder } from "./projectOrder";
+import { desktopProjectOrder, mobileProjectOrder } from "./projectOrder";
 
 import libreDeskCover from "../assets/projects/UI.webp";
 import libreDeskArchitecture from "../assets/projects/Systemarchitektur.webp";
@@ -40,7 +40,7 @@ import FitKnightGameloop from "../assets/projects/FitKnightGameloop.webp";
 
 import { techStackMap } from "./techStack";
 
-export const projects: Project[] = [
+const projectEntries: Project[] = [
 
  {
   id: "project-a",
@@ -95,23 +95,23 @@ export const projects: Project[] = [
   images: [
     {
       src: libreDeskCover,
-      title: "LibreDesk – Ticketverwaltung und KI-gestützte Antwortvorschläge",
+      title: "LibreDesk - Ticketverwaltung und KI-gestützte Antwortvorschläge",
     },
     {
       src: libreDeskArchitecture,
-      title: "Systemarchitektur – Zusammenspiel der zentralen Technologien",
+      title: "Systemarchitektur - Zusammenspiel der zentralen Technologien",
     },
     {
       src: libreDeskLearningLoop,
-      title: "Learning Loop – Konzept der feedbackbasierten Wissensverbesserung",
+      title: "Learning Loop - Konzept der feedbackbasierten Wissensverbesserung",
     },
     {
       src: libreDeskLearningUI,
-      title: "KI-Lernverwaltung – Qualitätsprüfung und Veröffentlichung von Wissen",
+      title: "KI-Lernverwaltung - Qualitätsprüfung und Veröffentlichung von Wissen",
     },
     {
       src: libreDeskPrivacy,
-      title: "Datenschutz und Sicherheit – Schutzmaßnahmen im Überblick",
+      title: "Datenschutz und Sicherheit - Schutzmaßnahmen im Überblick",
     },
     {
       src: libreDesk3,
@@ -284,23 +284,23 @@ export const projects: Project[] = [
     images: [
       {
         src: FitKnightCover,
-        title: "FitKnight – App-Design und Produktkonzept",
+        title: "FitKnight - App-Design und Produktkonzept",
       },
       {
         src: FitKnightScreens,
-        title: "FitKnight – Bildschirmmockups",
+        title: "FitKnight - Bildschirmmockups",
       },
       {
         src: FitKnightColors,
-        title: "FitKnight – Farbkonzept",
+        title: "FitKnight - Farbkonzept",
       },
       {
         src: FitKnightFirstDesigns,
-        title: "FitKnight – Erste Designiterationen",
+        title: "FitKnight - Erste Designiterationen",
       },
       {
         src: FitKnightGameloop,
-        title: "FitKnight – Spielloop Konzept Skizze",
+        title: "FitKnight - Spielloop Konzept Skizze",
       },
     ],
 
@@ -309,8 +309,9 @@ export const projects: Project[] = [
   },
   {
     id: "project-e",
+    featured: true,
 
-    title: "Bewerbius – Bewerbung in Rekordzeit",
+    title: "Bewerbius - Bewerbung in Rekordzeit",
 
     shortDescription:
       "Konzeption und Entwicklung einer lokal betriebenen KI-Anwendung zur Erstellung individueller Bewerbungsanschreiben. Bewerbius kombiniert eigene PDF-Vorlagen, ein strukturiertes Kompetenzprofil und Stellenanzeigen mit automatisierter Unternehmensrecherche und einer layoutgeprüften PDF-Generierung. Das Projekt befindet sich in aktiver Entwicklung.",
@@ -353,7 +354,7 @@ export const projects: Project[] = [
     images: [
       {
         src: bewerbiusCover,
-        title: "Bewerbius – Logo und Produktidentität",
+        title: "Bewerbius - Logo und Produktidentität",
       },
       {
         src: bewerbiusEditor,
@@ -405,11 +406,11 @@ export const projects: Project[] = [
     images: [
       {
         src: PBXdownloaderCover,
-        title: "PBX Downloader – Zeitersparnis durch Automatisierung",
+        title: "PBX Downloader - Zeitersparnis durch Automatisierung",
       },
       {
         src: pbxdownload,
-        title: "PBX Downloader – Benutzeroberfläche",
+        title: "PBX Downloader - Benutzeroberfläche",
       },
 
     ],
@@ -452,7 +453,7 @@ export const projects: Project[] = [
     images: [
       {
         src: artScreen1,
-        title: "Kunstgalerie – Website Design",
+        title: "Kunstgalerie - Website Design",
       },
       {
         src: artScreen2,
@@ -469,5 +470,6 @@ export const projects: Project[] = [
   },
 ];
 
-// Desktop presentation order; mobile keeps its existing project sequence.
+// Device-specific presentation keeps the project records and IDs unchanged.
+export const projects = mobileProjectOrder(projectEntries);
 export const desktopProjects = desktopProjectOrder(projects);

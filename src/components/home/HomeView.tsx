@@ -63,7 +63,7 @@ useEffect(() => {
         8000,   // Tech
         9500,   // Projekte
         11000,   // Kontakt
-        11000    // Ende
+        11700    // Ende nach dem bestehenden Kontakt-Reveal (700 ms)
         ];
 
         times.forEach(time => {

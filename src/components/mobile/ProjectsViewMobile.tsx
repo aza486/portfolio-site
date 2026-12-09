@@ -38,6 +38,7 @@ function ProjectsViewMobile({
           <button
             key={project.id}
             className="project-mobile-card"
+            data-project-id={project.id}
             onClick={() => onProjectSelect(project)}
           >
 

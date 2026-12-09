@@ -59,6 +59,7 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
     let initialPending = settled === initial;
     let automaticMove = false;
     let highlight: { node: HTMLElement; grow: Animation } | null = null;
+    const highlightedOccurrences = new Set<number>();
     const ending = new Set<Animation>();
     const cancelHighlight = (immediate = false) => {
       if (!highlight) return;
@@ -76,9 +77,10 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
     };
     const startHighlight = (index: number) => {
       if (!canHighlight({ desktop: desktop.matches, reduced: reduced.matches, hidden: document.hidden, hovered, focused, dragging: !!drag, queued: !!queued, introComplete: configuration.current.introComplete })) return;
-      if (!projects[projectIndex(index, count)]?.featured) return;
+      if (!projects[projectIndex(index, count)]?.featured || highlightedOccurrences.has(index)) return;
       const node = element.querySelector<HTMLElement>(`[data-index="${index}"] .carousel-highlight`);
       if (!node) return;
+      highlightedOccurrences.add(index);
       cancelHighlight();
       const style = getComputedStyle(element);
       const duration = parseFloat(style.getPropertyValue("--featured-grow-duration"));
@@ -88,6 +90,7 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       const grow = node.animate([{ transform: "scale(1)", offset: 0 }, { transform: `scale(${scale})`, offset: .36 }, { transform: "scale(1)", offset: 1 }], { duration, easing: "cubic-bezier(.22,.61,.36,1)" });
       highlight = { node, grow };
       grow.onfinish = () => { if (highlight?.grow === grow) { highlight = null; node.classList.remove("is-featured"); } };
+      return true;
     };
     let drag: { id: number; y: number; start: number; lastY: number; time: number; velocity: number; moved: boolean } | null = null;
     const slots = () => Array.from(element.querySelectorAll<HTMLElement>(".carousel-measure"));
@@ -115,7 +118,7 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
       });
     };
     const finish = (target: number) => {
-      const candidate = featuredOccurrence(settled, target, initial, initialPending, automaticMove);
+      const candidate = featuredOccurrence(settled, target, automaticMove);
       if (target !== settled) initialPending = false;
       automaticMove = false;
       position = settled = settledPosition.current = target;
@@ -262,7 +265,11 @@ export default function DesktopProjectCarousel({ projects, onProjectClick, activ
     desktop.addEventListener("change", breakpoint);
     reduced.addEventListener("change", breakpoint);
     const timer = window.setInterval(() => {
-      if (configuration.current.active && desktop.matches && !configuration.current.paused && !reduced.matches && !document.hidden && !hovered && !focused && !drag && !animating && performance.now() - lastInteraction >= 7000) requestMove(1, true);
+      if (configuration.current.active && !configuration.current.paused && !animating && initialPending && settled === initial && startHighlight(initial)) {
+        initialPending = false;
+        lastInteraction = performance.now();
+      }
+      if (configuration.current.active && configuration.current.introComplete && desktop.matches && !configuration.current.paused && !reduced.matches && !document.hidden && !hovered && !focused && !drag && !animating && performance.now() - lastInteraction >= 7000) requestMove(1, true);
     }, 100);
     return () => {
       cancelHighlight(true);

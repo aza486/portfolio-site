@@ -1,14 +1,11 @@
-/** Distribute featured entries evenly; retain the relative order of normal entries. */
-export function desktopProjectOrder<T extends { featured?: boolean }>(projects: readonly T[]): T[] {
-  const featured = projects.filter(project => project.featured);
-  const normal = projects.filter(project => !project.featured);
-  if (!featured.length) return [...projects];
-  let nextFeatured = 0;
-  let nextNormal = 0;
-  return projects.map((_, slot) => {
-    if (nextFeatured < featured.length && slot === Math.floor(nextFeatured * projects.length / featured.length)) {
-      return featured[nextFeatured++];
-    }
-    return normal[nextNormal++];
-  });
+const desktopIds = ['project-a', 'project-e', 'project-b', 'project-d', 'project-f', 'project-c', 'project-g'];
+const mobileIds = ['project-e', 'project-a', 'project-b', 'project-d', 'project-f', 'project-c', 'project-g'];
+
+function orderById<T extends { id: string }>(projects: readonly T[], ids: readonly string[]): T[] {
+  const rank = new Map(ids.map((id, index) => [id, index]));
+  // Keep the original records and retain any future projects after this sequence.
+  return [...projects].sort((a, b) => (rank.get(a.id) ?? ids.length) - (rank.get(b.id) ?? ids.length));
 }
+
+export const desktopProjectOrder = <T extends { id: string }>(projects: readonly T[]) => orderById(projects, desktopIds);
+export const mobileProjectOrder = <T extends { id: string }>(projects: readonly T[]) => orderById(projects, mobileIds);

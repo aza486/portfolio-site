@@ -127,6 +127,7 @@ function ProjectsCarousel({ onProjectClick }: ProjectsCarouselProps) {
         <SwiperSlide key={project.id}>
           <button
             className="projects-carousel-card"
+            data-project-id={project.id}
             aria-label={content(project.title)}
             onClick={() => onProjectClick(project)}
           >

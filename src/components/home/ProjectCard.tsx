@@ -17,6 +17,7 @@ function ProjectCard({
     <button
       type="button"
       className="project-card"
+      data-project-id={project.id}
       onClick={onClick}
       aria-label={`${t("Projekt öffnen")}: ${content(project.title)}`}
     >

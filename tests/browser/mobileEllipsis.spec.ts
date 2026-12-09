@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
-test.use({ locale: 'de-DE' });
+// Pixel comparisons need a stationary slide while the native reference is
+// painted; the Featured suite separately exercises normal-motion autoplay.
+test.use({ locale: 'de-DE', reducedMotion: 'reduce' });
 
 import type { Locator, Page, TestInfo } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
@@ -125,11 +127,11 @@ for (const width of [320, 360, 390, 430]) {
     await page.evaluate(() => document.fonts.ready);
     const active = page.locator('.projects-carousel .swiper-slide-active h3');
     await expectNativeEllipsis(page, active, info, 'initial-long', true);
-    await page.getByRole('button', { name: 'Zu Projekt 3 wechseln', exact: true }).click();
+    await page.getByRole('button', { name: 'Zu Projekt 6 wechseln', exact: true }).click();
     await expect(active).toHaveText('Persönliche Website');
     await expectNativeEllipsis(page, active, info, 'short-slide', false);
     await page.getByRole('button', { name: 'Zu Projekt 1 wechseln', exact: true }).click();
-    await expect(active).toContainText('LibreDesk');
+    await expect(active).toContainText('Bewerbius');
     await page.setViewportSize({ width: width === 430 ? 320 : 430, height: 780 });
     await expect.poll(() => active.evaluate(el => Math.abs(el.clientWidth - el.closest('.swiper')!.clientWidth))).toBeLessThan(1);
     await expectNativeEllipsis(page, active, info, 'resized-long', true);
